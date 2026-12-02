@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="ko">
   <head>
+
+<script>
+window.__logs = [];
+const origErr = window.onerror;
+window.onerror = function(msg, url, line, col, err) {
+  window.__logs.push({type: 'error', msg, url, line, col, stack: err ? err.stack : null});
+  if (origErr) origErr.apply(this, arguments);
+};
+console.error = function(...args) {
+  window.__logs.push({type: 'console.error', args: args.map(a => (a && a.stack) ? a.stack : String(a))});
+};
+</script>
+
 <script type="importmap">
 {
   "imports": {
