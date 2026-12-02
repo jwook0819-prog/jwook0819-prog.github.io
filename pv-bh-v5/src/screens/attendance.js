@@ -1,8 +1,8 @@
 // 일일 출석 팝업: 실제 한 달 달력(7열 격자). 위에 이번 달 제목·출석 일수, 받은 날은 도장, 오늘 칸 반짝, 7·14·21·28일 주간 선물 상자(받음/대기/놓침), 말일 큰 월 개근 상자, [받기]. 홈에 처음 올 때 하루 1회 자동으로 뜨고, 상점 무료 코인 탭에서도 열 수 있다.
-import { h, icon } from '../ui/dom.js?v=21'
-import { t, getLang } from '../ui/i18n.js?v=21'
-import { popupShell } from '../ui/popup.js?v=21'
-import { attendanceView, claimAttendance, shouldNudgePlus, markNudgeDismissed } from '../attendance.js?v=21'
+import { h, icon } from '../ui/dom.js?v=22'
+import { t, getLang } from '../ui/i18n.js?v=22'
+import { popupShell } from '../ui/popup.js?v=22'
+import { attendanceView, claimAttendance, shouldNudgePlus, markNudgeDismissed } from '../attendance.js?v=22'
 
 // QA 이슈#4: 스페인어·아랍어는 attMonthTitle 이 {mn}(월 이름)을 쓰도록 바꿔서, 숫자만 나오던 문제를 해결한다.
 // 한국어·일본어·중국어(번체)는 "{m}월" 형식이 자연스러워 그대로 두고, 영어는 기존 MONTHS 그대로 쓴다.

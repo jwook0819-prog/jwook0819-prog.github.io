@@ -4,8 +4,8 @@
 // korea.js 와 똑같은 좌표·구조물 배치를 썼다 — 이미 검증된 기하라 겹침·벽 뚫림·접근불가 위험이 없다.
 // id 매핑(korea → moon): mongle→moonrock, songpyeon→moonrabbit, rabbit→rocketkeyring, bokju→mooncake, magpie→astrobear, tiger→moonking
 // fx(저중력 부양 등)·gravity·theme 는 이 파일에 넣지 않는다(나중에 space.js 쪽에서 통합).
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope } from './layout.js?v=21'
-import { finishStages } from './finish.js?v=21'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope } from './layout.js?v=22'
+import { finishStages } from './finish.js?v=22'
 
 const Y0 = 0.03 // 바닥층 인형 원점 높이
 const EXZ = 0.6 // 출구 칸막이 둘레: 이 값 이상인 칸(x, z 모두)은 비운다

@@ -16,14 +16,14 @@ export function detectLang() {
 //  - 읽기 실패·파싱 실패 → 백업 → 그래도 실패면 새 저장(옛 omg.coins / omg.quality 값은 가져온다)
 //  - 쓰기는 200ms 묶음(update 여러 번 → 한 번 저장). 앱이 백그라운드로 가면(visibilitychange/pagehide) 즉시 저장
 // 나중에 Capacitor Preferences 로 바꿀 때는 이 파일 안만 고치면 된다. 개발용 값(흔들림 조절)은 아래 loadValue/saveValue 를 쓴다.
-import { COIN_START } from './config.js?v=21'
-import { TEST_MODE } from './testMode.js?v=21'
-import { MAX_STAGES } from './rules.js?v=21'
-import { sanitizeWallet, reconcile, migrateV4toV5 } from './wallet.js?v=21'
-import { claimedTiers } from './dexTier.js?v=21'
-import { cleanUsage } from './usage.js?v=21'
-import { clampTier, clampUse } from './clawUpgrade.js?v=21'
-import { defaultAvatar, sanitizeAvatar } from './avatar/avatar.js?v=21'
+import { COIN_START } from './config.js?v=22'
+import { TEST_MODE } from './testMode.js?v=22'
+import { MAX_STAGES } from './rules.js?v=22'
+import { sanitizeWallet, reconcile, migrateV4toV5 } from './wallet.js?v=22'
+import { claimedTiers } from './dexTier.js?v=22'
+import { cleanUsage } from './usage.js?v=22'
+import { clampTier, clampUse } from './clawUpgrade.js?v=22'
+import { defaultAvatar, sanitizeAvatar } from './avatar/avatar.js?v=22'
 
 // 테스트 빌드(testmode)는 일반 저장과 섞이지 않게 별도 키를 쓴다 (같은 브라우저 저장소를 공유하므로)
 const KEY = TEST_MODE ? 'omg_save_test' : 'omg_save'

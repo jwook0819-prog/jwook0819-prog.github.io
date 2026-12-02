@@ -1,11 +1,11 @@
 // 행성 완전 정복 연출(전체 화면 팝업): countryclear.js 와 같은 구조(여권 → 탐사일지로 재단장)를 그대로 재사용한다.
 // 2026-11-16 QA 지적: 보스(마지막 스테이지)를 처음 깨도 이걸 "행성을 정복했다"고 기록·축하하는 연출이 전혀 없었다
 // (나라는 여권 도장+보상 코인+다음 나라 안내가 뜨는데 우주는 평범한 클리어 팝업 하나로 끝남). 보상은 연출 시작 시점에 1회만 지급·저장한다.
-import * as store from '../storage.js?v=21'
-import { h, icon, vibrate } from '../ui/dom.js?v=21'
-import { t, pick } from '../ui/i18n.js?v=21'
-import { SPACE_PLANETS, SPACE_PLANET_IDS, spacePayClearReward, spaceMarkStamped } from '../stages/space.js?v=21'
-import { requestSpaceAutoFly } from './spacemap.js?v=21'
+import * as store from '../storage.js?v=22'
+import { h, icon, vibrate } from '../ui/dom.js?v=22'
+import { t, pick } from '../ui/i18n.js?v=22'
+import { SPACE_PLANETS, SPACE_PLANET_IDS, spacePayClearReward, spaceMarkStamped } from '../stages/space.js?v=22'
+import { requestSpaceAutoFly } from './spacemap.js?v=22'
 
 const PLANET_EMOJI = { moon: '🌙', mars: '🔴', jupiter: '🟠', saturn: '🪐' }
 

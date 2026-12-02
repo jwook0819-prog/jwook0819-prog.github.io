@@ -252,14 +252,13 @@ export function buildBoomhillVillage(k, { track = (o) => o } = {}) {
   const lu = lucciStatue(k, track, { x: -5.4, z: -7.0 })
   g.add(lu.group); upd.push(lu.update)
 
-  // 2-3) 크아 컬러 블록 담장 (광장 둘레 세 구간 — 길이 지나가는 자리는 비운다)
-  g.add(blockWall(k, track, { r: 7.1, a0: -135, a1: -108, n: 6 }))
-  g.add(blockWall(k, track, { r: 7.1, a0: -66, a1: -40, n: 6 }))
-  g.add(blockWall(k, track, { r: 8.4, a0: 100, a1: 126, n: 6, scale: 0.9 }))
+  // 2-3) 크아 컬러 블록 담장 (광장 둘레 두 구간 — 길이 지나가는 자리는 비운다)
+  g.add(blockWall(k, track, { r: 6.95, a0: -137, a1: -112, n: 5, scale: 0.92 }))
+  g.add(blockWall(k, track, { r: 6.95, a0: -64, a1: -42, n: 5, scale: 0.92 }))
 
-  // 2-4) 크아 아이템 박스 (물음표·바늘·물풍선)
-  g.add(itemBox(k, track, { x: -8.6, z: 2.4, ry: 0.6 }))
-  g.add(itemBox(k, track, { x: 7.0, z: -6.2, ry: -0.5, scale: 0.9 }))
+  // 2-4) 크아 아이템 박스 (물음표·바늘·물풍선) — 광장 가장자리, 건물과 겹치지 않게
+  g.add(itemBox(k, track, { x: -7.4, z: 1.0, ry: 0.6 }))
+  g.add(itemBox(k, track, { x: 7.2, z: -3.4, ry: -0.5, scale: 0.9 }))
 
   // 2-5) 다오·배찌 컬러 눈사람 + 스노우볼 (겨울 + 붐힐 캐릭터 색)
   g.add(hoodSnowman(k, track, { x: 2.4, z: -7.6, ry: -0.4, hood: '#2F7BFF', suit: '#2F7BFF' }))
