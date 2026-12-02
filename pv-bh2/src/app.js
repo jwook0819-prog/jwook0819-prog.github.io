@@ -169,7 +169,7 @@ async function main() {
     if (name === 'thumbs') setLoad(4, 'loadModels')
     await frame()
   }
-  const { api: game } = await import('./game.js')
+  const { api: game } = await import('./game.js?v=2')
   setLoad(5, 'loadTheme')
   await frame()
 
