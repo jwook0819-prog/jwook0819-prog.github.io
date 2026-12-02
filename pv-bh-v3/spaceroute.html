@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- 개발 전용: 우주맵 항로 편집 도구. 지도에 그려지는 선(line)과 우주선이 실제로 날아가는 길(flight)의 곡선을 끌어서 고친다.
+     맨 아래 "코드 복사" 로 복사한 코드를 채팅에 붙여넣으면 spaceRoutes.js 에 반영해 드립니다.
+     사용: npm run dev 로 서버를 띄운 뒤 /spaceroute.html 접속 -->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>우주맵 항로 편집 도구</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0d0720; font: 14px/1.4 -apple-system, 'Apple SD Gothic Neo', sans-serif; color: #f1ecff; display: flex; height: 100vh; overflow: hidden; }
+      #stage { flex: 1; position: relative; min-width: 0; }
+      #stage svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; }
+      #panel { width: 340px; flex: none; overflow-y: auto; background: #1d1438; padding: 14px; border-left: 1px solid #3a2d60; }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      p.hint { color: #b7a8e8; font-size: 12px; margin: 0 0 12px; }
+      .sec { margin-bottom: 14px; }
+      .sec > b { display: block; font-size: 12px; color: #ffd166; margin-bottom: 6px; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tab, .mode { padding: 7px 10px; border-radius: 8px; border: 1px solid #4a3b7a; background: #2b2050; color: #fff; cursor: pointer; font-size: 13px; }
+      .tab.on { background: #ffd166; color: #241b40; font-weight: 800; border-color: #ffd166; }
+      .mode.line.on { background: #ffd166; color: #241b40; font-weight: 800; }
+      .mode.flight.on { background: #5be7ff; color: #05222a; font-weight: 800; }
+      label.chk { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; color: #d9cdf5; }
+      button.act { width: 100%; padding: 10px; margin-top: 6px; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; background: #4a3b7a; color: #fff; }
+      button.act.pri { background: #ffd166; color: #241b40; }
+      button.act.go { background: #5be7ff; color: #05222a; }
+      .val { font-family: ui-monospace, monospace; font-size: 11px; color: #9cf0a0; background: #120b26; border-radius: 6px; padding: 6px 8px; margin-top: 6px; white-space: pre; overflow-x: auto; }
+      textarea { width: 100%; height: 150px; font-family: ui-monospace, monospace; font-size: 11px; background: #120b26; color: #9cf0a0; border: 1px solid #3a2d60; border-radius: 6px; padding: 8px; }
+      #msg { color: #ffd166; font-size: 12px; min-height: 16px; margin-top: 4px; }
+      .legend { display: flex; gap: 12px; font-size: 12px; margin-bottom: 8px; }
+      .legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+      @media (max-width: 760px) { body { flex-direction: column; } #panel { width: 100%; height: 46vh; border-left: 0; border-top: 1px solid #3a2d60; } }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><svg id="svg" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div id="panel">
+      <h1>🚀 우주맵 항로 편집</h1>
+      <p class="hint">구간을 고르고, 점(●■)을 끌어서 곡선을 바꿔요. 다 되면 맨 아래 [코드 복사] → 채팅에 붙여넣기.</p>
+      <div class="legend"><span><i style="background:#ffd166"></i>선(맵에 그려지는 길)</span><span><i style="background:#5be7ff"></i>우주선 길(실제 비행)</span></div>
+      <div class="sec"><b>① 구간</b><div class="tabs" id="tabs"></div></div>
+      <div class="sec"><b>② 지금 고칠 것</b>
+        <div class="tabs"><button class="mode line on" id="mLine">선 (노란색)</button><button class="mode flight" id="mFlight">우주선 길 (하늘색)</button></div>
+        <label class="chk"><input type="checkbox" id="linked" /> 우주선이 선을 그대로 따라가기</label>
+        <label class="chk"><input type="checkbox" id="snap" /> 5px 격자에 붙이기</label>
+        <label class="chk"><input type="checkbox" id="ghost" checked /> 다른 구간도 흐리게 보기</label>
+      </div>
+      <div class="sec"><b>③ 확인</b>
+        <button class="act go" id="play">▶ 이 구간 날려보기</button>
+        <button class="act go" id="playAll">▶▶ 전체 이어서 날려보기</button>
+        <div class="val" id="vals"></div>
+      </div>
+      <div class="sec"><b>④ 되돌리기</b>
+        <button class="act" id="resetSeg">이 구간 기본값으로</button>
+        <button class="act" id="resetAll">전체 기본값으로</button>
+      </div>
+      <div class="sec"><b>⑤ 내보내기 / 가져오기</b>
+        <button class="act pri" id="copy">코드 복사</button>
+        <div id="msg"></div>
+        <textarea id="out" spellcheck="false"></textarea>
+        <button class="act" id="import">위 칸의 코드 불러오기</button>
+      </div>
+    </div>
+    <script type="module" src="/src/dev/spaceroute.js"></script>
+  </body>
+</html>

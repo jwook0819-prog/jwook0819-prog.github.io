@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- Google Play 피처 그래픽 1024x500 (2026-10-22 새 디자인: 지금 게임의 로딩·홈 화면 스타일).
+     ?lang=en 이면 영어판. 인형은 ../public/loading/*.webp (투명 배경 6종), 글꼴은 ../public/fonts/Jua 를 파일 경로로 불러온다.
+     만드는 방법: make-feature-graphic.ps1 -->
+<html lang="ko"><head><meta charset="UTF-8">
+<title>feature graphic</title>
+<style>
+  @font-face { font-family: 'Jua'; src: url('../public/fonts/Jua-Regular.subset.woff2') format('woff2'); }
+  @font-face { font-family: 'Pretendard'; font-weight: 700; src: url('../public/fonts/Pretendard-Bold.subset.woff2') format('woff2'); }
+  html, body { margin: 0; padding: 0; width: 1024px; height: 500px; overflow: hidden; }
+  body {
+    position: relative;
+    --ink: #3a1f6e;
+    font-family: 'Jua', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #7fcfff 0%, #a9c8ff 45%, #d6c3ff 100%);
+  }
+  .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from -5deg at 30% 38%, rgba(255,255,255,.26) 0 9deg, rgba(255,255,255,0) 9deg 18deg); }
+  .ground { position: absolute; left: -10%; right: -10%; bottom: -150px; height: 300px; background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.6) 0 30%, rgba(255,255,255,.2) 55%, rgba(255,255,255,0) 72%); }
+  svg.art { position: absolute; left: 0; top: 0; }
+  .logo text { font-family: 'Jua', 'Malgun Gothic', sans-serif; text-anchor: middle; paint-order: stroke fill; stroke-linejoin: round; fill: url(#lg); stroke: #6b2a0a; }
+  .logo text.sh { fill: #5a2208; stroke: #5a2208; }
+  .tag { position: absolute; left: 56px; top: 336px; padding: 7px 24px 9px; border: 4px solid var(--ink); border-radius: 999px; background: #fff6e5; box-shadow: 0 5px 0 var(--ink); font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 31px; color: var(--ink); white-space: nowrap; }
+  html[lang=en] .tag { font-size: 28px; }
+  .tag b { font-weight: 400; color: #e0407f; }
+  .chips { position: absolute; left: 58px; top: 412px; display: flex; gap: 8px; }
+  .chips span { padding: 3px 13px 5px; border: 3px solid var(--ink); border-radius: 999px; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 21px; color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+  .ko { display: none; } .en { display: none; }
+  html[lang=ko] .ko, html[lang=en] .en { display: inline; }
+  html[lang=ko] svg .ko, html[lang=en] svg .en { display: inline; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('lang') === 'en') document.documentElement.lang = 'en';
+</script>
+</head>
+<body>
+<div class="rays"></div><div class="ground"></div>
+
+<svg class="art" width="1024" height="500" viewBox="0 0 1024 500">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffe55a"/><stop offset="1" stop-color="#ffb81c"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecff"/><stop offset="1" stop-color="#cdbfff"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8cc0"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c5cb0"/><stop offset=".25" stop-color="#e3deff"/><stop offset=".5" stop-color="#fff"/><stop offset=".75" stop-color="#cbc4f5"/><stop offset="1" stop-color="#7466b8"/></linearGradient>
+    <clipPath id="win"><rect x="0" y="0" width="398" height="268" rx="16"/></clipPath>
+  </defs>
+
+  <!-- clouds -->
+  <g fill="#fff" stroke="none" opacity=".95">
+    <g transform="translate(40 36)"><rect x="0" y="14" width="150" height="40" rx="20"/><circle cx="48" cy="16" r="24"/><circle cx="92" cy="12" r="30"/></g>
+    <g transform="translate(330 20) scale(.8)"><rect x="0" y="14" width="150" height="40" rx="20"/><circle cx="48" cy="16" r="24"/><circle cx="92" cy="12" r="30"/></g>
+  </g>
+  <!-- sparkles and coins -->
+  <g fill="#fff6c8" stroke="#3a1f6e" stroke-width="2" stroke-linejoin="round">
+    <path d="M520 70 l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
+    <path d="M60 300 l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+  </g>
+  <g fill="#ffc93c" stroke="#3a1f6e" stroke-width="2.5"><circle cx="528" cy="330" r="8"/><circle cx="200" cy="470" r="8"/></g>
+
+  <!-- logo -->
+  <g class="logo" transform="translate(52 52) scale(1.48)">
+    <g class="ko">
+      <text class="sh" x="165" y="58" font-size="52" textLength="190" lengthAdjust="spacing" stroke-width="10" transform="translate(0 5) rotate(-2 165 40)">한 판 더!</text>
+      <text class="sh" x="165" y="140" font-size="80" textLength="296" lengthAdjust="spacing" stroke-width="11" transform="translate(0 5) rotate(1.5 165 110)">인형뽑기</text>
+      <text x="165" y="58" font-size="52" textLength="190" lengthAdjust="spacing" stroke-width="10" transform="rotate(-2 165 40)">한 판 더!</text>
+      <text x="165" y="140" font-size="80" textLength="296" lengthAdjust="spacing" stroke-width="11" transform="rotate(1.5 165 110)">인형뽑기</text>
+    </g>
+    <g class="en">
+      <text class="sh" x="165" y="58" font-size="50" textLength="232" lengthAdjust="spacing" stroke-width="10" transform="translate(0 5) rotate(-2 165 40)">ONE MORE</text>
+      <text class="sh" x="165" y="140" font-size="92" textLength="268" lengthAdjust="spacing" stroke-width="11" transform="translate(0 5) rotate(1.5 165 110)">GRAB!</text>
+      <text x="165" y="58" font-size="50" textLength="232" lengthAdjust="spacing" stroke-width="10" transform="rotate(-2 165 40)">ONE MORE</text>
+      <text x="165" y="140" font-size="92" textLength="268" lengthAdjust="spacing" stroke-width="11" transform="rotate(1.5 165 110)">GRAB!</text>
+    </g>
+  </g>
+
+  <!-- machine -->
+  <g transform="translate(548 26)" stroke="#3a1f6e" stroke-linejoin="round" stroke-linecap="round">
+    <!-- body -->
+    <rect x="-4" y="6" width="458" height="454" rx="44" fill="#3a1f6e" stroke="none"/>
+    <rect x="0" y="0" width="450" height="450" rx="42" fill="url(#body)" stroke-width="8"/>
+    <!-- marquee -->
+    <rect x="22" y="16" width="406" height="54" rx="16" fill="#2d1b6b" stroke-width="5"/>
+    <g fill="#ffe55a" stroke="none">
+      <circle cx="52" cy="26" r="3.5"/><circle cx="96" cy="26" r="3.5"/><circle cx="140" cy="26" r="3.5"/><circle cx="184" cy="26" r="3.5"/><circle cx="228" cy="26" r="3.5"/><circle cx="272" cy="26" r="3.5"/><circle cx="316" cy="26" r="3.5"/><circle cx="360" cy="26" r="3.5"/><circle cx="404" cy="26" r="3.5"/>
+    </g>
+    <text x="225" y="58" font-family="Jua, Malgun Gothic, sans-serif" font-size="29" text-anchor="middle" fill="#ffe55a" stroke="#6b2a0a" stroke-width="5" paint-order="stroke fill" textLength="300" lengthAdjust="spacing">ONE MORE GRAB</text>
+
+    <!-- glass window -->
+    <g transform="translate(26 86)">
+      <rect x="0" y="0" width="398" height="268" rx="16" fill="url(#glass)" stroke="none"/>
+      <g clip-path="url(#win)" stroke="none">
+        <g fill="#fff" opacity=".35"><rect x="30" y="0" width="22" height="268"/><rect x="110" y="0" width="22" height="268"/><rect x="190" y="0" width="22" height="268"/><rect x="270" y="0" width="22" height="268"/><rect x="350" y="0" width="22" height="268"/></g>
+        <rect x="0" y="214" width="398" height="60" fill="url(#floor)"/>
+        <rect x="0" y="210" width="398" height="7" fill="#d6c3ff"/>
+        <!-- dolls (back row, then front row) -->
+        <image href="../public/loading/bulldog.webp" x="52" y="47" width="165" height="165"/>
+        <image href="../public/loading/astrobear.webp" x="188" y="75" width="150" height="150"/>
+        <image href="../public/loading/toucan.webp" x="290" y="77" width="150" height="150"/>
+        <image href="../public/loading/mongle.webp" x="-26" y="60" width="200" height="200"/>
+        <image href="../public/loading/rabbit.webp" x="96" y="41" width="215" height="215"/>
+        <image href="../public/loading/daruma.webp" x="248" y="110" width="165" height="165"/>
+        <!-- glass shine -->
+        <path d="M0 0 H150 L40 268 H0Z" fill="#fff" opacity=".16"/>
+      </g>
+      <rect x="0" y="0" width="398" height="268" rx="16" fill="none" stroke-width="6"/>
+      <!-- claw (hangs from the top rail, opened above the rabbit) -->
+      <g clip-path="url(#win)"><g transform="translate(205 -24)">
+        <rect x="-4" y="-10" width="8" height="62" fill="#d5dae6" stroke-width="3"/>
+        <g fill="none">
+          <path d="M-20 70 C-44 76 -50 108 -34 134" stroke-width="15"/>
+          <path d="M20 70 C44 76 50 108 34 134" stroke-width="15"/>
+          <path d="M-20 70 C-44 76 -50 108 -34 134" stroke="#c9c2f2" stroke-width="8"/>
+          <path d="M20 70 C44 76 50 108 34 134" stroke="#c9c2f2" stroke-width="8"/>
+          <path d="M-40 112 C-40 122 -37 129 -34 134" stroke-width="16"/>
+          <path d="M40 112 C40 122 37 129 34 134" stroke-width="16"/>
+          <path d="M-40 112 C-40 122 -37 129 -34 134" stroke="#ff5d8f" stroke-width="9"/>
+          <path d="M40 112 C40 122 37 129 34 134" stroke="#ff5d8f" stroke-width="9"/>
+        </g>
+        <rect x="-11" y="62" width="22" height="9" rx="3" fill="#6a56b8" stroke-width="3"/>
+        <rect x="-26" y="40" width="52" height="26" rx="9" fill="url(#steel)" stroke-width="4"/>
+        <circle cx="-20" cy="70" r="5" fill="#ffd23c" stroke-width="2.5"/><circle cx="20" cy="70" r="5" fill="#ffd23c" stroke-width="2.5"/>
+      </g></g>
+    </g>
+
+    <!-- control panel -->
+    <g>
+      <rect x="26" y="372" width="398" height="52" rx="16" fill="#ffb3d6" stroke-width="5"/>
+      <rect x="40" y="384" width="120" height="14" rx="7" fill="#fff6e5" stroke-width="3"/>
+      <circle cx="58" cy="412" r="9" fill="#ff5d5d" stroke-width="3"/><circle cx="86" cy="412" r="9" fill="#ffd23c" stroke-width="3"/><circle cx="114" cy="412" r="9" fill="#3ed6b2" stroke-width="3"/>
+      <rect x="248" y="382" width="162" height="34" rx="12" fill="#2d1b6b" stroke-width="4"/>
+    </g>
+  </g>
+</svg>
+
+<div class="tag"><span class="ko">세계 곳곳 <b>인형뽑기</b> 여행!</span><span class="en">A world tour of <b>claw machines</b></span></div>
+<div class="chips">
+  <span class="ko" style="background:#ff8f8f">한국</span><span class="ko" style="background:#ffd86b">일본</span><span class="ko" style="background:#8fd0ff">프랑스</span><span class="ko" style="background:#b7a6ff">미국</span><span class="ko" style="background:#7be0a6">브라질</span>
+  <span class="en" style="background:#ff8f8f">Korea</span><span class="en" style="background:#ffd86b">Japan</span><span class="en" style="background:#8fd0ff">France</span><span class="en" style="background:#b7a6ff">USA</span><span class="en" style="background:#7be0a6">Brazil</span>
+</div>
+</body></html>

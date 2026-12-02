@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  자동 백업 제외 규칙 (대표 결정 G, 2026-10-20). 코인·진행은 기기에만 저장하는 정책이라, 구글 클라우드 백업·기기 간 이전으로 옮겨지지 않게 한다.
+  (앱 안내문과 개인정보처리방침의 "지우거나 기기를 바꾸면 복구되지 않아요" 와 일치)
+
+  - AndroidManifest.xml 의 android:allowBackup="false" 가 주된 차단이다.
+    Android 11 이하: 클라우드 백업과 adb 백업이 모두 꺼진다.
+    Android 12 이상(targetSdk 31+): 클라우드 백업·기기 간 이전의 세부 범위는 이 파일(android:dataExtractionRules)이 정한다.
+    allowBackup=false 만으로 기기 이전(device-transfer)까지 확실히 막히는지는 기기·제조사에 따라 다를 수 있어,
+    아래에서 두 방식 모두 전체 영역(앱 내부 파일·DB·설정값·WebView 저장소)을 명시적으로 제외한다.
+  - 이 파일은 Android 12 미만에서는 무시된다(그 구간은 allowBackup=false 로 충분).
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

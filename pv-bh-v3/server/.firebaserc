@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "omg-dev",
+    "dev": "omg-dev",
+    "prod": "omg-prod"
+  }
+}

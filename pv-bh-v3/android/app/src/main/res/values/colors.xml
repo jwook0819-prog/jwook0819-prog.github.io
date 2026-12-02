@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 크리스마스 리브랜딩(2026-11) 색: 빨강(주) · 진한 빨강(상태바) · 초록(강조) -->
+<resources>
+    <color name="colorPrimary">#D61F3E</color>
+    <color name="colorPrimaryDark">#A3142E</color>
+    <color name="colorAccent">#1E8E4E</color>
+</resources>

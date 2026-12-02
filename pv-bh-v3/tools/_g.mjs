@@ -1,0 +1,1 @@
+﻿import * as m from '../src/claw.js'; import * as C from '../src/config.js'; console.log(m.CLAW_HOME,m.MOVE_LIMIT); for (const p of [1.53,1.7,1.8,1.965]) console.log(p,[0,1,2].map(i=>m.fingerMaxAngle(C.FINGER_YAW+i*2*Math.PI/3,p,p).toFixed(2)).join(' '))

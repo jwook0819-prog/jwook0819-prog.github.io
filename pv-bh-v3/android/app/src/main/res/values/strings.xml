@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">한 판 더! 인형뽑기</string>
+    <string name="title_activity_main">한 판 더! 인형뽑기</string>
+    <string name="package_name">com.onemoregrab.clawgame</string>
+    <string name="custom_url_scheme">com.onemoregrab.clawgame</string>
+</resources>

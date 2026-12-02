@@ -1,0 +1,155 @@
+// 캐릭터 꾸미기 데이터 (순수 데이터, import 없음). 기획서: docs/planning/PLAN_character_costume_2026-11.md §2·§3·§4·§6
+//  - 아이템 id 는 한 번 정하면 바꾸거나 다시 쓰지 않는다(§6-3). 판매 중지는 retired: true.
+//  - enabled: false = 3D 모델이 아직 없는 자리표시(구매 불가). 디자이너가 모델을 붙이면 true 로 바꾼다.
+//  - 등급(grade)은 집게와 같은 이름(common 일반 · uncommon 고급 · rare 희귀 · epic 영웅 · legend 전설). 분류(cat)와는 별개이고 가격 순서에 맞춘 매핑은 GRADE_OF_CAT 한 곳.
+
+export const SLOTS = ['hat', 'top', 'bottom', 'shoes', 'acc']
+export const REQUIRED_SLOTS = [] // 빈칸이 될 수 없는 칸. 지금은 없음: 모든 칸이 비어 있어도 되고 자유롭게 벗고 입는다(처음엔 기본 속옷 차림 몸). 호환용으로 이름만 남김
+export const GRADES = ['common', 'uncommon', 'rare', 'epic', 'legend']
+export const GRADE_NAME = {
+  common: { ko: '일반', en: 'Common' },
+  uncommon: { ko: '고급', en: 'Uncommon' },
+  rare: { ko: '희귀', en: 'Rare' },
+  epic: { ko: '영웅', en: 'Epic' },
+  legend: { ko: '전설', en: 'Legendary' },
+}
+export const CATS = ['free', 'event', 'fun', 'basic', 'doll', 'fancy', 'rare', 'kr', 'jp', 'fr', 'us', 'br', 'au', 'nz', 'ca']
+export const COUNTRY_CATS = ['kr', 'jp', 'fr', 'us', 'br', 'au', 'nz', 'ca']
+// 분류 → 등급 (결정: 가격 순서대로 일반 < 고급(나라·인형) < 희귀(화려) < 영웅(최고급 '희귀' 분류). 바꾸려면 여기만)
+export const GRADE_OF_CAT = { free: 'common', event: 'rare', fun: 'uncommon', basic: 'common', doll: 'uncommon', fancy: 'rare', rare: 'epic', kr: 'uncommon', jp: 'uncommon', fr: 'uncommon', us: 'uncommon', br: 'uncommon', au: 'uncommon', nz: 'uncommon', ca: 'uncommon' }
+
+// ---- 외형 선택지 ----
+export const SKIN_IDS = ['skin_1', 'skin_2', 'skin_3', 'skin_4', 'skin_5', 'skin_6'] // 저장값 skin 은 0~5 (화면 표시 1~6)
+export const SKIN_DEFAULT = 2
+export const SKIN_COLORS = ['#FBE5D6', '#F4D0B5', '#E6B48E', '#C98F66', '#A06C47', '#6F4732']
+export const HAIR_IDS = {
+  m: ['hair_m1', 'hair_m2', 'hair_m3', 'hair_m4'],
+  f: ['hair_f1', 'hair_f2', 'hair_f3', 'hair_f4'],
+}
+export const HAIR_NAMES = {
+  hair_m1: { ko: '짧은 머리', en: 'Short Crop' }, hair_m2: { ko: '앞머리 덮은 머리', en: 'Bowl Fringe' }, hair_m3: { ko: '곱슬 머리', en: 'Curly' }, hair_m4: { ko: '뾰족 머리', en: 'Spiky Top' },
+  hair_f1: { ko: '단발', en: 'Bob' }, hair_f2: { ko: '양갈래', en: 'Twin Tails' }, hair_f3: { ko: '긴 생머리', en: 'Long Straight' }, hair_f4: { ko: '똥머리', en: 'Top Bun' },
+}
+// 머리색 5색(기본 진한 갈색 + 무료 4색, 기획서 v0.2 7번). 저장값 hairColor = 이 id
+export const HAIR_COLORS = [
+  { id: 'hc_brown', color: '#4A3226', name: { ko: '진한 갈색', en: 'Dark Brown' } },
+  { id: 'hc_black', color: '#26222B', name: { ko: '검정', en: 'Black' } },
+  { id: 'hc_chestnut', color: '#8A4E2B', name: { ko: '밤색', en: 'Chestnut' } },
+  { id: 'hc_blonde', color: '#E3B85C', name: { ko: '금발', en: 'Blonde' } },
+  { id: 'hc_pink', color: '#E87AA8', name: { ko: '분홍', en: 'Pink' } },
+]
+export const HAIR_COLOR_IDS = HAIR_COLORS.map((c) => c.id)
+export const HAIR_COLOR_DEFAULT = 'hc_brown'
+export const BODIES = ['m', 'f']
+export const NAME_DEFAULT = { ko: '여행자', en: 'Traveler' }
+
+// ---- 아이템 카탈로그 (1차 30개) ----
+// covers = 가리는 것(§7-2), attach = 붙는 곳, since = 처음 나온 버전
+const it = (id, cat, price, ko, en, covers = [], attach = '', enabled = true) => {
+  const slot = id.slice(0, id.indexOf('_'))
+  const o = { id, slot, cat, grade: GRADE_OF_CAT[cat], price, name: { ko, en }, covers, attach, free: price === 0, enabled, retired: false, since: 1 }
+  if (COUNTRY_CATS.includes(cat)) o.country = cat
+  return o
+}
+
+export const CATALOG = [
+  // 기본 무료 세트 5 (§3-2). 선물·착용 기록은 3D 와 상관없이 돼야 하므로 enabled
+  it('hat_free_cap', 'free', 0, '파란 야구모자', 'Blue Cap', ['hairCrown'], '', true),
+  it('top_free_tee', 'free', 0, '하얀 별 티셔츠', 'Star Tee', [], '', true),
+  it('bottom_free_jeans', 'free', 0, '청바지', 'Blue Jeans', [], '', true),
+  it('shoes_free_sneakers', 'free', 0, '하얀 운동화', 'White Sneakers', [], '', true),
+  it('acc_free_backpack', 'free', 0, '작은 노란 가방', 'Little Backpack', [], 'back', true),
+  // 일반 8
+  it('hat_basic_beanie', 'basic', 1000, '노란 털모자', 'Yellow Beanie', ['hairCrown', 'hairFringeTop']),
+  it('hat_basic_straw', 'basic', 1250, '밀짚모자', 'Straw Hat', ['hairCrown']),
+  it('top_basic_hoodie', 'basic', 1500, '줄무늬 후드티', 'Striped Hoodie', ['bottomTop']),
+  it('top_basic_sweat', 'basic', 1250, '하트 맨투맨', 'Heart Sweatshirt'),
+  it('bottom_basic_shorts', 'basic', 1000, '체크 반바지', 'Plaid Shorts'),
+  it('bottom_basic_skirt', 'basic', 1250, '주름치마', 'Pleated Skirt'),
+  it('shoes_basic_boots', 'basic', 1250, '빨간 장화', 'Red Rain Boots', ['legLow']),
+  it('acc_basic_glasses', 'basic', 1000, '동그란 안경', 'Round Glasses', [], 'face'),
+  // 나라 테마 8 (각 나라 1개, 5,000)
+  it('top_kr_jeogori', 'kr', 2500, '색동 한복 저고리', 'Saekdong Hanbok Jeogori'),
+  it('top_jp_yukata', 'jp', 2500, '유카타', 'Yukata', ['bottom']),
+  it('hat_fr_beret', 'fr', 2500, '프랑스 베레모', 'French Beret', ['hairCrown']),
+  it('hat_us_cowboy', 'us', 2500, '카우보이 모자', 'Cowboy Hat', ['hairCrown']),
+  it('top_br_jersey', 'br', 2500, '노랑 축구 유니폼', 'Yellow Football Jersey'),
+  it('hat_au_bush', 'au', 2500, '호주 부시 모자', 'Aussie Bush Hat', ['hairCrown']),
+  it('hat_nz_wool', 'nz', 2500, '양털 비니', 'Wool Beanie', ['hairCrown', 'hairFringeTop']),
+  it('top_ca_plaid', 'ca', 2500, '빨간 체크 셔츠', 'Red Plaid Shirt'),
+  // 인형 테마 2
+  it('hat_doll_mongle', 'doll', 2500, '몽글곰 귀 모자', 'Mongle Bear Hat', ['hairCrown']),
+  it('acc_doll_mongle_bag', 'doll', 2500, '몽글곰 인형 가방', 'Mongle Bear Bag', [], 'back'),
+  // 화려 4
+  it('hat_fancy_wizard', 'fancy', 5000, '무지개 마법사 모자', 'Rainbow Wizard Hat', ['hairCrown']),
+  it('top_fancy_dino', 'fancy', 6000, '공룡 점퍼', 'Dino Jumper', ['bottomTop']),
+  it('shoes_fancy_cat', 'fancy', 4000, '고양이 슬리퍼', 'Kitty Slippers'),
+  it('acc_fancy_wings', 'fancy', 6000, '요정 날개', 'Fairy Wings', [], 'back'),
+  // 희귀 3
+  it('hat_rare_crown', 'rare', 15000, '반짝 별 왕관', 'Twinkle Star Crown'),
+  it('top_rare_cape', 'rare', 20000, '별빛 망토 재킷', 'Starlight Cape Jacket'),
+  it('shoes_rare_cloud', 'rare', 15000, '구름 운동화', 'Cloud Sneakers'),
+  // 웃기고 귀여운 '웃음' 50 (모자·상의·하의·신발·악세서리 각 10). 기획서: docs/planning/PLAN_fun_costumes_2026-11.md
+  it('hat_fun_onigiri', 'fun', 1500, '삼각김밥 모자', 'Rice Ball Hat', []),
+  it('hat_fun_chicken', 'fun', 2500, '치킨 버킷 모자', 'Fried Chicken Bucket', []),
+  it('hat_fun_watermelon', 'fun', 1500, '수박 모자', 'Watermelon Hat', []),
+  it('hat_fun_egg', 'fun', 1500, '계란후라이 모자', 'Fried Egg Hat', []),
+  it('hat_fun_pizza', 'fun', 2500, '피자 모자', 'Pizza Hat', []),
+  it('hat_fun_propeller', 'fun', 4000, '프로펠러 모자', 'Propeller Cap', []),
+  it('hat_fun_unicorn', 'fun', 4000, '유니콘 모자', 'Unicorn Hat', []),
+  it('hat_fun_shark', 'fun', 2500, '상어 지느러미 모자', 'Shark Fin Hat', []),
+  it('hat_fun_frog', 'fun', 2500, '개구리 눈 모자', 'Frog Eyes Hat', []),
+  it('hat_fun_duck', 'fun', 4000, '오리 인형 모자', 'Rubber Duck Hat', []),
+  it('top_fun_frog', 'fun', 2500, '개구리 후드', 'Frog Hoodie', ['bottomTop']),
+  it('top_fun_penguin', 'fun', 2500, '펭귄 턱시도', 'Penguin Tuxedo'),
+  it('top_fun_watermelon', 'fun', 1500, '수박 티셔츠', 'Watermelon Tee'),
+  it('top_fun_burger', 'fun', 4000, '햄버거 의상', 'Burger Costume'),
+  it('top_fun_bee', 'fun', 1500, '꿀벌 점퍼', 'Bumblebee Jumper'),
+  it('top_fun_cow', 'fun', 1500, '젖소 무늬 티', 'Cow Print Tee'),
+  it('top_fun_box', 'fun', 4000, '종이상자 로봇', 'Cardboard Robot'),
+  it('top_fun_armor', 'fun', 4000, '장난감 기사 갑옷', 'Toy Knight Armor'),
+  it('top_fun_rainbow', 'fun', 1500, '무지개 스웨터', 'Rainbow Sweater'),
+  it('top_fun_duckcoat', 'fun', 2500, '노란 오리 우비', 'Yellow Duck Raincoat', ['bottomTop']),
+  it('bottom_fun_tutu', 'fun', 2500, '발레 튜튜', 'Ballet Tutu'),
+  it('bottom_fun_tube', 'fun', 2500, '오리 튜브 바지', 'Duck Float Ring'),
+  it('bottom_fun_hero', 'fun', 1500, '슈퍼히어로 팬티', 'Superhero Trunks'),
+  it('bottom_fun_aloha', 'fun', 1500, '하와이 꽃 반바지', 'Aloha Shorts'),
+  it('bottom_fun_grass', 'fun', 2500, '풀잎 치마', 'Grass Skirt'),
+  it('bottom_fun_tiger', 'fun', 1500, '호랑이 줄무늬 바지', 'Tiger Stripe Pants'),
+  it('bottom_fun_clown', 'fun', 2500, '광대 풍선 바지', 'Clown Balloon Pants'),
+  it('bottom_fun_disco', 'fun', 2500, '디스코 반짝 바지', 'Disco Sparkle Pants'),
+  it('bottom_fun_pajama', 'fun', 1500, '사탕 줄무늬 잠옷 바지', 'Candy Stripe Pajamas'),
+  it('bottom_fun_pirate', 'fun', 1500, '해적 바지', 'Pirate Pants'),
+  it('shoes_fun_flippers', 'fun', 1500, '오리발', 'Flippers'),
+  it('shoes_fun_bunny', 'fun', 2500, '토끼 슬리퍼', 'Bunny Slippers'),
+  it('shoes_fun_bear', 'fun', 2500, '곰발 슬리퍼', 'Bear Paw Slippers'),
+  it('shoes_fun_rocket', 'fun', 4000, '불꽃 로켓 부츠', 'Rocket Boots'),
+  it('shoes_fun_roller', 'fun', 2500, '롤러스케이트', 'Roller Skates'),
+  it('shoes_fun_wings', 'fun', 4000, '날개 신발', 'Winged Shoes'),
+  it('shoes_fun_frog', 'fun', 2500, '개구리 장화', 'Frog Boots', ['legLow']),
+  it('shoes_fun_clown', 'fun', 2500, '광대 왕신발', 'Giant Clown Shoes'),
+  it('shoes_fun_chickfoot', 'fun', 2500, '병아리 얼굴 신발', 'Baby Chick Shoes'),
+  it('shoes_fun_donut', 'fun', 1500, '도넛 슬리퍼', 'Donut Slippers'),
+  it('acc_fun_mustache', 'fun', 1500, '콧수염 안경', 'Funny Mustache Glasses', [], 'face'),
+  it('acc_fun_nose', 'fun', 1500, '광대 빨간 코', 'Clown Nose', [], 'face'),
+  it('acc_fun_heartshade', 'fun', 1500, '하트 선글라스', 'Heart Sunglasses', [], 'face'),
+  it('acc_fun_snorkel', 'fun', 2500, '스노클 마스크', 'Snorkel Mask', [], 'face'),
+  it('acc_fun_shell', 'fun', 2500, '거북 등껍질', 'Turtle Shell', [], 'back'),
+  it('acc_fun_dino', 'fun', 4000, '공룡 꼬리와 등지느러미', 'Dino Tail & Spikes', [], 'back'),
+  it('acc_fun_tail', 'fun', 1500, '귀여운 악마 꼬리', 'Little Devil Tail', [], 'back'),
+  it('acc_fun_balloons', 'fun', 4000, '풍선 다발', 'Balloon Bunch', [], 'back'),
+  it('acc_fun_scallion', 'fun', 2500, '거대 대파', 'Giant Scallion', [], 'back'),
+  it('acc_fun_chick', 'fun', 2500, '어깨 위 병아리', 'Shoulder Chick', [], 'back'),
+  // 이벤트 선물(우편함으로만 받는다): 판매하지 않고(상점·시착 목록에 안 보임) 미보유면 hidden. 크리스마스 2026
+  { ...it('hat_event_santa', 'event', 0, '산타 모자', 'Santa Hat', ['hairCrown'], '', true), event: true },
+  { ...it('top_event_santa', 'event', 0, '산타 옷', 'Santa Coat', [], '', true), event: true },
+  { ...it('bottom_event_santa', 'event', 0, '산타 바지', 'Santa Pants', [], '', true), event: true },
+]
+
+export const CATALOG_BY_ID = Object.fromEntries(CATALOG.map((x) => [x.id, x]))
+export const itemOf = (id) => (typeof id === 'string' && Object.prototype.hasOwnProperty.call(CATALOG_BY_ID, id) ? CATALOG_BY_ID[id] : null)
+export const itemsOfSlot = (slot) => CATALOG.filter((x) => x.slot === slot)
+
+// 기본 무료 세트 (슬롯 → id)
+export const STARTER_SET = { hat: 'hat_free_cap', top: 'top_free_tee', bottom: 'bottom_free_jeans', shoes: 'shoes_free_sneakers', acc: 'acc_free_backpack' }
+export const STARTER_IDS = SLOTS.map((sl) => STARTER_SET[sl])
