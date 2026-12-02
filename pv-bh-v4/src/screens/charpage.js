@@ -3,7 +3,7 @@
 //  - 외형: 머리 모양·머리 색·피부색(무료, 바로 저장)
 //  - 집게: 가진 단계 중 골라 쓰기(s.clawUse), 전설을 쓰면 3발/4발(s.clawFingers). 못 가진 단계는 잠김 + [상점에서 업그레이드]
 // 캐릭터를 아직 안 만들었으면 아이템·외형 탭에는 [캐릭터 만들기] 안내만 보인다(만들기는 여기와 홈에서만). 그림은 visual/avatarSnap.js 의 공용 렌더러 API(sharedSnap)를 그대로 쓴다.
-import '../avatarMake.css' // 닉네임 수정 팝업에서 만들기 화면과 같은 이름 입력 스타일(.mk-namebox 등)을 재사용
+// // css import removed // 닉네임 수정 팝업에서 만들기 화면과 같은 이름 입력 스타일(.mk-namebox 등)을 재사용
 import { h, icon } from '../ui/dom.js'
 import { t, pick } from '../ui/i18n.js'
 import { pageHead } from '../ui/page.js'
