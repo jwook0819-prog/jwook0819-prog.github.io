@@ -441,7 +441,12 @@ function buildApp(game) {
       }
       if (SERVER_ON && !(await enterSession(ctx.country, no))) return // 서버 모드: 입장 세션을 먼저 받는다 (실패하면 시작 팝업에 머문다)
       try {
-        nav.replaceTop('play', { no })
+        console.log('[DEBUG] replacing top with play', no);
+      try {
+        nav.replaceTop('play', { no });
+      } catch (err) {
+        console.error('[DEBUG] play replaceTop error:', err);
+      }
       } catch (e) {
         console.error('스테이지 진입 실패', e)
         game.deactivate()
