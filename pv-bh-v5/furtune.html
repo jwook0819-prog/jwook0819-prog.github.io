@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- 개발 전용: 인형 털(쉘 퍼) 세밀 조정 도구. 슬라이더로 직접 느낌을 맞춰보고,
+     맨 아래 "값 복사" 버튼으로 현재 값을 복사해 채팅에 붙여넣으면 코드에 반영해 드립니다.
+     사용: npm run dev 로 서버를 띄운 뒤 http://localhost:5199/furtune.html 접속 -->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>털 다듬기 도구</title>
+    <style>
+      body { margin: 0; background: #1b1430; font: 14px/1.4 -apple-system, sans-serif; color: #f1ecff; display: flex; height: 100vh; overflow: hidden; }
+      #view { flex: 1; position: relative; }
+      #view canvas { width: 100%; height: 100%; display: block; }
+      #panel { width: 340px; flex: none; overflow-y: auto; background: #241b40; padding: 16px; box-sizing: border-box; border-left: 1px solid #3a2d60; }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      p.hint { color: #b7a8e8; font-size: 12px; margin: 0 0 16px; }
+      select { width: 100%; padding: 6px; margin-bottom: 14px; background: #352a57; color: #fff; border: 1px solid #4a3b7a; border-radius: 6px; font-size: 14px; }
+      label { display: block; margin-bottom: 2px; font-size: 12.5px; color: #d9cdf5; }
+      .row { margin-bottom: 12px; }
+      .row .valrow { display: flex; justify-content: space-between; align-items: center; }
+      .row .val { font-family: ui-monospace, monospace; color: #ffd166; font-size: 12px; }
+      input[type='range'] { width: 100%; }
+      button { width: 100%; padding: 10px; margin-top: 8px; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+      #copyBtn { background: #ffd166; color: #241b40; }
+      #resetBtn { background: #4a3b7a; color: #fff; }
+      #out { width: 100%; height: 110px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 11px; background: #15102a; color: #9cf0a0; border: 1px solid #3a2d60; border-radius: 6px; padding: 8px; box-sizing: border-box; resize: vertical; }
+      .hr { border-top: 1px solid #3a2d60; margin: 16px 0; }
+      .sect { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #8a79bf; margin: 18px 0 8px; }
+      #tip { background: #352a57; border-radius: 8px; padding: 10px; font-size: 12px; color: #d9cdf5; margin-bottom: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <div id="panel">
+      <h1>🧸 털 다듬기</h1>
+      <p class="hint">마우스로 돌려보면서 슬라이더로 바로 맞춰보세요.</p>
+      <div id="tip">마음에 들면 아래 <b>"값 복사"</b> 버튼을 눌러 채팅에 붙여넣어 주세요 — 그 값으로 실제 게임에 반영해 드립니다.</div>
+      <select id="dollSel"></select>
+      <div class="sect">전체 느낌</div>
+      <div class="row" data-k="len"><label>털 길이</label><div class="valrow"><input type="range" min="0.01" max="0.12" step="0.002" /><span class="val"></span></div></div>
+      <div class="row" data-k="shellCount"><label>겹 수(부드러움, 느려질 수 있음)</label><div class="valrow"><input type="range" min="4" max="20" step="1" /><span class="val"></span></div></div>
+      <div class="sect">가닥 모양</div>
+      <div class="row" data-k="clumpFreq"><label>뭉치 크기(작을수록 큰 뭉치)</label><div class="valrow"><input type="range" min="0.05" max="0.6" step="0.01" /><span class="val"></span></div></div>
+      <div class="row" data-k="existW"><label>뭉치 대비(빽빽함 차이)</label><div class="valrow"><input type="range" min="0" max="1.2" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="existB"><label>기본 밀도(옅은 곳도 남는 양)</label><div class="valrow"><input type="range" min="0" max="1" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="stopMin"><label>가장 짧은 가닥 비율</label><div class="valrow"><input type="range" min="0.1" max="1" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="stopMax"><label>가장 긴 가닥 비율</label><div class="valrow"><input type="range" min="0.5" max="1.6" step="0.02" /><span class="val"></span></div></div>
+      <div class="sect">보들보들함</div>
+      <div class="row" data-k="droop"><label>처짐(중력, 직모 방지)</label><div class="valrow"><input type="range" min="0" max="1.5" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="curl"><label>휘어짐(흐트러짐)</label><div class="valrow"><input type="range" min="0" max="1.5" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="taper"><label>끝 가늘어짐</label><div class="valrow"><input type="range" min="0" max="1" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="thick"><label>가닥 굵기</label><div class="valrow"><input type="range" min="0.2" max="1.7" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="root"><label>뿌리 어둡게(깊이감)</label><div class="valrow"><input type="range" min="0" max="0.8" step="0.02" /><span class="val"></span></div></div>
+      <div class="sect">빛·얼굴</div>
+      <div class="row" data-k="rim"><label>가장자리 밝힘(림라이트)</label><div class="valrow"><input type="range" min="0" max="1.5" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="diffMin"><label>그림자 쪽 최소 밝기</label><div class="valrow"><input type="range" min="0" max="1" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="diffAmt"><label>빛 받는 쪽 밝기 증가</label><div class="valrow"><input type="range" min="0" max="1" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="tipBright"><label>털 끝 밝기</label><div class="valrow"><input type="range" min="0" max="1" step="0.02" /><span class="val"></span></div></div>
+      <div class="row" data-k="faceMul"><label>눈·볼 제외 범위</label><div class="valrow"><input type="range" min="0.5" max="4" step="0.05" /><span class="val"></span></div></div>
+      <div class="hr"></div>
+      <button id="copyBtn">📋 값 복사</button>
+      <button id="resetBtn">기본값으로 되돌리기</button>
+      <textarea id="out" readonly placeholder="값 복사를 누르면 여기에 표시됩니다"></textarea>
+    </div>
+    <script type="module" src="/src/dev/furtune.js"></script>
+  </body>
+</html>

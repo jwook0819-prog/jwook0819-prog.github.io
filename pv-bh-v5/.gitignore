@@ -1,0 +1,49 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+keystore.properties
+*.jks
+
+# --- Google Play·Firebase 서비스 계정/인증 파일 (절대 올리지 않음) ---
+*service-account*.json
+google-services.json
+play-*.json
+*.pem
+
+# --- 비밀/빌드 산출물 (올리지 않음) ---
+.env
+.env.*
+!.env.*.example
+*.jks
+*.keystore
+*.aab
+*.apk
+dist-test/
+local.properties
+ios/App/Pods/
+ios/App/build/
+*.p12
+*.cer
+*.certSigningRequest
