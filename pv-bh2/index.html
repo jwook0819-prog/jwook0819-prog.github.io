@@ -11,6 +11,15 @@
 }
 </script>
 
+<link rel="stylesheet" href="./src/style.css">
+<link rel="stylesheet" href="./src/app.css">
+<link rel="stylesheet" href="./src/pages.css">
+<link rel="stylesheet" href="./src/avatarMake.css">
+<link rel="stylesheet" href="./src/charpage.css">
+<link rel="stylesheet" href="./src/ageGate.css">
+<link rel="stylesheet" href="./src/shopChar.css">
+<link rel="stylesheet" href="./src/tutorial.css">
+
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- viewport-fit=cover: 노치·제스처 바 영역까지 화면을 쓰고, 그 자리는 CSS env(safe-area-inset-*) 로 피한다 -->
@@ -211,7 +220,7 @@
         color: rgba(255, 255, 255, 0.65);
       }
       .gate-err {
-        color: #ff5d8f;
+        color: #1d88e8;
         font-size: 13px;
         font-weight: 700;
         margin-top: 14px;
@@ -296,7 +305,7 @@
               } else {
                 card.classList.add('shake')
                 errEl.textContent = '비밀번호가 올바르지 않아요'
-                errEl.style.color = '#ff5d8f'
+                errEl.style.color = '#1d88e8'
                 setTimeout(function () {
                   card.classList.remove('shake')
                   input = ''
@@ -684,14 +693,14 @@
         <i class="k1" style="--x:30%;--s:11px;--d:8s;--dl:-3s"></i><i class="k2" style="--x:42%;--s:16px;--d:10s;--dl:-7s"></i>
         <i class="k1" style="--x:55%;--s:14px;--d:7.5s;--dl:-2s"></i><i class="k2" style="--x:66%;--s:12px;--d:9s;--dl:-6s"></i>
         <i class="k1" style="--x:77%;--s:18px;--d:8.5s;--dl:-4s"></i><i class="k2" style="--x:88%;--s:15px;--d:10s;--dl:-8s"></i>
-        <i class="k3" style="--x:6%;--s:15px;--d:6.5s;--dl:-1s;--c:#ff5d8f"></i><i class="k3" style="--x:22%;--s:13px;--d:8s;--dl:-4s;--c:#ffd23c"></i>
-        <i class="k3" style="--x:38%;--s:16px;--d:7s;--dl:-2.5s;--c:#3ea8ff"></i><i class="k3" style="--x:52%;--s:12px;--d:9s;--dl:-6s;--c:#ff5d8f"></i>
-        <i class="k3" style="--x:64%;--s:15px;--d:7.5s;--dl:-3.5s;--c:#7be0b0"></i><i class="k3" style="--x:80%;--s:14px;--d:8.5s;--dl:-5.5s;--c:#ffd23c"></i>
+        <i class="k3" style="--x:6%;--s:15px;--d:6.5s;--dl:-1s;--c:#1d88e8"></i><i class="k3" style="--x:22%;--s:13px;--d:8s;--dl:-4s;--c:#ffd214"></i>
+        <i class="k3" style="--x:38%;--s:16px;--d:7s;--dl:-2.5s;--c:#3ea8ff"></i><i class="k3" style="--x:52%;--s:12px;--d:9s;--dl:-6s;--c:#1d88e8"></i>
+        <i class="k3" style="--x:64%;--s:15px;--d:7.5s;--dl:-3.5s;--c:#7be0b0"></i><i class="k3" style="--x:80%;--s:14px;--d:8.5s;--dl:-5.5s;--c:#ffd214"></i>
         <i class="k3" style="--x:92%;--s:13px;--d:6.8s;--dl:-2s;--c:#b48cff"></i>
       </div>
       <!-- 로고: 윗줄 '한 판 더!' + 아랫줄 '인형뽑기'(가장 크게) + 리본 부제. data-t 는 윗부분 하이라이트용 -->
       <div class="ld-top">
-        <div class="ld-logo"><svg viewBox="0 0 330 160" role="img" aria-label="한 판 더! 인형뽑기"><defs><linearGradient id="ld-lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbd0" /><stop offset="0.5" stop-color="#ffe55a" /><stop offset="1" stop-color="#ffb81c" /></linearGradient></defs><g><text class="sh" x="165" y="58" font-size="44" textLength="220" lengthAdjust="spacing" stroke-width="10" transform="translate(0 5) rotate(-2 165 40)">붐힐마을</text><text class="sh" x="165" y="140" font-size="80" textLength="296" lengthAdjust="spacing" stroke-width="11" transform="translate(0 5) rotate(1.5 165 110)">인형뽑기</text><text x="165" y="44" font-size="44" textLength="220" lengthAdjust="spacing" stroke-width="10" transform="rotate(-2 165 40)">붐힐마을</text><text x="165" y="140" font-size="80" textLength="296" lengthAdjust="spacing" stroke-width="11" transform="rotate(1.5 165 110)">인형뽑기</text></g></svg></div>
+        <div class="ld-logo"><svg viewBox="0 0 330 160" role="img" aria-label="한 판 더! 인형뽑기"><defs><linearGradient id="ld-lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbd0" /><stop offset="0.5" stop-color="#ffe55a" /><stop offset="1" stop-color="#ffb81c" /></linearGradient></defs><g><text class="sh" x="165" y="58" font-size="44" textLength="220" lengthAdjust="spacing" stroke-width="10" transform="translate(0 5) rotate(-2 165 40)">붐힐마을</text><text class="sh" x="165" y="140" font-size="80" textLength="296" lengthAdjust="spacing" stroke-width="11" transform="translate(0 5) rotate(1.5 165 110)">인형뽑기</text><text x="165" y="58" font-size="44" textLength="220" lengthAdjust="spacing" stroke-width="10" transform="rotate(-2 165 40)">붐힐마을</text><text x="165" y="140" font-size="80" textLength="296" lengthAdjust="spacing" stroke-width="11" transform="rotate(1.5 165 110)">인형뽑기</text></g></svg></div>
         <div class="ld-sub">BOOMHILL CLAW GAME</div>
       </div>
       <!-- 인형뽑기 기계: 분홍 캐비닛 안 유리 상자에 인형 6종(public/loading/*.webp)이 쌓여 있고, 레일의 집게가 --ld-p(진행 0~1)만큼 내려온다. 100% 직후 #loading.ld-grab 이 붙으면 집게가 닫히며 가운데 토끼를 들어 올린다 -->
@@ -721,7 +730,7 @@
                       <path d="M17 20 C6 24 3 40 11 55" stroke="#c9c2f2" stroke-width="7" />
                       <path d="M15.4 21.4 C6.6 25.6 4.6 38 9.6 49" stroke="#fff" stroke-width="1.8" opacity="0.85" />
                       <path d="M7.2 44 C8 49 9.4 52 11 55" stroke="#3a1f6e" stroke-width="12" />
-                      <path d="M7.2 44 C8 49 9.4 52 11 55" stroke="#ff5d8f" stroke-width="7.8" />
+                      <path d="M7.2 44 C8 49 9.4 52 11 55" stroke="#1d88e8" stroke-width="7.8" />
                       <path d="M5.6 45 C6.2 48 7 50 8 51.6" stroke="#ffc2d6" stroke-width="1.5" opacity="0.9" />
                     </g>
                   </defs>
@@ -732,8 +741,8 @@
                     <rect x="14" y="3.5" width="32" height="15" rx="6" fill="url(#ld-ch)" stroke-width="2.6" />
                     <path d="M16 9.6 H44 M16 13.6 H44" stroke-width="1" opacity="0.35" fill="none" />
                     <rect x="23" y="0.2" width="14" height="5" rx="2" fill="#8a7fd0" stroke-width="2.2" />
-                    <circle cx="17" cy="20" r="3.1" fill="#ffd23c" stroke-width="1.8" />
-                    <circle cx="43" cy="20" r="3.1" fill="#ffd23c" stroke-width="1.8" />
+                    <circle cx="17" cy="20" r="3.1" fill="#ffd214" stroke-width="1.8" />
+                    <circle cx="43" cy="20" r="3.1" fill="#ffd214" stroke-width="1.8" />
                     <circle cx="16.2" cy="19.2" r="0.9" fill="#fff" stroke="none" />
                     <circle cx="42.2" cy="19.2" r="0.9" fill="#fff" stroke="none" />
                   </g>

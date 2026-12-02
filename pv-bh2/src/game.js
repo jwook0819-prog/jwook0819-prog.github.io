@@ -2,7 +2,7 @@
 // 플레이 화면이 아닐 때는 물리·렌더 루프가 멈춘다 (activate/deactivate). 코인·별 저장과 화면 이동은 app.js 가 hooks 로 맡는다.
 // 조정 상수는 src/config.js, 기계는 machine.js, 집게는 claw.js, 뽑기 동작 순서는 sequence.js
 // 보이는 모양은 src/visual/ (상품 인스턴싱 productVisual.js, 조준 링 aimRing.js)
-import './style.css'
+
 import * as THREE from 'three'
 import RAPIER from '@dimforge/rapier3d-compat'
 import {

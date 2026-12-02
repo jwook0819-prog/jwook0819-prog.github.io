@@ -1,7 +1,7 @@
 // 캐릭터를 아직 안 만든 기존 이용자에게 앱을 켠 뒤 첫 홈에서 띄우는 '캐릭터 만들기' 팝업: 캐릭터 실루엣 + [만들기] [나중에].
 // [나중에]·뒤로 가기·바깥 눌러 닫기를 해도 하루 한 번(게임 날짜 기준) 다음 접속에서 다시 띄운다. 만들면 더 이상 안 뜬다.
 // 보여 주는 순간 오늘 날짜(offerDay)를 저장하므로 같은 날 다시 접속해도 안 뜬다.
-import '../avatarMake.css'
+
 import { h } from '../ui/dom.js'
 import { t } from '../ui/i18n.js'
 import * as store from '../storage.js'

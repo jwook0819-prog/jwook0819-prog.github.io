@@ -1,6 +1,6 @@
 // 상점 캐릭터 탭의 아이템 상세 팝업 ('shopitem'). 위: 그 아이템을 입은 내 캐릭터 3D 미리보기(도감과 같은 공용 렌더러, 끌어서 돌리기)
 //  아래: 이름·등급·가격 + [구매하기] / [장착하기]. 팝업을 닫으면 그리기 정지·렌더러 반납. 3D 를 못 쓰면 찍어 둔 정지 그림.
-import '../shopChar.css'
+
 import * as THREE from 'three'
 import { h, icon } from '../ui/dom.js'
 import { t, pick } from '../ui/i18n.js'

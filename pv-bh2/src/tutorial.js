@@ -7,7 +7,6 @@ import * as store from './storage.js'
 import { h } from './ui/dom.js'
 import { t } from './ui/i18n.js'
 import { sfx } from './audio.js'
-import './tutorial.css'
 
 const PRACTICE_CHANCES = 3
 const DEV_FLAGS = false || 'production' === 'phonetest' || 'production' === 'testmode'

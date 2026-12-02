@@ -1,7 +1,7 @@
 // 첫 실행 연령 확인 화면 (설계: docs/경영/연령확인_화면설계_v3.md). 연·월 2열 휠, 기본값 없음, 세로 전용.
 //  - 화면 문구에 기준 나이·광고·혜택을 쓰지 않는다. 판정(adult/child/unknown)만 age.js 가 저장하고, 고른 연·월은 판정 직후 버린다.
 //  - 문구는 ui/i18n.js (ag* 키, 한국어·English). 열 순서는 DOM 순서를 바꿔 Tab·낭독 순서가 화면 순서와 같게 한다 (ko: 연→월, en: 월→연).
-import '../ageGate.css'
+
 import { h } from '../ui/dom.js'
 import { popupShell } from '../ui/popup.js'
 import { t, getLang, setLang } from '../ui/i18n.js'
