@@ -1,14 +1,14 @@
 // 마을 3D 장면: 걷기 · 추적 카메라 · 건물/간판 · 문 감지. 렌더러는 화면당 1개이고 destroy() 에서 모두 정리한다.
 import * as THREE from 'three'
-import { buildFromState } from '../visual/avatarVisual.js?v=17'
-import { setXmasProps, BUILDINGS, FOUNTAIN, PLAZA_R, TREES, TREE_R, START, HOUSE, COLLECTION, layoutCollection, spotsOf, splitNearId, fountainAt, FOUNTAIN_SPOT, WORLD_HALF, WORLD_ZMAX, PLAYER_R, blocked, doorAt, spotAt, doorFront, resolveMove, findPath, buildingById, tr } from './layout.js?v=17'
-import { createKit, buildBuilding, buildHouseInterior } from './buildings3d.js?v=17'
-import { createSnow, buildVillageProps, decorateBuilding, buildHouseXmas } from './xmas3d.js?v=17'
-import { makeLabelSprite, scaleLabels } from './labels.js?v=17'
-import { createCollectionRoom } from './collection3d.js?v=17'
-import { createYard } from './yard3d.js?v=17'
-import { buildBoomhillVillage, buildBoomhillHouse } from './boomhillDecor.js?v=17'
-import { NAME_DEFAULT } from '../avatar/avatarData.js?v=17'
+import { buildFromState } from '../visual/avatarVisual.js?v=18'
+import { setXmasProps, BUILDINGS, FOUNTAIN, PLAZA_R, TREES, TREE_R, START, HOUSE, COLLECTION, layoutCollection, spotsOf, splitNearId, fountainAt, FOUNTAIN_SPOT, WORLD_HALF, WORLD_ZMAX, PLAYER_R, blocked, doorAt, spotAt, doorFront, resolveMove, findPath, buildingById, tr } from './layout.js?v=18'
+import { createKit, buildBuilding, buildHouseInterior } from './buildings3d.js?v=18'
+import { createSnow, buildVillageProps, decorateBuilding, buildHouseXmas } from './xmas3d.js?v=18'
+import { makeLabelSprite, scaleLabels } from './labels.js?v=18'
+import { createCollectionRoom } from './collection3d.js?v=18'
+import { createYard } from './yard3d.js?v=18'
+import { buildBoomhillVillage, buildBoomhillHouse } from './boomhillDecor.js?v=18'
+import { NAME_DEFAULT } from '../avatar/avatarData.js?v=18'
 
 const SPEED = 7.6 // 2026-11-22: 5.2 → 7.6 (사용자: 이동속도 좀 빠르게). 걷기 발걸음 속도(walkClock)도 같이 올린다
 const BUILDING_LABEL = { arcade: ['#ff9ccf', '#2b2140'], collection: ['#8fcbff', '#2b2140'], atelier: ['#ffc65c', '#2b2140'], home: ['#a8f0c0', '#2b2140'], shop: ['#ffb38a', '#2b2140'], plane: ['#8fe3ff', '#2b2140'] } // 이름표 바탕·글자색

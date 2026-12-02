@@ -5,19 +5,19 @@
 // 캐릭터를 아직 안 만들었으면 아이템·외형 탭에는 [캐릭터 만들기] 안내만 보인다(만들기는 여기와 홈에서만). 그림은 visual/avatarSnap.js 의 공용 렌더러 API(sharedSnap)를 그대로 쓴다.
 
 
-import { h, icon } from '../ui/dom.js?v=17'
-import { t, pick } from '../ui/i18n.js?v=17'
-import { pageHead } from '../ui/page.js?v=17'
-import * as store from '../storage.js?v=17'
-import { clawArt } from '../ui/clawArt.js?v=17'
-import { displayName, changeLook } from '../avatar/avatar.js?v=17'
-import { SLOTS, GRADE_NAME, HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, STARTER_SET, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=17'
-import { lookKey } from '../avatar/avatarLook.js?v=17'
-import { CLAW_TIERS, tierOf, useTier, setUse, canChooseFingers, clampFingers, fingersOf } from '../clawUpgrade.js?v=17'
-import { getLang } from '../ui/i18n.js?v=17'
-import { itemsFor, toggleWear } from '../avatar/charpageLogic.js?v=17'
-import * as F from '../avatar/makeFlow.js?v=17'
-import { popupShell } from '../ui/popup.js?v=17'
+import { h, icon } from '../ui/dom.js?v=18'
+import { t, pick } from '../ui/i18n.js?v=18'
+import { pageHead } from '../ui/page.js?v=18'
+import * as store from '../storage.js?v=18'
+import { clawArt } from '../ui/clawArt.js?v=18'
+import { displayName, changeLook } from '../avatar/avatar.js?v=18'
+import { SLOTS, GRADE_NAME, HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, STARTER_SET, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=18'
+import { lookKey } from '../avatar/avatarLook.js?v=18'
+import { CLAW_TIERS, tierOf, useTier, setUse, canChooseFingers, clampFingers, fingersOf } from '../clawUpgrade.js?v=18'
+import { getLang } from '../ui/i18n.js?v=18'
+import { itemsFor, toggleWear } from '../avatar/charpageLogic.js?v=18'
+import * as F from '../avatar/makeFlow.js?v=18'
+import { popupShell } from '../ui/popup.js?v=18'
 
 const SLOT_EMOJI = { hat: '🧢', top: '👕', bottom: '👖', shoes: '👟', acc: '🎒' }
 const HERO = 300 // 큰 그림 가로 px
@@ -31,7 +31,7 @@ export function charPageScreen(ctx) {
     let dead = false
     let snapP = null
     const thumbs = new Map()
-    const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=17').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
+    const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=18').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
 
     // 캐릭터 미생성 시 또는 스냅샷 로딩 시 대체용 고화질 파스텔 실루엣 & 선물상자 아이콘
     const HERO_PLACEHOLDER_SVG = `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="cpPhGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFEBF3"/><stop offset="50%" stop-color="#E8E0FA"/><stop offset="100%" stop-color="#DCE9FE"/></linearGradient></defs><ellipse cx="60" cy="142" rx="36" ry="6" fill="rgba(43,30,74,0.12)"/><circle cx="60" cy="65" r="46" fill="rgba(255,255,255,0.7)"/><path d="M42 66 C40 66 32 74 32 88 C32 104 42 118 60 118 C78 118 88 104 88 88 C88 74 80 66 78 66 C72 70 66 72 60 72 C54 72 48 70 42 66 Z" fill="url(#cpPhGrad)" stroke="#4A3B69" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="42" r="24" fill="url(#cpPhGrad)" stroke="#4A3B69" stroke-width="2.5"/><circle cx="51" cy="42" r="2.8" fill="#4A3B69"/><circle cx="69" cy="42" r="2.8" fill="#4A3B69"/><circle cx="50" cy="40.8" r="1" fill="#FFF"/><circle cx="68" cy="40.8" r="1" fill="#FFF"/><ellipse cx="44" cy="48" rx="4.5" ry="2.5" fill="#FFB6C1" opacity="0.8"/><ellipse cx="76" cy="48" rx="4.5" ry="2.5" fill="#FFB6C1" opacity="0.8"/><path d="M57 48 Q60 51 63 48" fill="none" stroke="#4A3B69" stroke-width="2" stroke-linecap="round"/><path d="M60 84 C58 81 53 81 53 85 C53 90 60 95 60 95 C60 95 67 90 67 85 C67 81 62 81 60 84 Z" fill="#FF7B94" stroke="#4A3B69" stroke-width="1.5"/><path d="M24 32 Q26 38 32 40 Q26 42 24 48 Q22 42 16 40 Q22 38 24 32 Z" fill="#FFD700"/><path d="M96 54 Q97 58 102 59 Q97 60 96 64 Q95 60 90 59 Q95 58 96 54 Z" fill="#FF85A2"/><circle cx="92" cy="28" r="3" fill="#A8E6CF"/><circle cx="28" cy="100" r="2.5" fill="#FFD3B6"/></svg>`

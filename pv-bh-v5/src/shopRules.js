@@ -1,5 +1,5 @@
 // 상점 규칙 중 순수 계산만 모은 파일(브라우저·저장 의존 없음, node 단위 시험 대상).
-import { UNLOCK_COUNTRIES, ENT_UNLOCK } from './iapConfig.js?v=17'
+import { UNLOCK_COUNTRIES, ENT_UNLOCK } from './iapConfig.js?v=18'
 
 // 진행(앞 나라 클리어)으로 열리는 나라인가. index = 나라 순서(0=한국), clearedAt(i) = i번째 나라를 클리어했는가.
 // 구매 권한·테스트 빌드 전체 열림은 보지 않는다(그건 world.js isUnlocked 가 합친다).

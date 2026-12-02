@@ -2,7 +2,7 @@
 // 전부 기본 도형·색으로 만든다(이미지·텍스처 파일 없음). 건물 장식은 건물 그룹의 로컬 좌표(가운데 0,0,0 · 앞면 +z)로 얹는다.
 // 걸어서 부딪히는 것(큰 트리·눈사람·가로등·집 안 트리·벽난로)의 위치는 theme.js 의 XMAS_PROPS / XMAS_HOUSE_PROPS 와 같아야 한다(시험이 지킨다).
 import * as THREE from 'three'
-import { XMAS_PROPS, XMAS_HOUSE } from './theme.js?v=17'
+import { XMAS_PROPS, XMAS_HOUSE } from './theme.js?v=18'
 
 const RED = 0xe63946, GREEN = 0x1f7a46, GREEN2 = 0x27904f, GOLD = 0xffd23c, BLUE = 0x4aa3ff, PINK = 0xff8fb1, SNOWC = 0xffffff
 const BULBS = [RED, GOLD, BLUE, 0x56d48a]
