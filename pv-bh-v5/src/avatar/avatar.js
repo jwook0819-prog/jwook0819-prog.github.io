@@ -1,11 +1,11 @@
 // 캐릭터 꾸미기 로직 (순수 파일: wallet.js·avatarData.js 만 불러온다 → node 에서 그대로 시험).
 // 저장 객체 s(storage 상태) 의 s.avatar 를 직접 고친다. 기획서 §6. 구매는 코인만(wallet.spend: 무료 먼저 → 오래된 유료), 실패하면 상태 불변.
 //  - 서버 모드(SERVER_ON)에서는 코인 잔액을 서버가 관리해 로컬 차감이 서버 동기화로 되돌려지므로 구매를 막는다: buyItem 의 opts.serverOn 에 SERVER_ON 을 넘긴다.
-import { spend } from '../wallet.js?v=20'
+import { spend } from '../wallet.js?v=21'
 import {
   SLOTS, REQUIRED_SLOTS, BODIES, HAIR_COLOR_IDS, HAIR_COLOR_DEFAULT, SKIN_DEFAULT, NAME_DEFAULT, STARTER_SET, STARTER_IDS, itemOf,
-  BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT,
-} from './avatarData.js?v=20'
+  BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT, FREE_CHAR_IDS, charOf,
+} from './avatarData.js?v=21'
 
 export const OWNED_MAX = 500
 export const NAME_MAX_HANGUL = 8
@@ -14,6 +14,7 @@ export const NAME_MAX_LATIN = 12
 export const defaultAvatar = () => ({
   made: false, gift: false, offerDay: '', body: '', skin: SKIN_DEFAULT, hair: 0, hairColor: HAIR_COLOR_DEFAULT, look: '', bodyColor: BODY_COLOR_DEFAULT, name: '',
   equip: { hat: '', top: '', bottom: '', shoes: '', acc: '' }, owned: [], fresh: [], madeAt: 0,
+  chars: FREE_CHAR_IDS.slice(), // 잠금 해제한 붐힐 캐릭터(다오·배찌는 처음부터)
 })
 
 // ---------- 이름 검증 ----------
@@ -63,6 +64,8 @@ export function sanitizeAvatar(s) {
     equip: { ...d.equip },
     owned: cleanIds(a.owned),
     fresh: cleanIds(a.fresh),
+    // 보유 캐릭터: 알려진 캐릭터 id 만, 무료 캐릭터는 항상 포함. 예전 저장이 유료 캐릭터로 만들어져 있으면(look) 잠기지 않게 같이 넣는다
+    chars: [...new Set([...FREE_CHAR_IDS, ...(Array.isArray(a.chars) ? a.chars : []), ...(BOOMHILL_LOOK_IDS.includes(a.look) ? [a.look] : [])].filter((x) => BOOMHILL_LOOK_IDS.includes(x)))],
     madeAt: Number.isFinite(a.madeAt) && a.madeAt > 0 ? Math.floor(a.madeAt) : 0,
   }
   const eq = isObj(a.equip) ? a.equip : {}
@@ -99,6 +102,7 @@ export function finishMake(s, choice, now = Date.now()) {
   a.look = look
   a.bodyColor = bodyColor
   a.name = nm.name
+  if (look && !ownedChars(s).includes(look)) ownedChars(s).push(look) // 만든 모습의 캐릭터도 보유 목록에(예전 저장 호환)
   if (!a.made) { a.made = true; a.madeAt = now }
   const g = giveStarter(s)
   return { ok: true, gifted: g.gifted }
@@ -108,6 +112,10 @@ export function finishMake(s, choice, now = Date.now()) {
 export function changeLook(s, patch) {
   const a = ensure(s)
   if (!a.made) return { ok: false, reason: 'notmade' }
+  // 잠긴(코인으로 열지 않은) 붐힐 캐릭터로는 바꿀 수 없다 (직접 만들기 '' 는 그대로)
+  if (isObj(patch) && typeof patch.look === 'string' && patch.look && BOOMHILL_LOOK_IDS.includes(patch.look) && !ownedChars(s).includes(patch.look)) {
+    return { ok: false, reason: 'locked' }
+  }
   return finishMake(s, { body: a.body, skin: a.skin, hair: a.hair, hairColor: a.hairColor, look: a.look, bodyColor: a.bodyColor, name: a.name, ...(isObj(patch) ? patch : {}) })
 }
 
@@ -119,6 +127,39 @@ export function giveStarter(s) {
   for (const id of STARTER_IDS) if (!a.owned.includes(id)) a.owned.push(id)
   a.gift = true
   return { gifted: true }
+}
+
+// ---------- 붐힐 캐릭터 보유·잠금 해제 ----------
+export const ownedChars = (s) => {
+  const a = ensure(s)
+  if (!Array.isArray(a.chars)) a.chars = FREE_CHAR_IDS.slice()
+  for (const id of FREE_CHAR_IDS) if (!a.chars.includes(id)) a.chars.push(id)
+  return a.chars
+}
+export const ownsChar = (s, id) => BOOMHILL_LOOK_IDS.includes(id) && ownedChars(s).includes(id)
+// 판정(순수): { ok, reason: 'unknown'|'free'|'owned'|'notmade'|'server'|'coins'|null, price, need, have }
+export function planBuyChar(s, id, opts = {}) {
+  const c = charOf(id)
+  if (!c) return { ok: false, reason: 'unknown', price: 0, need: 0, have: 0 }
+  const have = Number.isFinite(s.coins) ? Math.max(0, Math.floor(s.coins)) : 0
+  if (opts.serverOn) return { ok: false, reason: 'server', price: c.price, need: 0, have }
+  const a = ensure(s)
+  if (!a.made && !opts.allowBeforeMake) return { ok: false, reason: 'notmade', price: c.price, need: 0, have }
+  if (c.price <= 0) return { ok: false, reason: 'free', price: 0, need: 0, have }
+  if (ownedChars(s).includes(id)) return { ok: false, reason: 'owned', price: c.price, need: 0, have }
+  if (have < c.price) return { ok: false, reason: 'coins', price: c.price, need: c.price - have, have }
+  return { ok: true, reason: null, price: c.price, need: 0, have }
+}
+// 캐릭터를 코인으로 연다: 코인 차감(무료 먼저 → 오래된 유료) → 보유 추가 → (apply 기본 true) 그 캐릭터 모습으로 바꾼다. 실패하면 아무것도 안 바뀐다
+export function buyChar(s, id, opts = {}) {
+  const p = planBuyChar(s, id, opts)
+  if (!p.ok) return p
+  if (!spend(s, p.price)) return { ...p, ok: false, reason: 'coins' }
+  const c = charOf(id)
+  ownedChars(s).push(id)
+  let applied = false
+  if (opts.apply !== false && ensure(s).made) applied = changeLook(s, { look: c.id, hairColor: c.hood, bodyColor: c.suit, skin: c.skin }).ok
+  return { ...p, applied }
 }
 
 // ---------- 보유·착용 ----------

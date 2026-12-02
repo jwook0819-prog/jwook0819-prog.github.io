@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=20'
+import { PRODUCT_TYPES } from '../products.js?v=21'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<{ scene, animations, normScale, yOffset, rot }> | null
@@ -35,10 +35,14 @@ function loadGlb(id) {
           obj.castShadow = true
           obj.receiveShadow = true
           if (obj.material) {
-            // 모바일 렌더링 최적화 및 색감 보정
-            obj.material.roughness = 0.8
-            obj.material.metalness = 0.05
-            obj.material.needsUpdate = true
+            // 모바일 렌더링 최적화 + 색감 보정 (2026-12: 너무 납작해 보이던 것을 광택·환경반사를 살린다)
+            for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) {
+              if (!m) continue
+              m.roughness = 0.52
+              m.metalness = 0.08
+              m.envMapIntensity = 1.15
+              m.needsUpdate = true
+            }
           }
         }
       })
@@ -76,7 +80,7 @@ export function createBoomhillGlbSystem(scene) {
       }
       const clone = SkeletonUtils.clone(asset.scene)
       clone.scale.setScalar(asset.normScale)
-      // 정면 정렬: 180도 Y축 회전 적용
+      // 정면 정렬 (products_boomhill.js 의 rot): 모델 앞면이 +z(카메라)를 보게 한다
       clone.rotation.set(asset.rot[0], asset.rot[1], asset.rot[2])
       clone.position.set(0, asset.yOffset, 0)
 

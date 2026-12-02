@@ -1,11 +1,11 @@
 // 화면 문자열 표 (한국어 기본, English 는 주요 버튼·제목만). t('key', {값}) 로 가져온다.
 // 영어 표에 없는 키는 한국어로 대신 보여 준다. 언어는 저장(settings.lang)에 들어 있다.
-import * as store from '../storage.js?v=20'
-import ES from './locales/es.js?v=20'
-import JA from './locales/ja.js?v=20'
-import TW from './locales/zh-tw.js?v=20'
-import AR from './locales/ar.js?v=20'
-import PT from './locales/pt.js?v=20'
+import * as store from '../storage.js?v=21'
+import ES from './locales/es.js?v=21'
+import JA from './locales/ja.js?v=21'
+import TW from './locales/zh-tw.js?v=21'
+import AR from './locales/ar.js?v=21'
+import PT from './locales/pt.js?v=21'
 
 const KO = {
   tagline: '인형뽑기',
@@ -337,7 +337,8 @@ const KO = {
   worldLockTag: '잠김',
   worldSoonTag: '곧 열려요',
   // 붐힐마을 가상 세계지도 (2026-12)
-  bhwmGateTitle: '다른 세계',
+  bhwmGateTitle: '붐힐마을 한눈에',
+  bhwmGateSub: '지역을 눌러 그 구역의 스테이지로 바로 가요',
   bhwmUnlocked: '새로운 세계가 열렸어요!',
   bhRegionLocked: '{name}을(를) 클리어하면 이 구역이 열려요.',
   // ---- 나라 클리어 ----
@@ -405,7 +406,7 @@ const KO = {
   mkHair: '헤어 선택',
   mkCharTitle: '붐힐마을 캐릭터',
   mkCharPick: '어떤 캐릭터로 시작할까요?',
-  mkCharHint: '캐릭터를 고르면 후드·옷 색을 그 자리에서 바꿀 수 있어요. 옷은 나중에 옷장에서 입어요.',
+  mkCharHint: '다오·배찌는 무료예요. 다른 캐릭터는 코인으로 열 수 있어요. 옷은 나중에 옷장에서 입어요.',
   mkCharCustom: '직접 만들기',
   mkCharCustomSub: '머리 모양·색을 고르기',
   mkLook: '후드 색',
@@ -452,6 +453,21 @@ const KO = {
   scBuyFree: '기본 아이템이라 살 필요가 없어요',
   scBuyFail: '살 수 없었어요. 다시 해 주세요',
   scNeedMake: '캐릭터를 만든 뒤 구매할 수 있어요',
+  chShopHead: '붐힐 캐릭터',
+  chShopSub: '다오·배찌는 무료, 나머지는 코인으로 열어요',
+  chBuyTitle: '{name} 잠금 해제',
+  chBuyBtn: '코인으로 열기',
+  chBuyNote: '열면 바로 이 캐릭터로 바뀌어요',
+  chHaveCoins: '지금 코인 {n}개',
+  chNeedCoinsLong: '코인이 {n}개 모자라요. 스테이지를 깨며 모아 보세요',
+  chNeedCoinsToast: '코인이 {n}개 모자라요',
+  chOwned: '이미 가진 캐릭터예요',
+  chOwnedShort: '보유',
+  chFree: '무료',
+  chNeedMakeFirst: '캐릭터를 먼저 만들어 주세요',
+  chBuyFail: '지금은 열 수 없어요. 잠시 뒤 다시 시도해 주세요',
+  chBuyDone: '{name} 캐릭터를 열었어요!',
+  chWearToast: '{name} 캐릭터로 바뀌었어요',
   scMakeFirst: '캐릭터를 먼저 만들어 보세요',
   scMakeGo: '캐릭터 만들기',
   scPreviewAlt: '내 캐릭터 미리보기',
@@ -999,7 +1015,8 @@ const EN = {
   worldNew: 'Unlocked!',
   worldLockTag: 'Locked',
   worldSoonTag: 'Coming soon',
-  bhwmGateTitle: 'Other worlds',
+  bhwmGateTitle: 'Boomhill at a glance',
+  bhwmGateSub: 'Tap a place to jump straight to its stages',
   bhwmUnlocked: 'A new world has opened!',
   bhRegionLocked: 'Clear {name} to open this area.',
   ccTitle: '{c} cleared!',
@@ -1062,7 +1079,7 @@ const EN = {
   mkHair: 'Hair',
   mkCharTitle: 'Boomhill Character',
   mkCharPick: 'Who will you start as?',
-  mkCharHint: 'Pick a character, then change the hood and suit colors right here. Outfits go on later in the wardrobe.',
+  mkCharHint: 'Dao and Bazzi are free. You can unlock the others with coins. Outfits go on later in the wardrobe.',
   mkCharCustom: 'Create my own',
   mkCharCustomSub: 'Choose hair style & color',
   mkLook: 'Hood color',
@@ -1109,6 +1126,21 @@ const EN = {
   scBuyFree: 'This is a starter item, no need to buy',
   scBuyFail: 'Could not buy. Please try again',
   scNeedMake: 'You can buy items after you make your character',
+  chShopHead: 'Boomhill Characters',
+  chShopSub: 'Dao and Bazzi are free — unlock the rest with coins',
+  chBuyTitle: 'Unlock {name}',
+  chBuyBtn: 'Unlock',
+  chBuyNote: 'You switch to this character right away',
+  chHaveCoins: 'You have {n} coins',
+  chNeedCoinsLong: 'You need {n} more coins. Clear stages to collect them',
+  chNeedCoinsToast: 'You need {n} more coins',
+  chOwned: 'You already own this character',
+  chOwnedShort: 'Owned',
+  chFree: 'Free',
+  chNeedMakeFirst: 'Make your character first',
+  chBuyFail: 'Cannot unlock right now. Please try again later',
+  chBuyDone: 'Unlocked {name}!',
+  chWearToast: 'Switched to {name}',
   scMakeFirst: 'Make your character first',
   scMakeGo: 'Make character',
   scPreviewAlt: 'Character preview',

@@ -1,9 +1,9 @@
 // 비밀 스테이지(포탈) 개방 조건: (8개국 × 20스테이지 모두 클리어) 또는 (후원·결제 트로피 4개 모두 획득) — 둘 중 하나면 열린다.
 // 2026-11-20 사용자 정정: "클리어 + 결제"가 아니라 "클리어 or 결제". 클리어로도, 결제로도 열 수 있다.
 // 읽기 전용 — 저장값을 바꾸지 않는다. (나라 진행 기록: storage.js progress[cid].stars)
-import * as store from './storage.js?v=20'
-import { isUnlimited } from './testMode.js?v=20'
-import { getSupport } from './iap.js?v=20'
+import * as store from './storage.js?v=21'
+import { isUnlimited } from './testMode.js?v=21'
+import { getSupport } from './iap.js?v=21'
 
 export function spaceGateProgress() {
   const s = store.get()

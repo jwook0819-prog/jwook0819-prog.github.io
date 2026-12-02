@@ -4,12 +4,12 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { BIN, CEILING_Y, WALL_OPACITY, PARTITION_HEIGHT } from '../config.js?v=20'
-import { EXIT_INNER, EXIT_POS } from '../machine.js?v=20'
-import { PALETTE, materials } from './palette.js?v=20'
-import { buildCountryDecor, THEME, signStyle } from './cabinetDecor.js?v=20'
-import { countryBackPanel } from './backdrops/panels.js?v=20'
-import { signTexture, SIGN_TEX_W, SIGN_TEX_H, backPanelTexture, feltTexture, glassTexture } from './textures.js?v=20'
+import { BIN, CEILING_Y, WALL_OPACITY, PARTITION_HEIGHT } from '../config.js?v=21'
+import { EXIT_INNER, EXIT_POS } from '../machine.js?v=21'
+import { PALETTE, materials } from './palette.js?v=21'
+import { buildCountryDecor, THEME, signStyle } from './cabinetDecor.js?v=21'
+import { countryBackPanel } from './backdrops/panels.js?v=21'
+import { signTexture, SIGN_TEX_W, SIGN_TEX_H, backPanelTexture, arcadePanelTexture, feltTexture, glassTexture } from './textures.js?v=21'
 
 // 기계 치수 (보이는 모양 기준)
 export const LAYOUT = {
@@ -143,6 +143,36 @@ export function buildCabinet(scene, { stageLabel } = {}) {
   deco.add(new THREE.CylinderGeometry(0.15, 0.15, 0.08, 24), CB.bodyDeep, { x: CP * 0.42, y: top + 0.04, z: cpZ })
   deco.add(new RoundedBoxGeometry(0.32, 0.04, 0.42, 2, 0.015), M.chrome, { x: CP * 1.2, y: top, z: cpZ })
   deco.add(new THREE.BoxGeometry(0.04, 0.02, 0.24), M.dark, { x: CP * 1.2, y: top + 0.025, z: cpZ })
+
+  // 붐힐마을 아케이드 조작부 (2026-12): 반짝이는 물풍선 손잡이 + 아쿠아·골드 원형 버튼. 다른 나라 테마에서는 숨긴다
+  const arcadeCtl = new THREE.Group()
+  arcadeCtl.name = 'arcadeControls'
+  {
+    const glossy = new THREE.MeshPhysicalMaterial({ color: 0x2f8bff, roughness: 0.12, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0x123a92, emissiveIntensity: 0.35 })
+    const aqua = new THREE.MeshStandardMaterial({ color: 0x35e0ff, roughness: 0.3, emissive: 0x35e0ff, emissiveIntensity: 0.7 })
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.35, emissive: 0x6a4a00, emissiveIntensity: 0.3 })
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.135, 18, 14), glossy)
+    knob.position.set(-CP, top + 0.31, cpZ)
+    knob.scale.set(1, 1.08, 1)
+    arcadeCtl.add(knob)
+    const knot = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.08, 8), gold)
+    knot.position.set(-CP, top + 0.47, cpZ)
+    arcadeCtl.add(knot)
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.026, 8, 24), aqua)
+    ring.position.set(CP * 0.42, top + 0.1, cpZ)
+    ring.rotation.x = Math.PI / 2
+    arcadeCtl.add(ring)
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 18), gold)
+    btn.position.set(CP * 0.42, top + 0.11, cpZ)
+    arcadeCtl.add(btn)
+    for (let i = 0; i < 3; i++) {
+      const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 12), i % 2 ? aqua : gold)
+      b2.position.set(CP * 1.2 - 0.12 + i * 0.12, top + 0.035, cpZ + 0.02)
+      arcadeCtl.add(b2)
+    }
+  }
+  arcadeCtl.visible = false
+  root.add(arcadeCtl)
 
   // ---------- 상자 안 ----------
   // 펠트 바닥 (출구 구멍 자리는 비운 L자 모양)
@@ -570,11 +600,18 @@ export function buildCabinet(scene, { stageLabel } = {}) {
     signBoxMat.color.set(th.bodyDeep)
     COL[0].set(th.led[0])
     COL[1].set(th.led[1])
-    // 뒷판 풍경 (CanvasTexture 한 장)
+    // 뒷판 풍경 (CanvasTexture 한 장). 붐힐마을은 광장·관람차·물풍선 그림
     const oldBack = back.material.map
     back.material.map = countryBackPanel(cid)
     back.material.needsUpdate = true
     if (oldBack) oldBack.dispose()
+    // 앞면 아래 무늬 패널: 붐힐마을은 아케이드판, 그 밖은 기존 하트·별 패널
+    const oldPanel = panelMat.map
+    panelMat.map = cid === 'boomhill' ? arcadePanelTexture() : backPanelTexture()
+    panelMat.needsUpdate = true
+    if (oldPanel) oldPanel.dispose()
+    // 아케이드 조이스틱·버튼 장식은 붐힐마을에서만
+    arcadeCtl.visible = cid === 'boomhill'
     // 간판 그림
     curSignStyle = signStyle(cid)
     const oldSign = signTex

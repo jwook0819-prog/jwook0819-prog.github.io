@@ -672,3 +672,29 @@
   .mk-bhpic { width: 36px; height: 36px; }
   .mk-bhsub { display: none; }
 }
+
+/* 잠긴 붐힐 캐릭터 (2026-12): 다오·배찌만 무료, 나머지는 코인으로 연다 */
+.mk-bhcard.locked {
+  background: linear-gradient(180deg, #eef2fb, #dde5f5);
+  color: #5f6b86;
+}
+.mk-bhcard.locked .mk-bhpic {
+  filter: saturate(0.55) brightness(1.04);
+  opacity: 0.9;
+}
+.mk-bhlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #ffe066;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.mk-bhlock svg {
+  width: 10px;
+  height: 10px;
+}

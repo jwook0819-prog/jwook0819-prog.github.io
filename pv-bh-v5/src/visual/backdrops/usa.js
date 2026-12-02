@@ -1,6 +1,6 @@
 // 미국: 맑은 낮의 도시 교차로 — 아스팔트·횡단보도·야구장 대각선 잔디, 가로등·소화전·옐로 캡·야구장 조명, 멀리 자유의 여신상·맨해튼·금문교풍 다리, 깜빡이는 네온
 import * as THREE from 'three'
-import { TAU, rng, ell, poly, disc, hazeOver, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, glow } from './draw.js?v=20'
+import { TAU, rng, ell, poly, disc, hazeOver, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, glow } from './draw.js?v=21'
 
 const Y0 = FLOOR_Y
 

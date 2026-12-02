@@ -248,6 +248,24 @@ export function buildBoomhillVillage(k, { track = (o) => o } = {}) {
   g.add(balloonBasket(k, track, { x: 2.6, z: 4.9, scale: 1 }))
   g.add(balloonBasket(k, track, { x: -2.9, z: 5.4, scale: 0.82, ry: 0.6 }))
 
+  // 2-2) 거대 루찌 코인 조형물 (광장 서쪽)
+  const lu = lucciStatue(k, track, { x: -5.4, z: -7.0 })
+  g.add(lu.group); upd.push(lu.update)
+
+  // 2-3) 크아 컬러 블록 담장 (광장 둘레 세 구간 — 길이 지나가는 자리는 비운다)
+  g.add(blockWall(k, track, { r: 7.1, a0: -135, a1: -108, n: 6 }))
+  g.add(blockWall(k, track, { r: 7.1, a0: -66, a1: -40, n: 6 }))
+  g.add(blockWall(k, track, { r: 8.4, a0: 100, a1: 126, n: 6, scale: 0.9 }))
+
+  // 2-4) 크아 아이템 박스 (물음표·바늘·물풍선)
+  g.add(itemBox(k, track, { x: -8.6, z: 2.4, ry: 0.6 }))
+  g.add(itemBox(k, track, { x: 7.0, z: -6.2, ry: -0.5, scale: 0.9 }))
+
+  // 2-5) 다오·배찌 컬러 눈사람 + 스노우볼 (겨울 + 붐힐 캐릭터 색)
+  g.add(hoodSnowman(k, track, { x: 2.4, z: -7.6, ry: -0.4, hood: '#2F7BFF', suit: '#2F7BFF' }))
+  g.add(hoodSnowman(k, track, { x: 3.5, z: -7.1, ry: 0.3, hood: '#FF4D5E', suit: '#FF4D5E', scale: 0.92 }))
+  g.add(snowGlobe(k, track, { x: 5.2, z: 5.0, scale: 1.1 }))
+
   // 3) 아케이드 부스 (서쪽, 상점 쪽)
   g.add(arcadeBooth(k, track, { x: -10.6, z: 5.2, ry: 0.5 }))
 
@@ -326,6 +344,11 @@ export function buildBoomhillHouse(k, { hx, hz, track = (o) => o } = {}) {
   poster.add(k.box(0.9, 0.12, 0.03, k.glow(GOLD, 0.9), 0, -0.55, 0.1, { shadow: false }))
   g.add(poster)
 
+  // 붐힐 러그 (문 앞) + 책상 위 미니 인형뽑기 기계 + 벽 포스터 (관람차)
+  g.add(boomhillRug(k, { x: 0, z: 3.6, r: 1.3 }))
+  g.add(miniClaw(k, { x: 2.5, y: 1.13, z: -6.25, ry: -0.25, scale: 1 }))
+  g.add(boomhillPoster(k, { x: -hx + 0.14, y: 2.55, z: 0.9, ry: Math.PI / 2 }))
+
   // 물방울 파티클: 방 안을 둥실둥실
   const dr = makeDroplets(track, { box: [-hx + 0.8, hx - 0.8, 0.6, 3.2, -hz + 0.8, hz - 1.2], n: 34, size: 0.1, seed: 57 })
   g.add(dr.points); upd.push(dr.update)
@@ -337,4 +360,192 @@ export function buildBoomhillHouse(k, { hx, hz, track = (o) => o } = {}) {
   })
 
   return { group: g, update(t) { for (const f of upd) f(t) } }
+}
+
+// ---------- 2026-12: 넥슨 IP 요소 확대 ----------
+// 크아 컬러 블록 담장: 파랑·빨강 블록에 흰 테두리와 위쪽 돌기. a0~a1(도) 원호를 따라 놓는다
+function blockWall(k, track, { r = 7.2, a0 = 0, a1 = 60, n = 7, scale = 1 }) {
+  const g = new THREE.Group()
+  const cols = [BLUE, RED, GOLD, MINT]
+  for (let i = 0; i < n; i++) {
+    const a = ((a0 + ((a1 - a0) * (i + 0.5)) / n) * Math.PI) / 180
+    const x = Math.cos(a) * r
+    const z = Math.sin(a) * r
+    const w = 0.86 * scale
+    const h = 0.6 * scale
+    const b = k.box(w, h, w * 0.82, k.mat(cols[i % 4], { roughness: 0.55 }), x, h / 2, z)
+    b.rotation.y = -a
+    g.add(b)
+    const cap = k.box(w * 0.9, 0.1 * scale, w * 0.72, k.mat(WHITE), x, h + 0.03, z)
+    cap.rotation.y = -a
+    g.add(cap)
+    for (const off of [-0.24, 0.24]) {
+      const sx = Math.cos(-a) * off
+      const sz = Math.sin(-a) * off
+      g.add(k.cyl(0.1 * scale, 0.1 * scale, k.mat(cols[i % 4]), x + sx, h + 0.12 * scale, z + sz, { seg: 10 }))
+    }
+  }
+  return g
+}
+
+// 크아 아이템 박스: 노란 상자 + 물음표 + 위로 솟은 바늘 + 옆에 놓인 물풍선
+function itemBox(k, track, { x, z, ry = 0, scale = 1 }) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  g.rotation.y = ry
+  const s = scale
+  g.add(k.box(1.1 * s, 1.0 * s, 1.1 * s, k.mat('#FFC93C', { roughness: 0.5 }), 0, 0.5 * s, 0))
+  g.add(k.box(1.16 * s, 0.14 * s, 1.16 * s, k.mat('#F2A71B'), 0, 1.02 * s, 0, { shadow: false }))
+  g.add(k.box(1.16 * s, 0.1 * s, 1.16 * s, k.mat('#F2A71B'), 0, 0.16 * s, 0, { shadow: false }))
+  // 물음표 (작은 상자 세 개로)
+  g.add(k.box(0.18 * s, 0.42 * s, 0.06, k.glow(NAVY, 0.35), 0, 0.66 * s, 0.56 * s * 0.98, { shadow: false }))
+  g.add(k.box(0.4 * s, 0.16 * s, 0.06, k.glow(NAVY, 0.35), 0.1 * s, 0.86 * s, 0.56 * s * 0.98, { shadow: false }))
+  g.add(k.box(0.16 * s, 0.16 * s, 0.06, k.glow(NAVY, 0.35), 0, 0.32 * s, 0.56 * s * 0.98, { shadow: false }))
+  // 바늘 (크아 필수 아이템): 은색 막대 + 파란 손잡이 + 실
+  const needle = k.cyl(0.03 * s, 1.15 * s, k.mat('#DCE6F5', { roughness: 0.25, metalness: 0.5 }), 0.42 * s, 1.55 * s, -0.2 * s, { seg: 8 })
+  needle.rotation.z = 0.32
+  g.add(needle)
+  g.add(k.ball(0.11 * s, k.glow(RED, 0.25), 0.25 * s, 2.08 * s, -0.2 * s))
+  g.add(k.torus(0.16 * s, 0.02 * s, k.mat('#E6F2FF'), 0.25 * s, 2.22 * s, -0.2 * s, 0))
+  // 옆에 놓인 물풍선
+  const cache = new Map()
+  const b = makeBalloon(track, { r: 0.26 * s, color: BLUE, cache })
+  b.position.set(-0.78 * s, 0.26 * s, 0.3 * s)
+  g.add(b)
+  return g
+}
+
+// 거대 루찌 코인 조형물: 받침 + 금화(별 문양)가 천천히 돈다
+function lucciStatue(k, track, { x, z }) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  g.add(k.cyl(1.0, 0.22, k.mat(DEEP, { roughness: 0.6 }), 0, 0.11, 0, { seg: 22 }))
+  g.add(k.cyl(0.72, 0.26, k.mat('#E6F2FF', { roughness: 0.4 }), 0, 0.3, 0, { seg: 20 }))
+  g.add(k.cyl(0.3, 1.5, k.mat('#DCE6F5', { roughness: 0.3, metalness: 0.4 }), 0, 1.1, 0, { seg: 12 }))
+  const coin = new THREE.Group()
+  coin.position.y = 2.3
+  coin.add(k.cyl(0.78, 0.16, k.mat(GOLD, { roughness: 0.28, metalness: 0.45, emissive: 0x6a4a00, emissiveIntensity: 0.25 }), 0, 0, 0, { seg: 26, rx: Math.PI / 2 }))
+  coin.add(k.cyl(0.6, 0.2, k.mat('#FFE885', { roughness: 0.3, metalness: 0.35 }), 0, 0, 0, { seg: 24, rx: Math.PI / 2 }))
+  // 별 문양 (작은 조각 여섯 개)
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2 - Math.PI / 2
+    coin.add(k.box(0.16, 0.16, 0.06, k.glow('#C99A1F', 0.4), Math.cos(a) * 0.2, Math.sin(a) * 0.2, 0.11, { shadow: false }))
+  }
+  coin.add(k.ball(0.12, k.glow('#C99A1F', 0.3), 0, 0, 0.13))
+  g.add(coin)
+  return { group: g, update(t) { coin.rotation.y = t * 0.9 } }
+}
+
+// 다오·배찌 컬러 눈사람: 후드를 쓴 눈사람 (파랑 = 다오, 빨강 = 배찌)
+function hoodSnowman(k, track, { x, z, ry = 0, hood = BLUE, suit = BLUE, scale = 1 }) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  g.rotation.y = ry
+  const s = scale
+  const snow = k.mat(WHITE, { roughness: 1 })
+  g.add(k.ball(0.52 * s, snow, 0, 0.48 * s, 0))
+  g.add(k.ball(0.38 * s, snow, 0, 1.16 * s, 0))
+  g.add(k.ball(0.3 * s, snow, 0, 1.7 * s, 0))
+  // 후드 (머리를 감싸는 둥근 덮개) + 귀
+  g.add(k.ball(0.33 * s, k.mat(hood, { roughness: 0.7 }), 0, 1.74 * s, -0.03 * s))
+  for (const sx of [-1, 1]) g.add(k.ball(0.1 * s, k.mat(hood, { roughness: 0.7 }), sx * 0.3 * s, 1.7 * s, 0))
+  // 얼굴 패치
+  g.add(k.ball(0.235 * s, k.mat('#FBE5D6', { roughness: 0.9 }), 0, 1.68 * s, 0.13 * s))
+  const dark = k.mat(NAVY)
+  for (const sx of [-1, 1]) g.add(k.ball(0.035 * s, dark, sx * 0.08 * s, 1.72 * s, 0.33 * s))
+  const nose = k.cone(0.04 * s, 0.2 * s, k.mat('#FF8A1F'), 0, 1.63 * s, 0.36 * s, 8)
+  nose.rotation.x = Math.PI / 2
+  g.add(nose)
+  // 목도리 + 단추 + 팔
+  g.add(k.torus(0.3 * s, 0.07 * s, k.mat(suit), 0, 1.4 * s, 0, Math.PI / 2))
+  for (let i = 0; i < 3; i++) g.add(k.ball(0.035 * s, dark, 0, 1.2 * s - i * 0.18 * s, 0.36 * s))
+  for (const sx of [-1, 1]) {
+    const arm = k.cyl(0.025 * s, 0.5 * s, k.mat('#8A5A32'), sx * 0.52 * s, 1.16 * s, 0, { seg: 5 })
+    arm.rotation.z = sx * 1.0
+    g.add(arm)
+  }
+  return g
+}
+
+// 스노우볼: 유리 돔 속에 작은 트리·물풍선·눈
+function snowGlobe(k, track, { x, z, scale = 1 }) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  const s = scale
+  g.add(k.cyl(0.52 * s, 0.2 * s, k.mat('#B07A46', { roughness: 0.7 }), 0, 0.32 * s, 0, { seg: 18 }))
+  g.add(k.cyl(0.46 * s, 0.22 * s, k.mat(GOLD, { roughness: 0.4, metalness: 0.3 }), 0, 0.2 * s, 0, { seg: 18 }))
+  const dome = new THREE.Mesh(
+    k.geo(`globe${s}`, () => new THREE.SphereGeometry(0.5 * s, 18, 12)),
+    k.mat('#BFE9FF', { transparent: true, opacity: 0.34, roughness: 0.06, metalness: 0.1 }),
+  )
+  dome.position.y = 0.78 * s
+  g.add(dome)
+  g.add(k.cyl(0.06 * s, 0.24 * s, k.mat('#7A4A2A'), 0, 0.62 * s, 0, { seg: 6 }))
+  g.add(k.cone(0.24 * s, 0.42 * s, k.mat('#1F7A46'), 0, 0.9 * s, 0, 10))
+  g.add(k.cone(0.17 * s, 0.3 * s, k.mat('#27904F'), 0, 1.06 * s, 0, 10))
+  g.add(k.ball(0.05 * s, k.glow(GOLD, 0.8), 0, 1.24 * s, 0))
+  for (const [bx, bz, c] of [[0.24, 0.14, RED], [-0.22, -0.12, BLUE], [0.1, -0.24, MINT]]) g.add(k.ball(0.07 * s, k.mat(c, { transparent: true, opacity: 0.85 }), bx * s, 0.66 * s, bz * s))
+  return g
+}
+
+// 집 안: 붐힐 러그 (물풍선 문양 둥근 카펫)
+function boomhillRug(k, { x = 0, z = 2.6, r = 1.5 }) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  g.add(k.cyl(r, 0.04, k.mat('#1B4BB0', { roughness: 0.95 }), 0, 0.02, 0, { shadow: false }))
+  g.add(k.cyl(r * 0.82, 0.05, k.mat('#2F7BFF', { roughness: 0.95 }), 0, 0.035, 0, { shadow: false }))
+  g.add(k.cyl(r * 0.5, 0.06, k.mat('#E8F6FF', { roughness: 0.95 }), 0, 0.05, 0, { shadow: false }))
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2
+    g.add(k.ball(0.11, k.mat(i % 2 ? RED : MINT, { roughness: 0.9 }), Math.cos(a) * r * 0.66, 0.07, Math.sin(a) * r * 0.66))
+  }
+  return g
+}
+
+// 집 안: 미니 인형뽑기 기계 (책상·선반 위). 유리 상자 + 집게 + 인형 세 마리
+function miniClaw(k, { x, y, z, ry = 0, scale = 1 }) {
+  const g = new THREE.Group()
+  g.position.set(x, y, z)
+  g.rotation.y = ry
+  const s = scale
+  g.add(k.box(0.62 * s, 0.1 * s, 0.5 * s, k.mat(DEEP), 0, 0.05 * s, 0))
+  g.add(k.box(0.62 * s, 0.12 * s, 0.5 * s, k.mat(BLUE), 0, 0.66 * s, 0))
+  const glass = new THREE.Mesh(k.geo(`miniGlass${s}`, () => new THREE.BoxGeometry(0.58 * s, 0.5 * s, 0.46 * s)), k.mat('#DFF2FF', { transparent: true, opacity: 0.3, roughness: 0.1 }))
+  glass.position.y = 0.36 * s
+  g.add(glass)
+  // 집게
+  g.add(k.cyl(0.012 * s, 0.2 * s, k.mat('#C9CED6'), 0, 0.5 * s, 0, { seg: 6 }))
+  for (const a of [-0.5, 0.5]) {
+    const arm = k.box(0.02 * s, 0.14 * s, 0.02 * s, k.mat('#C9CED6'), Math.sin(a) * 0.06 * s, 0.36 * s, Math.cos(a) * 0.06 * s)
+    arm.rotation.z = a
+    g.add(arm)
+  }
+  // 인형 세 마리 (물풍선 색)
+  for (const [dx, dz, c] of [[-0.14, 0.06, BLUE], [0.12, 0.02, RED], [0.0, -0.14, GOLD]]) {
+    g.add(k.ball(0.075 * s, k.mat(c), dx * s, 0.15 * s, dz * s))
+    g.add(k.ball(0.05 * s, k.mat('#FBE5D6'), dx * s, 0.24 * s, dz * s))
+  }
+  return g
+}
+
+// 집 안: 붐힐 아케이드 포스터 2호 (관람차 그림 + 글자 블록)
+function boomhillPoster(k, { x, y, z, ry = 0 }) {
+  const g = new THREE.Group()
+  g.position.set(x, y, z)
+  g.rotation.y = ry
+  g.add(k.box(1.5, 1.9, 0.06, k.mat('#FFF6DE', { roughness: 0.9 }), 0, 0, 0))
+  g.add(k.box(1.34, 1.72, 0.04, k.mat('#1B3FA8', { roughness: 0.8 }), 0, 0.02, 0.04, { shadow: false }))
+  // 관람차
+  g.add(k.torus(0.36, 0.03, k.mat('#BFE8FF'), 0, 0.28, 0.08, 0))
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2
+    const spoke = k.box(0.02, 0.72, 0.02, k.mat('#BFE8FF'), 0, 0.28, 0.08, { shadow: false })
+    spoke.rotation.z = a
+    g.add(spoke)
+    g.add(k.ball(0.05, k.mat([RED, GOLD, MINT, BLUE][i % 4]), Math.cos(a) * 0.36, 0.28 + Math.sin(a) * 0.36, 0.1))
+  }
+  g.add(k.ball(0.07, k.glow('#FFE066', 0.6), 0, 0.28, 0.1))
+  g.add(k.box(1.0, 0.1, 0.03, k.glow(GOLD, 0.7), 0, -0.62, 0.08, { shadow: false }))
+  g.add(k.box(0.72, 0.08, 0.03, k.glow(MINT, 0.6), 0, -0.76, 0.08, { shadow: false }))
+  return g
 }

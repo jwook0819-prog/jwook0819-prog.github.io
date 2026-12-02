@@ -1,35 +1,19 @@
 // 나라 목록과 해금·클리어 규칙 (docs/WORLD_TOUR.md, MONETIZATION.md 4-1). 무작위 없음.
 // 해금 = 앞 나라 클리어만. 한국·일본·프랑스·미국·브라질이 모두 열려 있다(available). 아직 안 만든 나라는 해금돼도 "곧 열려요".
-import * as store from './storage.js?v=20'
-import { rw } from './rules.js?v=20'
-import { isUnlimited } from './testMode.js?v=20'
-import { SERVER_ON } from './server/config.js?v=20'
-import { claim } from './server/sync.js?v=20'
-import { stageCount, hasStage } from './stage.js?v=20'
-import { hasCountryUnlock } from './iap.js?v=20'
-import { openedByProgress } from './shopRules.js?v=20'
+import * as store from './storage.js?v=21'
+import { rw } from './rules.js?v=21'
+import { isUnlimited } from './testMode.js?v=21'
+import { SERVER_ON } from './server/config.js?v=21'
+import { claim } from './server/sync.js?v=21'
+import { stageCount, hasStage } from './stage.js?v=21'
+import { hasCountryUnlock } from './iap.js?v=21'
+import { openedByProgress } from './shopRules.js?v=21'
 
 // clearReward: 나라 클리어 보상(1회) · setReward: 나라 도감 6종 완성 보상(1회). 수치는 옛 값에 rules.js 의 rw()(절반)를 적용
+// 2026-12: 세계지도가 붐힐마을 세계관 하나로 정리됐다 — 다른 나라(한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다)는 목록에서 뺐다.
+// 저장 칸(storage.js COUNTRY_IDS)과 스테이지 데이터는 남겨 두어 옛 저장·도감 기록이 깨지지 않게 한다(화면에는 붐힐마을만 보인다).
 export const COUNTRIES = [
   { id: 'boomhill', name: { ko: '붐힐마을', en: 'Boomhill' }, available: true, clearReward: rw(300), setReward: rw(100), theme: ['#38b0ff', '#1b4b9b'] },
-  { id: 'korea', name: { ko: '한국', en: 'Korea' }, available: true, clearReward: rw(300), setReward: rw(100), theme: ['#d9c4ff', '#9b74ff'] },
-  { id: 'japan', name: { ko: '일본', en: 'Japan' }, available: true, clearReward: rw(400), setReward: rw(150), theme: ['#ffd0dc', '#ff7a9c'] },
-  { id: 'france', name: { ko: '프랑스', en: 'France' }, available: true, clearReward: rw(500), setReward: rw(200), theme: ['#cfe3ff', '#5f93ff'] },
-  { id: 'usa', name: { ko: '미국', en: 'USA' }, available: true, clearReward: rw(600), setReward: rw(250), theme: ['#ffd9b8', '#ff8a4c'] },
-  { id: 'brazil', name: { ko: '브라질', en: 'Brazil' }, available: true, clearReward: rw(800), setReward: rw(300), theme: ['#c8f5b8', '#3fc97a'] },
-  // 6번째 나라 호주(클리어 보상 360·도감 140). 스테이지 데이터(stage.js BY_COUNTRY)와 저장 칸(storage.js COUNTRY_IDS)이 둘 다 생기기 전에는
-  // 목록에 넣지 않는다 — 한쪽만 있으면 저장 칸 조회(progress[id])나 도감 조회에서 앱이 깨지므로, 준비되면 자동으로 나타난다
-  ...(hasStage('australia', 1) && store.COUNTRY_IDS.includes('australia')
-    ? [{ id: 'australia', name: { ko: '호주', en: 'Australia' }, available: true, clearReward: rw(900), setReward: rw(350), theme: ['#ffe7a3', '#f2a93b'] }]
-    : []),
-  // 7번째 나라 뉴질랜드(클리어 보상 380·도감 160). 호주와 같은 이유로 스테이지 데이터·저장 칸이 둘 다 있을 때만 나타난다
-  ...(hasStage('newzealand', 1) && store.COUNTRY_IDS.includes('newzealand')
-    ? [{ id: 'newzealand', name: { ko: '뉴질랜드', en: 'New Zealand' }, available: true, clearReward: rw(950), setReward: rw(400), theme: ['#c9f2e9', '#14b8a6'] }]
-    : []),
-  // 8번째 나라 캐나다(클리어 보상 400·도감 180). 같은 이유로 스테이지 데이터·저장 칸이 둘 다 있을 때만 나타난다
-  ...(hasStage('canada', 1) && store.COUNTRY_IDS.includes('canada')
-    ? [{ id: 'canada', name: { ko: '캐나다', en: 'Canada' }, available: true, clearReward: rw(1000), setReward: rw(450), theme: ['#ffd9d6', '#e5484d'] }]
-    : []),
 ]
 
 // 별 최대치 = 스테이지 수 × 3 (스테이지 데이터 길이 기준: 10개든 20개든 따라간다)

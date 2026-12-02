@@ -1,7 +1,7 @@
 // 코드로 그리는 텍스처 모음 (캔버스 → Three.js 텍스처). 외부 이미지 파일 없음.
 // 모두 작게(최대 1024×512) 만들어 모바일 메모리를 아낀다.
 import * as THREE from 'three'
-import { PALETTE } from './palette.js?v=20'
+import { PALETTE } from './palette.js?v=21'
 
 function canvas(w, h) {
   const c = document.createElement('canvas')
@@ -159,7 +159,19 @@ export function signTexture(stageLabel = '1-1 · 한국 KOREA', style = null) {
     g.arc(r() * 1024, 30 + r() * 124, 5 + r() * 10, 0, Math.PI * 2)
     g.fill()
   }
-  if (style && !style.korean) {
+  if (style && style.arcade) {
+    // 붐힐마을 아케이드 간판: 위아래 물방울 띠 + 양끝 물풍선 엠블럼 + 네온 테두리. 제목은 BOOMHILL ARCADE
+    style.band(g, 40, 6, 944, 16)
+    style.band(g, 40, 162, 944, 16)
+    style.orn(g, 96, 92, 44)
+    style.orn(g, 928, 92, 44)
+    g.save()
+    roundRectPath(g, 3, 3, SIGN_TEX_W - 6, SIGN_TEX_H - 6, 32)
+    g.strokeStyle = 'rgba(53,224,255,0.9)'
+    g.lineWidth = 5
+    g.stroke()
+    g.restore()
+  } else if (style && !style.korean) {
     style.band(g, 40, 8, 944, 18)
     style.band(g, 40, 158, 944, 18)
     style.orn(g, 108, 96, 50)
@@ -175,6 +187,27 @@ export function signTexture(stageLabel = '1-1 · 한국 KOREA', style = null) {
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   g.lineJoin = 'round'
+  if (style && style.arcade) {
+    // BOOMHILL ARCADE (영문 크게) + 붐힐마을 인형뽑기 (한글 작게)
+    g.font = `82px ${font}`
+    g.fillStyle = style.shadow
+    g.fillText('BOOMHILL ARCADE', 512, 96)
+    g.fillStyle = '#0a1a4a'
+    g.fillText('BOOMHILL ARCADE', 512, 92)
+    g.lineWidth = 13
+    g.strokeStyle = '#0a1a4a'
+    g.strokeText('BOOMHILL ARCADE', 512, 86)
+    const grd = g.createLinearGradient(0, 50, 0, 122)
+    grd.addColorStop(0, '#ffffff')
+    grd.addColorStop(1, '#bfefff')
+    g.fillStyle = grd
+    g.fillText('BOOMHILL ARCADE', 512, 86)
+    g.font = `30px ${font}`
+    g.lineWidth = 6
+    g.strokeText('붐힐마을 인형뽑기', 512, 146)
+    g.fillStyle = '#ffe066'
+    g.fillText('붐힐마을 인형뽑기', 512, 146)
+  } else {
   g.font = `84px ${font}`
   // 아래 그림자 → 진한 테두리 → 흰 글자 (입체 스티커 느낌)
   g.fillStyle = style ? style.shadow : '#8a1846'
@@ -189,6 +222,7 @@ export function signTexture(stageLabel = '1-1 · 한국 KOREA', style = null) {
   g.strokeText('ONE MORE GRAB', 512, 140)
   g.fillStyle = '#ffe066'
   g.fillText('ONE MORE GRAB', 512, 140)
+  }
   // 스테이지 표시 (위 단청 띠 가운데에 걸친 크림색 알약)
   g.font = `26px ${font}`
   const lw = g.measureText(stageLabel).width + 36
@@ -277,6 +311,61 @@ export function koreaBackPanelTexture() {
   roof(600, 280, 80, 250, 'rgba(236,120,165,0.45)')
   roof(650, 260, 70, 110, 'rgba(214,92,142,0.55)')
   roof(560, 300, 90, 440, 'rgba(236,120,165,0.4)')
+  return toTexture(c)
+}
+
+// 기계 앞면 아래 무늬 패널 — 붐힐마을 아케이드판 (2026-12): 남색 바탕 + 물풍선 엠블럼 + 깃발 줄 + 별
+// (예전 분홍 하트·별 패널 대신 붐힐마을 테마에서만 쓴다)
+export function arcadePanelTexture() {
+  const [c, g] = canvas(512, 512)
+  const grad = g.createLinearGradient(0, 0, 512, 512)
+  grad.addColorStop(0, '#123a92')
+  grad.addColorStop(0.55, '#1b4bb0')
+  grad.addColorStop(1, '#0a1a4a')
+  g.fillStyle = grad
+  g.fillRect(0, 0, 512, 512)
+  // 별·물방울 잔무늬
+  const r = rng(19)
+  for (let i = 0; i < 60; i++) {
+    const x = r() * 512
+    const y = r() * 512
+    if (i % 3 === 0) star(g, x, y, 4 + r() * 5)
+    else {
+      g.fillStyle = i % 2 ? 'rgba(53,224,255,0.35)' : 'rgba(255,255,255,0.22)'
+      g.beginPath(); g.arc(x, y, 2.5 + r() * 4, 0, Math.PI * 2); g.fill()
+    }
+    g.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.5)' : g.fillStyle
+  }
+  // 가운데 물풍선 엠블럼
+  const cx = 256
+  const cy = 236
+  g.fillStyle = 'rgba(255,255,255,0.14)'
+  g.beginPath(); g.arc(cx, cy, 128, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#2f8bff'
+  g.beginPath(); g.arc(cx, cy, 86, 0, Math.PI * 2); g.fill()
+  g.lineWidth = 8
+  g.strokeStyle = '#0a1a4a'
+  g.stroke()
+  g.fillStyle = 'rgba(255,255,255,0.8)'
+  g.beginPath(); g.arc(cx - 30, cy - 30, 22, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#2f8b4a'
+  g.beginPath(); g.arc(cx + 30, cy + 26, 16, 0, Math.PI * 2); g.fill()
+  // 위아래 깃발 줄
+  const flag = (y, n) => {
+    const cols = ['#ff7b8a', '#ffd15c', '#5fd8b8', '#ffffff']
+    g.strokeStyle = 'rgba(255,255,255,0.7)'
+    g.lineWidth = 3
+    g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(256, y + 46, 512, y); g.stroke()
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n
+      const x = t * 512
+      const yy = y + Math.sin(t * Math.PI) * 46
+      g.fillStyle = cols[i % 4]
+      g.beginPath(); g.moveTo(x - 11, yy); g.lineTo(x + 11, yy); g.lineTo(x, yy + 22); g.closePath(); g.fill()
+    }
+  }
+  flag(54, 11)
+  flag(430, 11)
   return toTexture(c)
 }
 

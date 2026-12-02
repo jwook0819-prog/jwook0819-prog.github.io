@@ -3,14 +3,16 @@
 //  카드를 누르면 상세 팝업('shopitem', screens/shopItemPopup.js)에서 3D 미리보기와 구매/장착을 한다. 이 탭에는 캐릭터 미리보기가 없다.
 //  만들기를 끝내지 않았어도 목록은 그대로 보이고(속옷 차림 몸 미리보기) 위에 '캐릭터를 만든 뒤 구매할 수 있어요' 한 줄만 보인다. 여기서 캐릭터를 만들지 않는다(만들기는 첫 접속 팝업·홈·캐릭터 페이지에서만).
 
-import { h, icon } from '../ui/dom.js?v=20'
-import { t, pick } from '../ui/i18n.js?v=20'
-import * as store from '../storage.js?v=20'
-import { AVATAR_ALL } from '../config.js?v=20'
-import { SERVER_ON } from '../server/config.js?v=20'
-import { SLOTS, GRADE_NAME, STARTER_SET } from '../avatar/avatarData.js?v=20'
-import { lookKey } from '../avatar/avatarLook.js?v=20'
-import { cardState, listItems, gradesWithItems, viewAvatar } from '../avatar/tryon.js?v=20'
+import { h, icon } from '../ui/dom.js?v=21'
+import { t, pick } from '../ui/i18n.js?v=21'
+import * as store from '../storage.js?v=21'
+import { AVATAR_ALL } from '../config.js?v=21'
+import { SERVER_ON } from '../server/config.js?v=21'
+import { SLOTS, GRADE_NAME, STARTER_SET, BOOMHILL_CHARS, HAIR_COLORS } from '../avatar/avatarData.js?v=21'
+import { lookKey } from '../avatar/avatarLook.js?v=21'
+import { cardState, listItems, gradesWithItems, viewAvatar } from '../avatar/tryon.js?v=21'
+import { changeLook } from '../avatar/avatar.js?v=21'
+import { openCharPurchase, charFaceSvg } from './charBuy.js?v=21'
 
 const SLOT_EMOJI = { hat: '🧢', top: '👕', bottom: '👖', shoes: '👟', acc: '🎒' }
 const n = (v) => v.toLocaleString('en-US')
@@ -27,13 +29,49 @@ export function createShopChar(ctx, { goCoins }) {
   let snapP = null
 
   // ---------- 뼈대 ----------
+  const charSec = h('div', { class: 'sc-chars' })
   const filterBar = h('div', { class: 'sc-filter' })
   const gridWrap = h('div', { class: 'sc-gridwrap' })
   const need = h('p', { class: 'sc-need', hidden: true }, t('scNeedMake'))
-  const main = h('div', { class: 'sc-main' }, need, filterBar, gridWrap)
+  const main = h('div', { class: 'sc-main' }, charSec, need, filterBar, gridWrap)
   const el = h('div', { class: 'sc' }, main)
 
-  const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=20').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
+  // ---------- 붐힐 캐릭터 (다오·배찌 무료 / 나머지 코인 잠금 해제) ----------
+  //  가진 캐릭터를 누르면 그 캐릭터로 바뀌고, 잠긴 캐릭터는 가격과 함께 잠금 해제 팝업이 열린다.
+  function renderChars(s) {
+    const a = s.avatar || {}
+    const made = !!a.made
+    const owned = a.chars || []
+    const row = h('div', { class: 'sc-charrow' }, ...BOOMHILL_CHARS.map((c) => {
+      const locked = c.price > 0 && !owned.includes(c.id)
+      return h(
+        'button',
+        {
+          type: 'button',
+          class: `sc-charcard${a.look === c.id ? ' on' : ''}${locked ? ' locked' : ''}`,
+          style: `--hood:${(HAIR_COLORS.find((x) => x.id === c.hood) || HAIR_COLORS[0]).color}`,
+          'aria-label': `${pick(c.name)}${locked ? ` ${n(c.price)}` : ''}`,
+          onclick: () => {
+            if (locked) return openCharPurchase(ctx, c.id, { onDone: () => update() })
+            if (!made) return ctx.toast(t('scNeedMake'))
+            store.update((x) => changeLook(x, { look: c.id, hairColor: c.hood, bodyColor: c.suit, skin: c.skin }))
+            ctx.toast(t('chWearToast', { name: pick(c.name) }))
+            update()
+          },
+        },
+        h('span', { class: 'sc-charpic', html: charFaceSvg(c.id, 52) }),
+        h('span', { class: 'sc-charname' }, pick(c.name)),
+        locked ? h('small', { class: 'sc-charlock' }, icon('lock'), h('span', { class: 'num' }, n(c.price))) : h('small', { class: 'sc-charfree' }, c.price === 0 ? t('chFree') : t('chOwnedShort')),
+      )
+    }))
+    charSec.replaceChildren(
+      h('h3', { class: 'shop-sec sc-charhead' }, t('chShopHead')),
+      h('p', { class: 'shop-sec-sub' }, t('chShopSub')),
+      row,
+    )
+  }
+
+  const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=21').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
 
   // ---------- 아이템 그림 (아이템을 입은 내 캐릭터의 얼굴·상반신 확대 등 기존 그림 찍기) ----------
   function thumbState(a, item) {
@@ -144,6 +182,7 @@ export function createShopChar(ctx, { goCoins }) {
     const a = viewAvatar(s.avatar)
     need.hidden = a.made
     need.textContent = t('scNeedMake')
+    renderChars(s)
     renderFilter(s)
     renderGrid(a, s, resetScroll)
   }

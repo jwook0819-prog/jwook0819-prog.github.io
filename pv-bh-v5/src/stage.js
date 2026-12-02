@@ -1,21 +1,21 @@
-import { STAGES_BOOMHILL, BOOMHILL_NAME } from './stages/boomhill.js?v=20'
+import { STAGES_BOOMHILL, BOOMHILL_NAME } from './stages/boomhill.js?v=21'
 // 스테이지 데이터와 퀘스트·별 계산
-import { LANG } from './config.js?v=20'
-import { questProductName, PRODUCT_TYPES } from './products.js?v=20'
-import { STAGES_KOREA, KOREA_NAME } from './stages/korea.js?v=20'
-import { STAGES_JAPAN, JAPAN_NAME } from './stages/japan.js?v=20'
-import { STAGES_FRANCE, FRANCE_NAME } from './stages/france.js?v=20'
-import { STAGES_USA, USA_NAME } from './stages/usa.js?v=20'
-import { STAGES_BRAZIL, BRAZIL_NAME } from './stages/brazil.js?v=20'
-import { STAGES_AUSTRALIA, AUSTRALIA_NAME } from './stages/australia.js?v=20'
-import { STAGES_NEWZEALAND, NEWZEALAND_NAME } from './stages/newzealand.js?v=20'
-import { STAGES_CANADA, CANADA_NAME } from './stages/canada.js?v=20'
-import { stagePrice, stagePar, MAX_STAGES } from './rules.js?v=20'
+import { LANG } from './config.js?v=21'
+import { questProductName, PRODUCT_TYPES } from './products.js?v=21'
+import { STAGES_KOREA, KOREA_NAME } from './stages/korea.js?v=21'
+import { STAGES_JAPAN, JAPAN_NAME } from './stages/japan.js?v=21'
+import { STAGES_FRANCE, FRANCE_NAME } from './stages/france.js?v=21'
+import { STAGES_USA, USA_NAME } from './stages/usa.js?v=21'
+import { STAGES_BRAZIL, BRAZIL_NAME } from './stages/brazil.js?v=21'
+import { STAGES_AUSTRALIA, AUSTRALIA_NAME } from './stages/australia.js?v=21'
+import { STAGES_NEWZEALAND, NEWZEALAND_NAME } from './stages/newzealand.js?v=21'
+import { STAGES_CANADA, CANADA_NAME } from './stages/canada.js?v=21'
+import { stagePrice, stagePar, MAX_STAGES } from './rules.js?v=21'
 
 // 나라별 스테이지 데이터 (stages/<나라>.js: 메타데이터 + 결정적 배치 layout + 구조물 props + 대기 높이 hubTop). num = 월드투어 순번(표시 번호 "1-3" 의 앞자리)
 // 새 나라를 열 때는 stages/<나라>.js 를 만들어 여기 한 줄 더한다. 배치는 stages/layout.js 의 함수로 만든다(무작위 없음)
 const BY_COUNTRY = {
-  boomhill: { list: STAGES_BOOMHILL, name: BOOMHILL_NAME, num: 0 },
+  boomhill: { list: STAGES_BOOMHILL, name: BOOMHILL_NAME, num: 1 }, // 2026-12: 붐힐마을이 유일한 세계 — 표시 번호를 1-1 … 1-10 으로
   korea: { list: STAGES_KOREA, name: KOREA_NAME, num: 1 },
   japan: { list: STAGES_JAPAN, name: JAPAN_NAME, num: 2 },
   france: { list: STAGES_FRANCE, name: FRANCE_NAME, num: 3 },
@@ -66,8 +66,8 @@ export const MAX_COUNTS = Object.fromEntries(
 )
 export const KOREA_MAX_COUNTS = MAX_COUNTS.korea
 
-// 스테이지 1-1 (월드투어 1 · 한국). tools/test_claw.mjs 와 개발용 기본값
-export const STAGE = getStage('korea', 1)
+// 스테이지 1-1 (붐힐마을). tools/test_claw.mjs 와 개발용 기본값
+export const STAGE = getStage('boomhill', 1)
 
 // ---- 퀘스트 (type: collect / count / grade / multi — stages/korea.js 머리말) ----
 // acquired: { 상품id: 획득 개수 }, extra.bestGrab: 집게 한 번에 가장 많이 출구에 넣은 개수

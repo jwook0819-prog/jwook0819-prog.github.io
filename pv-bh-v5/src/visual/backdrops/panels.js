@@ -1,5 +1,5 @@
 // 기계 뒷판(유리 안쪽 맨 뒤) 나라별 풍경 일러스트 — 인형이 돋보이도록 채도·대비를 낮춘 중명도 그림 (512x576, 한 장)
-import { makeCanvas, canvasTex, rng, vgrad, poly, disc, ell, glow, puff, leaf, TAU } from './draw.js?v=20'
+import { makeCanvas, canvasTex, rng, vgrad, poly, disc, ell, glow, puff, leaf, TAU } from './draw.js?v=21'
 
 const W = 512
 const H = 576
@@ -7,6 +7,105 @@ const H = 576
 function clouds(g, seed, color, a, n = 6) {
   const r = rng(seed)
   for (let i = 0; i < n; i++) puff(g, r() * W, H * (0.08 + r() * 0.3), 90 + r() * 80, color, a, r)
+}
+
+function boomhill(g) {
+  // 2026-12 붐힐마을 광장: 맑은 아쿠아 하늘 + 뭉게구름 + 곤돌라 관람차 + 분수 광장 + 아기자기한 상점 + 떠다니는 물풍선
+  vgrad(g, 0, 0, W, H, [[0, '#8fd6f5'], [0.45, '#c8ecfa'], [0.62, '#bfe8a8'], [1, '#79bf58']])
+  clouds(g, 12, '#ffffff', 0.8, 5)
+  disc(g, 420, 96, 34, 'rgba(255,246,190,0.9)')
+  glow(g, 420, 96, 110, '255,244,180', 0.4)
+  // 멀리 붐힐 언덕
+  for (const [col, y, a] of [['#a8dcc0', 300, 0.85], ['#8fce92', 345, 0.9]]) {
+    g.fillStyle = col
+    g.globalAlpha = a
+    g.beginPath()
+    g.moveTo(0, H)
+    g.lineTo(0, y)
+    for (let x = 0; x <= W; x += 24) g.lineTo(x, y - 26 * Math.abs(Math.sin(x * 0.013 + y)))
+    g.lineTo(W, H)
+    g.fill()
+  }
+  g.globalAlpha = 1
+  // 크레이지파크 관람차 (오른쪽 뒤): 바퀴 두 겹 + 알록달록 곤돌라
+  const wx = 404
+  const wy = 232
+  const wr = 118
+  g.strokeStyle = '#5a86c8'
+  g.lineWidth = 7
+  g.beginPath(); g.arc(wx, wy, wr, 0, TAU); g.stroke()
+  g.lineWidth = 4
+  g.beginPath(); g.arc(wx, wy, wr * 0.78, 0, TAU); g.stroke()
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * TAU
+    g.lineWidth = 3
+    g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + Math.cos(a) * wr, wy + Math.sin(a) * wr); g.stroke()
+    const gx = wx + Math.cos(a) * wr
+    const gy = wy + Math.sin(a) * wr
+    g.fillStyle = ['#ff7b8a', '#ffd15c', '#5fd8b8', '#5fa8f0'][i % 4]
+    g.beginPath(); g.arc(gx, gy, 11, 0, TAU); g.fill()
+    g.strokeStyle = '#3a4a6a'; g.lineWidth = 2; g.stroke()
+    g.strokeStyle = '#5a86c8'
+  }
+  disc(g, wx, wy, 10, '#ffd15c')
+  poly(g, [[wx - 6, wy], [wx - 52, 470], [wx - 34, 470]], '#7a9ac8')
+  poly(g, [[wx + 6, wy], [wx + 52, 470], [wx + 34, 470]], '#7a9ac8')
+  // 아기자기한 상점 집들 (왼쪽): 지붕·차양·창문·굴뚝
+  const shop = (x, y, w, h, wall, roof, awn) => {
+    g.fillStyle = wall
+    g.fillRect(x - w / 2, y - h, w, h)
+    poly(g, [[x - w / 2 - 10, y - h], [x, y - h - 34], [x + w / 2 + 10, y - h]], roof)
+    g.fillStyle = awn
+    for (let i = 0; i < 5; i++) g.fillRect(x - w / 2 + (i * w) / 5, y - h + h * 0.42, w / 5 - 1, 12)
+    g.fillStyle = '#fff3c8'
+    g.fillRect(x - w / 4, y - h + h * 0.6, w / 2, h * 0.26)
+    g.strokeStyle = '#3a4a6a'
+    g.lineWidth = 2
+    g.strokeRect(x - w / 4, y - h + h * 0.6, w / 2, h * 0.26)
+    g.fillStyle = '#6b8a5a'
+    g.fillRect(x + w * 0.28, y - h - 22, 9, 22)
+  }
+  shop(78, 470, 92, 96, '#fff0d2', '#e8605a', '#ff8f8a')
+  shop(176, 486, 74, 78, '#e8f4ff', '#4f9ae0', '#79c0ff')
+  // 분수 광장 (가운데): 둥근 물빛 연못 + 물줄기
+  ell(g, 256, 512, 128, 34, '#e8e2d2')
+  ell(g, 256, 508, 104, 26, '#8fd8ff')
+  ell(g, 256, 504, 78, 18, '#c8f0ff')
+  g.fillStyle = '#ffffff'
+  g.globalAlpha = 0.85
+  for (const dx of [-38, 0, 38]) {
+    g.beginPath()
+    g.moveTo(256 + dx, 498)
+    g.quadraticCurveTo(256 + dx + 10, 470, 256 + dx - 4, 448)
+    g.quadraticCurveTo(256 + dx + 16, 468, 256 + dx + 10, 498)
+    g.fill()
+  }
+  g.globalAlpha = 1
+  // 광장 바닥 타일 결
+  g.strokeStyle = 'rgba(255,255,255,0.35)'
+  g.lineWidth = 2
+  for (let i = 0; i < 4; i++) {
+    g.beginPath(); g.ellipse(256, 512, 150 + i * 22, 40 + i * 6, 0, 0, Math.PI); g.stroke()
+  }
+  // 떠다니는 물풍선 (투명한 파랑·분홍)
+  for (const [bx, by, br, bc] of [[96, 210, 26, 'rgba(96,176,255,0.75)'], [148, 158, 18, 'rgba(255,140,160,0.7)'], [318, 132, 22, 'rgba(120,220,200,0.7)'], [238, 244, 15, 'rgba(120,190,255,0.65)']]) {
+    g.fillStyle = bc
+    g.beginPath(); g.arc(bx, by, br, 0, TAU); g.fill()
+    g.fillStyle = 'rgba(255,255,255,0.7)'
+    g.beginPath(); g.arc(bx - br * 0.3, by - br * 0.35, br * 0.24, 0, TAU); g.fill()
+  }
+  // 깃발 줄 (광장 위)
+  const cols = ['#ff7b8a', '#ffd15c', '#5fd8b8', '#ffffff']
+  g.strokeStyle = 'rgba(255,255,255,0.8)'
+  g.lineWidth = 2
+  g.beginPath(); g.moveTo(40, 268); g.quadraticCurveTo(160, 300, 280, 262); g.stroke()
+  for (let i = 0; i < 9; i++) {
+    const t = i / 8
+    const x = 40 + t * 240
+    const y = 268 + Math.sin(t * Math.PI) * 26
+    g.fillStyle = cols[i % 4]
+    poly(g, [[x - 7, y], [x + 7, y], [x, y + 14]], cols[i % 4])
+  }
 }
 
 function korea(g) {
@@ -480,7 +579,7 @@ function space_jupiter(g) {
   const r2 = rng(97)
   for (let i = 0; i < 24; i++) disc(g, r2() * W, 470 + r2() * 90, 1.6 + r2() * 2.4, i % 2 ? '#e8835a' : '#fff0d0')
 }
-const PAINT = { korea, japan, france, usa, brazil, australia, newzealand, canada, space_moon, space_mars, space_saturn, space_jupiter }
+const PAINT = { boomhill, korea, japan, france, usa, brazil, australia, newzealand, canada, space_moon, space_mars, space_saturn, space_jupiter }
 
 export function countryBackPanel(cid) {
   const [c, g] = makeCanvas(W, H)

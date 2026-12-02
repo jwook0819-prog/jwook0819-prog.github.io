@@ -1,22 +1,22 @@
 // 도감: 상품 획득 기록, 조각, NEW 표시, 나라 6종 완성 보상. 화면은 screens/dex.js
-import * as store from './storage.js?v=20'
-import { PRODUCT_TYPES } from './products.js?v=20'
-import { COUNTRIES, countryIndex } from './world.js?v=20'
-import { SERVER_ON } from './server/config.js?v=20'
-import { addFree, COINS_MAX } from './wallet.js?v=20'
-import { progress, tryClaim } from './dexTier.js?v=20'
-import { claim } from './server/sync.js?v=20'
-import { JAPAN_ITEMS, DESC_JAPAN } from './products_japan.js?v=20'
-import { PRODUCT_DESC_FRANCE } from './products_france.js?v=20'
-import { PRODUCT_DESC_USA } from './products_usa.js?v=20'
-import { PRODUCT_DESC_BRAZIL } from './products_brazil.js?v=20'
-import { PRODUCT_DESC_AUSTRALIA } from './products_australia.js?v=20'
-import { PRODUCT_DESC_NEWZEALAND } from './products_newzealand.js?v=20'
-import { PRODUCT_DESC_CANADA } from './products_canada.js?v=20'
-import { PRODUCT_DESC_SPACE_MOON } from './products_space_moon.js?v=20'
-import { PRODUCT_DESC_SPACE_MARS } from './products_space_mars.js?v=20'
-import { PRODUCT_DESC_SPACE_SATURN } from './products_space_saturn.js?v=20'
-import { PRODUCT_DESC_SPACE_JUPITER } from './products_space_jupiter.js?v=20'
+import * as store from './storage.js?v=21'
+import { PRODUCT_TYPES } from './products.js?v=21'
+import { COUNTRIES, countryIndex } from './world.js?v=21'
+import { SERVER_ON } from './server/config.js?v=21'
+import { addFree, COINS_MAX } from './wallet.js?v=21'
+import { progress, tryClaim } from './dexTier.js?v=21'
+import { claim } from './server/sync.js?v=21'
+import { JAPAN_ITEMS, DESC_JAPAN } from './products_japan.js?v=21'
+import { PRODUCT_DESC_FRANCE } from './products_france.js?v=21'
+import { PRODUCT_DESC_USA } from './products_usa.js?v=21'
+import { PRODUCT_DESC_BRAZIL } from './products_brazil.js?v=21'
+import { PRODUCT_DESC_AUSTRALIA } from './products_australia.js?v=21'
+import { PRODUCT_DESC_NEWZEALAND } from './products_newzealand.js?v=21'
+import { PRODUCT_DESC_CANADA } from './products_canada.js?v=21'
+import { PRODUCT_DESC_SPACE_MOON } from './products_space_moon.js?v=21'
+import { PRODUCT_DESC_SPACE_MARS } from './products_space_mars.js?v=21'
+import { PRODUCT_DESC_SPACE_SATURN } from './products_space_saturn.js?v=21'
+import { PRODUCT_DESC_SPACE_JUPITER } from './products_space_jupiter.js?v=21'
 
 // 나라별 상품 (나라마다 6종. 미국·브라질은 다음 업데이트)
 export const COUNTRY_ITEMS = {
@@ -87,7 +87,9 @@ export const canClaimSet = (cid) => setComplete(cid) && !setClaimed(cid)
 export function claimSet(cid) {
   if (SERVER_ON) return canClaimSet(cid) ? claim('claimDexSet', { cid }).then((r) => r.reward || 0) : Promise.resolve(0)
   if (!canClaimSet(cid)) return 0
-  const reward = COUNTRIES[countryIndex(cid)].setReward
+  const def = COUNTRIES[countryIndex(cid)]
+  if (!def) return 0 // 세계지도에서 빠진 나라(옛 진행): 보상 없음
+  const reward = def.setReward
   store.update((s) => {
     s.dexClaimed[cid] = true
     s.coins += reward

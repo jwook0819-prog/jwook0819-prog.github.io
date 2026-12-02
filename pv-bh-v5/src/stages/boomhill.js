@@ -1,7 +1,7 @@
 // 넥슨 붐힐마을 10개 스테이지 데이터 (한 판 더! 붐힐마을 인형뽑기)
 // 다오·배찌·디지니·마리드·케피·우니·로두마니
-import { gridLayer, ringLayer, pinned, exitZone } from './layout.js?v=20'
-import { finishStages } from './finish.js?v=20'
+import { gridLayer, ringLayer, pinned, exitZone } from './layout.js?v=21'
+import { finishStages } from './finish.js?v=21'
 
 export const BOOMHILL_NAME = { ko: '붐힐마을', en: 'Boomhill' }
 

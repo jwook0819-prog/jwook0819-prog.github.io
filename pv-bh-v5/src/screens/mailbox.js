@@ -1,12 +1,12 @@
 // 우편함 팝업 (nav 'mailbox'): 우편 목록 → 누르면 읽기(상세) → 그 안에서 [선물 받기] → [바로 입기].
 // 받았는지는 '아이템을 가졌는가'로 판단(mailbox.js). 읽었는지는 기기에만 적는다. 코인·결제는 쓰지 않는다.
-import { h } from '../ui/dom.js?v=20'
-import { getLang } from '../ui/i18n.js?v=20'
-import { popupShell } from '../ui/popup.js?v=20'
-import * as store from '../storage.js?v=20'
-import { xmasAlways } from '../xmasOn.js?v=20'
-import { listMails, claimMail, readIds, markRead } from '../mailbox.js?v=20'
-import { itemOf } from '../avatar/avatarData.js?v=20'
+import { h } from '../ui/dom.js?v=21'
+import { getLang } from '../ui/i18n.js?v=21'
+import { popupShell } from '../ui/popup.js?v=21'
+import * as store from '../storage.js?v=21'
+import { xmasAlways } from '../xmasOn.js?v=21'
+import { listMails, claimMail, readIds, markRead } from '../mailbox.js?v=21'
+import { itemOf } from '../avatar/avatarData.js?v=21'
 
 const L = {
   ko: { title: '우편함', empty: '지금은 도착한 우편이 없어요', from: '보낸 사람', claim: '선물 받기', guide: '선물은 옷장에 들어 있어요. 옷장에서 직접 입혀 보세요! 👕', openWardrobe: '옷장 열기', close: '닫기', back: '← 목록', got: '받았어요 🎁', unread: '새 편지', received: '받음', notRead: '선물 있음' },

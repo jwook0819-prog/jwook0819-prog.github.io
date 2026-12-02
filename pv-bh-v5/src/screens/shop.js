@@ -1,44 +1,39 @@
 // 상점: 탭 3개(코인[무료 코인 구역 포함]·커스텀·패키지). 결제는 iap.js, 무료 코인은 ads.js 를 쓴다.
 // 코인 상품 → 확인 시트(confirm) → buy() → 성공 시 토스트 + 재화 바 갱신. 실패·취소는 조용히 토스트.
-import { h, icon } from '../ui/dom.js?v=20'
-import { t } from '../ui/i18n.js?v=20'
-import { pageHead } from '../ui/page.js?v=20'
-import { getProducts, getIapDiag, buy, restore, hasRemoveAds, ownership, setProgressOpenCheck, hasCountryUnlock, planCountryUnlock, buyCountryUnlockWithCoins } from '../iap.js?v=20'
-import { REMOVE_ADS_ID, PREMIUM_PASS_ID, ATTEND_PLUS_OWNER_ID, UNLOCK_COUNTRIES, ENT_UNLOCK, UNLOCK_ALL_ID, BIG_PACK_PRICE } from '../iapConfig.js?v=20'
-import { COUNTRIES, isOpenedByProgress, unlockSkip } from '../world.js?v=20'
-import { pick } from '../ui/i18n.js?v=20'
-import { josa } from '../ui/josa.js?v=20'
-import { watchForCoins, canWatchForCoins, coinAdsLeft, coinAdCooldownSec, adErrorCode } from '../ads.js?v=20'
-import { onTick } from '../ui/ticker.js?v=20'
-import * as store from '../storage.js?v=20'
-import { attendanceView, canClaimAttendance, takeTopUpNote, ATTEND_PLUS_MULT } from '../attendance.js?v=20'
-import { AD_POLICY } from '../adConfig.js?v=20'
-import { COUNTRY_ITEMS } from '../collection.js?v=20'
-import { stageCount } from '../stage.js?v=20'
-import { shouldShowPassPromo, promoProductId, markPassPromoShown } from '../passPromo.js?v=20'
-import { needsGate } from '../age.js?v=20'
-import { isTutorialOpen } from '../tutorial.js?v=20'
-import { CLAW_TIERS, tierOf, tierInfo, nextTierInfo, planBuy, buyNext, fingersOf } from '../clawUpgrade.js?v=20'
-import { clawArt } from '../ui/clawArt.js?v=20'
-import { AVATAR_ON } from '../config.js?v=20'
-import { createShopChar } from './shopChar.js?v=20'
+import { h, icon } from '../ui/dom.js?v=21'
+import { t } from '../ui/i18n.js?v=21'
+import { pageHead } from '../ui/page.js?v=21'
+import { getProducts, getIapDiag, buy, restore, hasRemoveAds, ownership, setProgressOpenCheck, hasCountryUnlock, planCountryUnlock, buyCountryUnlockWithCoins } from '../iap.js?v=21'
+import { REMOVE_ADS_ID, PREMIUM_PASS_ID, ATTEND_PLUS_OWNER_ID, BIG_PACK_PRICE } from '../iapConfig.js?v=21'
+import { isOpenedByProgress } from '../world.js?v=21'
+import { pick } from '../ui/i18n.js?v=21'
+import { josa } from '../ui/josa.js?v=21'
+import { watchForCoins, canWatchForCoins, coinAdsLeft, coinAdCooldownSec, adErrorCode } from '../ads.js?v=21'
+import { onTick } from '../ui/ticker.js?v=21'
+import * as store from '../storage.js?v=21'
+import { attendanceView, canClaimAttendance, takeTopUpNote, ATTEND_PLUS_MULT } from '../attendance.js?v=21'
+import { AD_POLICY } from '../adConfig.js?v=21'
+import { shouldShowPassPromo, promoProductId, markPassPromoShown } from '../passPromo.js?v=21'
+import { needsGate } from '../age.js?v=21'
+import { isTutorialOpen } from '../tutorial.js?v=21'
+import { CLAW_TIERS, tierOf, tierInfo, nextTierInfo, planBuy, buyNext, fingersOf } from '../clawUpgrade.js?v=21'
+import { clawArt } from '../ui/clawArt.js?v=21'
+import { AVATAR_ON } from '../config.js?v=21'
+import { createShopChar } from './shopChar.js?v=21'
 
 // 진행으로 이미 열린 나라의 해금권은 buy() 가 결제 전에 막는다. iap.js 는 world.js 를 불러올 수 없어(순환) 여기서 판정 함수를 넣어 준다
 setProgressOpenCheck(isOpenedByProgress)
 
-// 국가 해금권 상품 id → 나라 id (unlock_japan → japan)
-const unlockCountry = (id) => UNLOCK_COUNTRIES.find((c) => ENT_UNLOCK[c] && ENT_UNLOCK[c] === id)
-const countryDef = (cid) => COUNTRIES.find((c) => c.id === cid)
+// 2026-12: 다른 나라 해금권 판매는 없앴다(세계지도가 붐힐마을로 정리됨). 남은 상품 이름만 붙인다
 const productName = (p) =>
-  p.type === 'support' ? t('shopSupportN', { n: p.price.toLocaleString('en-US') }) : p.id === UNLOCK_ALL_ID ? t('shopUnlockAll') : unlockCountry(p.id) ? t('shopUnlockOne', { c: pick(countryDef(unlockCountry(p.id)).name) }) : p.id === REMOVE_ADS_ID ? t('shopRemoveAds') : p.id === PREMIUM_PASS_ID ? t('shopPass') : p.id === ATTEND_PLUS_OWNER_ID ? t('shopPlusOwner') : t('shopCoinsN', { n: p.coins.toLocaleString('en-US') })
+  p.type === 'support' ? t('shopSupportN', { n: p.price.toLocaleString('en-US') }) : p.id === REMOVE_ADS_ID ? t('shopRemoveAds') : p.id === PREMIUM_PASS_ID ? t('shopPass') : p.id === ATTEND_PLUS_OWNER_ID ? t('shopPlusOwner') : t('shopCoinsN', { n: p.coins.toLocaleString('en-US') })
 
 export function shopScreen(ctx) {
   return (params) => {
     const head = pageHead(ctx, t('shopTitle'), { tone: 'gold' })
     const tabKeys = ['shopTab2', 'shopTab4', 'shopTab1'] // 0 코인(맨 위에 무료 코인 구역) · 1 커스텀 · 2 패키지
     let tab = params && Number.isInteger(params.tab) && params.tab >= 0 && params.tab < tabKeys.length ? params.tab : 0
-    const focusCid = params && params.focus ? params.focus : '' // 잠긴 나라 안내에서 온 경우 그 나라 카드를 강조
-    let customSub = params && params.sub === 1 ? 1 : 0 // 커스텀 탭 하위 탭: 0 집게 · 1 캐릭터
+        let customSub = params && params.sub === 1 ? 1 : 0 // 커스텀 탭 하위 탭: 0 집게 · 1 캐릭터
     let focusDone = false
     let busy = false
     let charPanel = null // 캐릭터 하위 탭 본문(AVATAR_ON 일 때만 만든다). 저장이 바뀌어도 다시 만들지 않고 안에서 갱신한다
@@ -72,13 +67,6 @@ export function shopScreen(ctx) {
     function limitText(p) {
       if (p.type === 'support') return t('shopSupportRefund')
       if (p.type === 'consumable') return t('shopRefundCoin')
-      const cid = unlockCountry(p.id)
-      if (cid && countryDef(cid)) {
-        const c = pick(countryDef(cid).name)
-        const n = stageCount(cid)
-        const k = (COUNTRY_ITEMS[cid] || []).length
-        return t('shopLimUnlock', { c }) + (n > 0 && k > 0 ? '\n' + t('shopLimUnlockInfo', { c, n, k }) : '')
-      }
       if (p.id === REMOVE_ADS_ID) return t('shopLimAds')
       if (p.id === PREMIUM_PASS_ID) return t('shopLimPass')
       return '' // 출석 플러스(업그레이드): 청약철회 제한 사유가 없어 고지할 제한이 없다(환불 가능 문구를 팝업에 띄우지 않음, 대표 방침)
@@ -114,10 +102,6 @@ export function shopScreen(ctx) {
       if (res.ok) {
         if (p.type === 'support') ctx.toast(t('shopSupportThanks'))
         else if (p.type === 'consumable') ctx.toast(t('shopGot', { n: p.coins.toLocaleString('en-US') }))
-        else if (unlockCountry(p.id) && countryDef(unlockCountry(p.id))) {
-          const cn = pick(countryDef(unlockCountry(p.id)).name)
-          ctx.toast(t('shopUnlockOn', { c: cn, iga: josa(cn, 'iga') }))
-        }
         else if (p.id === REMOVE_ADS_ID) ctx.toast(t('shopAdsOff'))
         else {
           const extra = takeTopUpNote() // 오늘 이미 출석을 받았다면 차액 즉시 지급
@@ -162,60 +146,6 @@ export function shopScreen(ctx) {
       }
       head.cbar.update()
       ctx.toast(t('adGot', { n: AD_POLICY.coinReward }))
-      render()
-    }
-
-    // 국가 해금권 구역: 나라별 단품 카드만(묶음·합계 비교 문구 없음). 나라 정의가 빠진 나라는 건너뛴다.
-    // 상태: 이미 산 해금 있음 → '해금됨' / 진행(앞 나라 클리어)으로 열림 → '진행으로 열렸어요'(비활성) / 그 외 → 코인 가격(스킵 1칸이면 할인가)
-    // 2026-11-29: 실결제(Play 상품) 대신 코인으로만 산다 → card()/ask()(현금 결제용 청약철회 문구 포함)를 쓰지 않고 집게 업그레이드와 같은 방식의 전용 확인창을 쓴다.
-    function unlockSection() {
-      const els = [h('h3', { class: 'shop-sec' }, t('shopUnlockHead')), h('p', { class: 'shop-sec-sub' }, t('shopUnlockSub'))]
-      for (const cid of UNLOCK_COUNTRIES) {
-        const c = countryDef(cid)
-        if (!c) continue
-        const owned = hasCountryUnlock(cid)
-        const blocked = !owned && isOpenedByProgress(cid)
-        const skip = unlockSkip(cid)
-        const price = planCountryUnlock(cid, skip).price
-        els.push(
-          h(
-            'button',
-            { type: 'button', class: `btn btn-sub shop-card${owned ? ' owned' : ''}${blocked ? ' owned blocked' : ''}${focusCid === cid ? ' focus' : ''}`, onclick: () => askUnlock(cid, skip) },
-            h('span', { class: 'nc-ico', style: `background:linear-gradient(160deg,${c.theme[0]},${c.theme[1]})` }, icon('globe')),
-            h('span', { class: 'nc-text' }, h('b', {}, t('shopUnlockOne', { c: pick(c.name) })), h('small', {}, t('shopUnlockOneSub', { c: pick(c.name) }))),
-            owned
-              ? h('span', { class: 'shop-owned' }, t('shopUnlocked'))
-              : blocked
-                ? h('span', { class: 'shop-owned' }, t('shopOpenedByProgress'))
-                : h('span', { class: 'shop-price' }, h('b', {}, t('shopCoinsN', { n: price.toLocaleString('en-US') }))),
-          ),
-        )
-      }
-      return h('div', { class: 'shop-unlocks' }, ...els)
-    }
-    function askUnlock(cid, skip) {
-      if (busy) return
-      const plan = planCountryUnlock(cid, skip)
-      const c = countryDef(cid)
-      const name = c ? pick(c.name) : cid
-      if (plan.reason === 'owned') return ctx.toast(t('shopOwnedToast'))
-      if (plan.reason === 'progressOpen') return ctx.toast(t('shopProgressOpen'))
-      if (plan.reason === 'server') return ctx.toast(t('shopUnavailable'))
-      if (!plan.ok) return ctx.toast(t('shopUnlockNeed', { n: plan.need.toLocaleString('en-US') }))
-      ctx.nav.push('confirm', {
-        title: t('shopUnlockAskTitle', { c: name }),
-        text: t('shopUnlockAskBody', { c: name, price: t('shopCoinsN', { n: plan.price.toLocaleString('en-US') }) }),
-        details: t('shopUnlockCoinNote'),
-        okText: t('shopUnlockBuy'),
-        onOk: () => doBuyUnlock(cid, skip),
-      })
-    }
-    function doBuyUnlock(cid, skip) {
-      const r = buyCountryUnlockWithCoins(cid, skip)
-      head.cbar.update()
-      const c = countryDef(cid)
-      if (r && r.ok) ctx.toast(t('shopUnlockOn', { c: pick(c.name), iga: josa(pick(c.name), 'iga') }))
-      else ctx.toast(t('shopUnlockFail'))
       render()
     }
 
@@ -357,7 +287,6 @@ export function shopScreen(ctx) {
         }
         return [
           ...list,
-          unlockSection(),
           supportSection(products),
           h('button', { type: 'button', class: 'btn btn-sub shop-restore', onclick: doRestore }, t('shopRestore')),
           notesToggle(),
@@ -420,17 +349,12 @@ export function shopScreen(ctx) {
       else body.replaceChildren(...renderBody())
       body.classList.toggle('sc-on', wantChar)
       if (wantChar) { if (keepChar) charPanel.refresh(); else charPanel.activate() } else if (charPanel) charPanel.deactivate()
-      if (focusCid && !focusDone && tab === 2) {
-        focusDone = true
-        const f = body.querySelector('.shop-card.focus')
-        if (f && f.scrollIntoView) setTimeout(() => f.scrollIntoView({ block: 'center' }), 50)
-      }
     }
 
     // 상점에 들어오면 프리미엄 패스 소개 팝업 (규칙은 passPromo.js). 나라 해금·후원 목적으로 온 경우는 방해하지 않는다.
     // 구매 확인창 등이 닫혀 다시 show() 가 불려도 세션당 1회라 되풀이되지 않는다
     function maybePromo() {
-      if (focusCid || supportOpen) return
+      if (supportOpen) return
       if (!shouldShowPassPromo({ busy, blocked: needsGate() || isTutorialOpen() })) return
       const pid = promoProductId()
       const p = getProducts().find((x) => x.id === pid)

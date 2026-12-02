@@ -1,7 +1,7 @@
 // 웃음 의상·악세서리 50종 (모자·상의·하의·신발·악세서리 각 10). 기획: docs/planning/PLAN_fun_costumes_2026-11.md
 // 계약은 avatarItems_basic.js 와 같다: ITEM_VISUALS[id] = (av) => ({ covers, dispose, update? }). 텍스처 0장, 도형 조합만 쓴다.
 import * as THREE from 'three'
-import { itemKit, SHAPES } from './avatarItemKit.js?v=20'
+import { itemKit, SHAPES } from './avatarItemKit.js?v=21'
 
 const SIDES = [[1, 'L'], [-1, 'R']]
 const TORSO_SHELL = { c: [0, 0.62, 0], r: [0.28, 0.318, 0.262] }

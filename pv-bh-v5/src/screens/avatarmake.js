@@ -4,16 +4,17 @@
 // 캐릭터 그림은 visual/avatarSnap.js 가 메인 렌더러를 빌려 찍는다(선택이 바뀔 때만 다시 찍고, 이미 찍은 것은 캐시). 안 되면 이모지 얼굴.
 // 안드로이드 백 버튼: 첫 단계는 무시, 그 외는 이전 단계(만들기를 우회해 나갈 수 없다). 단 기존 이용자가 팝업의 [만들기]로 들어왔으면 첫 단계에서 닫을 수 있다. 로딩 중에는 무시. 중간에 앱을 끄면 저장 안 함.
 
-import { h, icon } from '../ui/dom.js?v=20'
-import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=20'
-import * as store from '../storage.js?v=20'
-import { finishMake } from '../avatar/avatar.js?v=20'
-import { HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=20'
-import * as F from '../avatar/makeFlow.js?v=20'
+import { h, icon } from '../ui/dom.js?v=21'
+import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=21'
+import * as store from '../storage.js?v=21'
+import { finishMake } from '../avatar/avatar.js?v=21'
+import { HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=21'
+import * as F from '../avatar/makeFlow.js?v=21'
+import { openCharPurchase } from './charBuy.js?v=21'
 
 const SIZE = 240 // 그림 크기(가로 px, 세로는 4:3 비율로 더 큼). 한 크기만 써서 캐시를 아낀다
 let snapLib = null
-const loadSnap = () => (snapLib ||= import('../visual/avatarSnap.js?v=20'))
+const loadSnap = () => (snapLib ||= import('../visual/avatarSnap.js?v=21'))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const afterPaint = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))) // 로딩 표시가 실제로 그려진 뒤에 무거운 일을 시작
 
@@ -59,17 +60,28 @@ const MONGLE_TAILOR_SVG = `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2
 const MK_PLACEHOLDER_SVG = `<svg viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="mkPhG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFEBF3"/><stop offset="100%" stop-color="#E2D9F3"/></linearGradient></defs><ellipse cx="32" cy="76" rx="16" ry="3.4" fill="rgba(43,30,74,.14)"/><circle cx="32" cy="27" r="17" fill="url(#mkPhG)" stroke="#4A3B69" stroke-width="2"/><path d="M16 74c0-14 6-23 16-23s16 9 16 23z" fill="url(#mkPhG)" stroke="#4A3B69" stroke-width="2"/><circle cx="27" cy="26" r="2.2" fill="#4A3B69"/><circle cx="37" cy="26" r="2.2" fill="#4A3B69"/><path d="M29 32q3 2.5 6 0" fill="none" stroke="#4A3B69" stroke-width="1.8" stroke-linecap="round"/><path d="M48 18 Q49 21 52 22 Q49 23 48 26 Q47 23 44 22 Q47 21 48 18 Z" fill="#FFD700"/></svg>`
 
 
-// 붐힐마을 캐릭터 얼굴 미리보기 (후드 색 + 얼굴 + 귀). 색만으로도 누구인지 알아보게 한다
-function bhFace(hc, suit) {
+// 붐힐마을 캐릭터 얼굴 미리보기 (후드 색 + 얼굴 + 귀 + 캐릭터별 장식). 색만으로도 누구인지 알아보게 한다
+function bhFace(hc, suit, id = '') {
+  const extra = {
+    dao: '<ellipse cx="32" cy="9" rx="5" ry="5.5" fill="' + hc + '" stroke="#2B1E4A" stroke-width="2.2"/>',
+    bazzi: '<path d="M27 12 Q32 3 37 12 Z" fill="' + hc + '" stroke="#2B1E4A" stroke-width="2.2"/>',
+    dizni: '<path d="M26 11 Q28 5 30 11 M32 10 Q33 3 35 10" fill="none" stroke="' + hc + '" stroke-width="3.4" stroke-linecap="round"/>',
+    marid: '<circle cx="12" cy="44" r="5" fill="' + hc + '" stroke="#2B1E4A" stroke-width="2"/><circle cx="52" cy="44" r="5" fill="' + hc + '" stroke="#2B1E4A" stroke-width="2"/>',
+    kephi: '<path d="M30 11 Q32 4 34 11" fill="none" stroke="' + hc + '" stroke-width="3.2" stroke-linecap="round"/><path d="M29 47 L35 47 L32 52 Z" fill="#FF9F1C" stroke="#2B1E4A" stroke-width="1.4"/>',
+    uni: '<line x1="32" y1="12" x2="32" y2="6" stroke="#2B1E4A" stroke-width="2"/><circle cx="32" cy="5" r="3" fill="#FFD23F" stroke="#2B1E4A" stroke-width="1.6"/>',
+  }[id] || ''
   return `<svg viewBox="0 0 64 64" aria-hidden="true">
     <circle cx="32" cy="34" r="22" fill="${hc}" stroke="#2B1E4A" stroke-width="2.5"/>
+    <path d="M16 24 A22 22 0 0 1 38 13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3.4" stroke-linecap="round"/>
     <circle cx="12" cy="32" r="7" fill="${hc}" stroke="#2B1E4A" stroke-width="2.5"/>
     <circle cx="52" cy="32" r="7" fill="${hc}" stroke="#2B1E4A" stroke-width="2.5"/>
-    <ellipse cx="32" cy="37" rx="14" ry="13" fill="#FBE5D6"/>
+    <circle cx="12" cy="32" r="2.6" fill="#F7FBFF"/><circle cx="52" cy="32" r="2.6" fill="#F7FBFF"/>
+    <ellipse cx="32" cy="37" rx="14" ry="13" fill="#FBE5D6" stroke="rgba(43,30,74,.45)" stroke-width="1.4"/>
     <circle cx="26" cy="35" r="2.6" fill="#2B1E4A"/><circle cx="38" cy="35" r="2.6" fill="#2B1E4A"/>
     <circle cx="25.2" cy="34.2" r="0.9" fill="#fff"/><circle cx="37.2" cy="34.2" r="0.9" fill="#fff"/>
     <path d="M28 42q4 3.6 8 0" fill="none" stroke="#4A1826" stroke-width="2" stroke-linecap="round"/>
     <ellipse cx="23" cy="40" rx="3" ry="2" fill="#FF9FAF" opacity=".75"/><ellipse cx="41" cy="40" rx="3" ry="2" fill="#FF9FAF" opacity=".75"/>
+    ${extra}
     <rect x="20" y="62" width="24" height="2" rx="1" fill="${suit}"/>
   </svg>`
 }
@@ -170,22 +182,25 @@ export function avatarMakeScreen(ctx) {
         panel.append(h('div', { class: 'mk-namebox' }, input, count), msg)
         update()
       } else if (s === 2) {
-        // 붐힐마을 캐릭터 고르기 (직접 만들기 = 머리 모양 단계에서 고른다)
-        const card = (id, name, sub, svg, on) => h(
+        // 붐힐마을 캐릭터 고르기 (직접 만들기 = 머리 모양 단계에서 고른다). 다오·배찌만 무료, 나머지는 코인으로 연다
+        const card = (id, name, sub, svg, on, locked, price) => h(
           'button',
-          { type: 'button', class: `mk-bhcard${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => pickLook(() => F.setLook(m, id)) },
+          { type: 'button', class: `mk-bhcard${on ? ' on' : ''}${locked ? ' locked' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => (locked ? buyChar(id) : pickLook(() => F.setLook(m, id))) },
           h('div', { class: 'mk-bhpic', html: svg }),
           h('span', { class: 'mk-bhname' }, name),
-          sub ? h('small', { class: 'mk-bhsub' }, sub) : null,
+          locked
+            ? h('small', { class: 'mk-bhlock' }, icon('lock'), h('span', { class: 'num' }, price.toLocaleString('en-US')))
+            : sub ? h('small', { class: 'mk-bhsub' }, sub) : null,
         )
         const grid = h('div', { class: 'mk-bhgrid' })
         for (const c of BOOMHILL_CHARS) {
           const hc = (HAIR_COLORS.find((x) => x.id === c.hood) || HAIR_COLORS[0]).color
           const sc = (BODY_COLORS.find((x) => x.id === c.suit) || BODY_COLORS[0]).color
-          grid.append(card(c.id, pick(c.name), pick(c.tag), bhFace(hc, sc), m.look === c.id))
+          const locked = !store.get().avatar.chars?.includes(c.id) && c.price > 0
+          grid.append(card(c.id, pick(c.name), pick(c.tag), bhFace(hc, sc, c.id), m.look === c.id, locked, c.price))
         }
         const hcU = (HAIR_COLORS.find((x) => x.id === m.hairColor) || HAIR_COLORS[0]).color
-        grid.append(card('', t('mkCharCustom'), t('mkCharCustomSub'), `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#EFE6FF" stroke="#2B1E4A" stroke-width="2.5"/><ellipse cx="32" cy="37" rx="15" ry="14" fill="#FBE5D6"/><circle cx="26" cy="35" r="2.6" fill="#2B1E4A"/><circle cx="38" cy="35" r="2.6" fill="#2B1E4A"/><path d="M28 42q4 3.6 8 0" fill="none" stroke="#4A1826" stroke-width="2" stroke-linecap="round"/><path d="M18 22q14-12 28 0" fill="none" stroke="${hcU}" stroke-width="6" stroke-linecap="round"/></svg>`, m.look === ''))
+        grid.append(card('', t('mkCharCustom'), t('mkCharCustomSub'), `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#EFE6FF" stroke="#2B1E4A" stroke-width="2.5"/><ellipse cx="32" cy="37" rx="15" ry="14" fill="#FBE5D6"/><circle cx="26" cy="35" r="2.6" fill="#2B1E4A"/><circle cx="38" cy="35" r="2.6" fill="#2B1E4A"/><path d="M28 42q4 3.6 8 0" fill="none" stroke="#4A1826" stroke-width="2" stroke-linecap="round"/><path d="M18 22q14-12 28 0" fill="none" stroke="${hcU}" stroke-width="6" stroke-linecap="round"/></svg>`, m.look === '', false, 0))
         panel.append(h('div', { class: 'mk-lab' }, t('mkCharPick')), grid, h('p', { class: 'mk-hint' }, t('mkCharHint')))
       } else if (s === 3) {
         panel.append(swatches(SKIN_COLORS.map((color, i) => ({ color, label: t('mkSkinN', { n: i + 1 }) })), m.skin, t('mkSkin'), (i) => pickLook(() => F.setSkin(m, i))))
@@ -237,6 +252,18 @@ export function avatarMakeScreen(ctx) {
       // 선택 표시만 바꾸고 그림은 새로 찍는다 (패널을 다시 만들어도 입력 상태가 없는 단계뿐)
       buildPanel()
       paint(solo, F.previewState(m), { solo: true })
+    }
+
+    // 잠긴 캐릭터: 코인으로 연 뒤 그 캐릭터를 고른 상태로 이어 간다 (만들기 전이라도 살 수 있다)
+    function buyChar(id) {
+      openCharPurchase(ctx, id, {
+        beforeMake: true,
+        onDone: () => {
+          F.setLook(m, id)
+          buildPanel()
+          paint(solo, F.previewState(m), { solo: true })
+        },
+      })
     }
 
     function go(d) {

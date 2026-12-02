@@ -13,10 +13,10 @@ export const GRADE_NAME = {
   epic: { ko: '영웅', en: 'Epic' },
   legend: { ko: '전설', en: 'Legendary' },
 }
-export const CATS = ['free', 'event', 'fun', 'basic', 'doll', 'fancy', 'rare', 'kr', 'jp', 'fr', 'us', 'br', 'au', 'nz', 'ca']
+export const CATS = ['free', 'event', 'fun', 'basic', 'doll', 'fancy', 'rare', 'bh', 'kr', 'jp', 'fr', 'us', 'br', 'au', 'nz', 'ca']
 export const COUNTRY_CATS = ['kr', 'jp', 'fr', 'us', 'br', 'au', 'nz', 'ca']
 // 분류 → 등급 (결정: 가격 순서대로 일반 < 고급(나라·인형) < 희귀(화려) < 영웅(최고급 '희귀' 분류). 바꾸려면 여기만)
-export const GRADE_OF_CAT = { free: 'common', event: 'rare', fun: 'uncommon', basic: 'common', doll: 'uncommon', fancy: 'rare', rare: 'epic', kr: 'uncommon', jp: 'uncommon', fr: 'uncommon', us: 'uncommon', br: 'uncommon', au: 'uncommon', nz: 'uncommon', ca: 'uncommon' }
+export const GRADE_OF_CAT = { free: 'common', event: 'rare', fun: 'uncommon', basic: 'common', doll: 'uncommon', fancy: 'rare', rare: 'epic', bh: 'rare', kr: 'uncommon', jp: 'uncommon', fr: 'uncommon', us: 'uncommon', br: 'uncommon', au: 'uncommon', nz: 'uncommon', ca: 'uncommon' }
 
 // ---- 외형 선택지 ----
 export const SKIN_IDS = ['skin_1', 'skin_2', 'skin_3', 'skin_4', 'skin_5', 'skin_6'] // 저장값 skin 은 0~5 (화면 표시 1~6)
@@ -62,14 +62,19 @@ export const BODY_COLORS = [
 export const BODY_COLOR_IDS = BODY_COLORS.map((c) => c.id)
 export const BODY_COLOR_DEFAULT = 'suit_blue'
 
+// price: 0 = 처음부터 무료(다오·배찌). 0보다 크면 코인으로 잠금 해제하는 캐릭터(상점·캐릭터 페이지·만들기 화면에서 연다).
+// 캐릭터 id 는 저장(look)과 그림(avatarBody HOOD_BUILD)의 열쇠라 한 번 정하면 바꾸지 않는다.
 export const BOOMHILL_CHARS = [
-  { id: 'dao', name: { ko: '다오', en: 'Dao' }, hood: 'hc_blue', suit: 'suit_blue', skin: 1, tag: { ko: '파란 헬멧의 리더', en: 'Blue helmet leader' } },
-  { id: 'bazzi', name: { ko: '배찌', en: 'Bazzi' }, hood: 'hc_red', suit: 'suit_red', skin: 1, tag: { ko: '빨간 후드의 장난꾸러기', en: 'Red hood trickster' } },
-  { id: 'dizni', name: { ko: '디지니', en: 'Dizni' }, hood: 'hc_yellow', suit: 'suit_yellow', skin: 1, tag: { ko: '노란 꽃밭 친구', en: 'Yellow flower friend' } },
-  { id: 'marid', name: { ko: '마리드', en: 'Marid' }, hood: 'hc_pink', suit: 'suit_pink', skin: 1, tag: { ko: '리본 가게 주인', en: 'Ribbon shop keeper' } },
-  { id: 'kephi', name: { ko: '케피', en: 'Kephi' }, hood: 'hc_yellow', suit: 'suit_yellow', skin: 2, tag: { ko: '간식 창고 지킴이', en: 'Snack depot keeper' } },
-  { id: 'uni', name: { ko: '우니', en: 'Uni' }, hood: 'hc_sky', suit: 'suit_mint', skin: 1, tag: { ko: '아기 장난감 친구', en: 'Baby toy friend' } },
+  { id: 'dao', name: { ko: '다오', en: 'Dao' }, hood: 'hc_blue', suit: 'suit_blue', skin: 1, price: 0, tag: { ko: '파란 헬멧의 리더', en: 'Blue helmet leader' } },
+  { id: 'bazzi', name: { ko: '배찌', en: 'Bazzi' }, hood: 'hc_red', suit: 'suit_red', skin: 1, price: 0, tag: { ko: '빨간 후드의 장난꾸러기', en: 'Red hood trickster' } },
+  { id: 'dizni', name: { ko: '디지니', en: 'Dizni' }, hood: 'hc_yellow', suit: 'suit_yellow', skin: 1, price: 1200, tag: { ko: '노란 꽃밭 친구', en: 'Yellow flower friend' } },
+  { id: 'marid', name: { ko: '마리드', en: 'Marid' }, hood: 'hc_pink', suit: 'suit_pink', skin: 1, price: 1600, tag: { ko: '리본 가게 주인', en: 'Ribbon shop keeper' } },
+  { id: 'kephi', name: { ko: '케피', en: 'Kephi' }, hood: 'hc_yellow', suit: 'suit_yellow', skin: 2, price: 2000, tag: { ko: '간식 창고 지킴이', en: 'Snack depot keeper' } },
+  { id: 'uni', name: { ko: '우니', en: 'Uni' }, hood: 'hc_sky', suit: 'suit_mint', skin: 1, price: 2600, tag: { ko: '아기 장난감 친구', en: 'Baby toy friend' } },
 ]
+export const FREE_CHAR_IDS = BOOMHILL_CHARS.filter((c) => c.price === 0).map((c) => c.id)
+export const charPrice = (id) => (charOf(id) ? charOf(id).price : 0)
+export const isFreeChar = (id) => charPrice(id) === 0
 export const BOOMHILL_LOOK_IDS = BOOMHILL_CHARS.map((c) => c.id)
 export const charOf = (id) => BOOMHILL_CHARS.find((c) => c.id === id) || null
 export const HAIR_COLOR_IDS = HAIR_COLORS.map((c) => c.id)
@@ -102,15 +107,23 @@ export const CATALOG = [
   it('bottom_basic_skirt', 'basic', 1250, '주름치마', 'Pleated Skirt'),
   it('shoes_basic_boots', 'basic', 1250, '빨간 장화', 'Red Rain Boots', ['legLow']),
   it('acc_basic_glasses', 'basic', 1000, '동그란 안경', 'Round Glasses', [], 'face'),
-  // 나라 테마 8 (각 나라 1개, 5,000)
-  it('top_kr_jeogori', 'kr', 2500, '색동 한복 저고리', 'Saekdong Hanbok Jeogori'),
-  it('top_jp_yukata', 'jp', 2500, '유카타', 'Yukata', ['bottom']),
-  it('hat_fr_beret', 'fr', 2500, '프랑스 베레모', 'French Beret', ['hairCrown']),
-  it('hat_us_cowboy', 'us', 2500, '카우보이 모자', 'Cowboy Hat', ['hairCrown']),
-  it('top_br_jersey', 'br', 2500, '노랑 축구 유니폼', 'Yellow Football Jersey'),
-  it('hat_au_bush', 'au', 2500, '호주 부시 모자', 'Aussie Bush Hat', ['hairCrown']),
-  it('hat_nz_wool', 'nz', 2500, '양털 비니', 'Wool Beanie', ['hairCrown', 'hairFringeTop']),
-  it('top_ca_plaid', 'ca', 2500, '빨간 체크 셔츠', 'Red Plaid Shirt'),
+  // 붐힐마을 테마 7 (2026-12: 세계지도가 붐힐마을만 남아 나라 아이템 대신 넣는다)
+  it('hat_bh_daohelmet', 'bh', 2800, '다오 헬멧', 'Dao Helmet', ['hairCrown'], '', true),
+  it('hat_bh_bazzihood', 'bh', 2800, '배찌 후드', 'Bazzi Hood', ['hairCrown'], '', true),
+  it('hat_bh_balloon', 'bh', 2400, '물풍선 머리핀', 'Water Balloon Clip', ['hairCrown'], '', true),
+  it('top_bh_arcade', 'bh', 3200, '붐힐 아케이드 점퍼', 'Boomhill Arcade Jacket', ['bottomTop'], '', true),
+  it('acc_bh_lucci', 'bh', 2600, '루찌 코인 목걸이', 'Lucci Coin Necklace', [], '', true),
+  it('acc_bh_blockbag', 'bh', 3000, '크아 블록 가방', 'Crazy Block Backpack', [], 'back', true),
+  it('acc_bh_balloonbunch', 'bh', 3400, '물풍선 다발', 'Balloon Bunch', [], 'back', true),
+  // 다른 세계(나라) 테마 8 — 2026-12 세계지도가 붐힐마을로 바뀌어 판매를 접는다(가진 사람은 그대로 입을 수 있다)
+  { ...it('top_kr_jeogori', 'kr', 2500, '색동 한복 저고리', 'Saekdong Hanbok Jeogori'), retired: true },
+  { ...it('top_jp_yukata', 'jp', 2500, '유카타', 'Yukata', ['bottom']), retired: true },
+  { ...it('hat_fr_beret', 'fr', 2500, '프랑스 베레모', 'French Beret', ['hairCrown']), retired: true },
+  { ...it('hat_us_cowboy', 'us', 2500, '카우보이 모자', 'Cowboy Hat', ['hairCrown']), retired: true },
+  { ...it('top_br_jersey', 'br', 2500, '노랑 축구 유니폼', 'Yellow Football Jersey'), retired: true },
+  { ...it('hat_au_bush', 'au', 2500, '호주 부시 모자', 'Aussie Bush Hat', ['hairCrown']), retired: true },
+  { ...it('hat_nz_wool', 'nz', 2500, '양털 비니', 'Wool Beanie', ['hairCrown', 'hairFringeTop']), retired: true },
+  { ...it('top_ca_plaid', 'ca', 2500, '빨간 체크 셔츠', 'Red Plaid Shirt'), retired: true },
   // 인형 테마 2
   it('hat_doll_mongle', 'doll', 2500, '몽글곰 귀 모자', 'Mongle Bear Hat', ['hairCrown']),
   it('acc_doll_mongle_bag', 'doll', 2500, '몽글곰 인형 가방', 'Mongle Bear Bag', [], 'back'),

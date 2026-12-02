@@ -100,6 +100,42 @@ function bandWith(draw) {
 }
 export function signStyle(cid) {
   if (cid === 'korea') return { top: '#ea5a4e', bot: '#b3261e', shadow: '#5a1410', korean: true } // 단청 띠·청사초롱은 textures.js 의 기존 그림
+  if (cid === 'boomhill') {
+    // 붐힐마을 아케이드 간판 (2026-12): 네이비 패널 + 아쿠아 네온 테두리 + 물풍선 엠블럼. 글자는 BOOMHILL ARCADE / 붐힐마을 인형뽑기
+    return {
+      top: '#1b3fa8', bot: '#0b1f5e', shadow: '#040d2a', arcade: true,
+      band: bandWith((g, x, y, w, h) => {
+        // 물방울 띠: 남색 바탕에 아쿠아·민트 물방울이 흐르는 줄
+        g.fillStyle = '#0a1a4a'
+        g.fillRect(x, y, w, h)
+        for (let i = 0; i < w / 26; i++) {
+          const cx = x + (i + 0.5) * 26
+          g.fillStyle = ['#35e0ff', '#39e0c0', '#ffe066', '#ff6f8a'][i % 4]
+          g.globalAlpha = 0.85
+          g.beginPath(); g.arc(cx, y + h / 2, h * 0.34, 0, TAU); g.fill()
+          g.globalAlpha = 0.5
+          g.fillStyle = '#ffffff'
+          g.beginPath(); g.arc(cx - h * 0.1, y + h * 0.36, h * 0.1, 0, TAU); g.fill()
+          g.globalAlpha = 1
+        }
+      }),
+      orn: (g, cx, cy, s) => {
+        // 물풍선 엠블럼: 반투명 파란 풍선 + 꼭지 + 반짝이 + 물방울 테두리
+        g.strokeStyle = '#2B1E4A'
+        g.lineWidth = s * 0.09
+        g.fillStyle = '#2f8bff'
+        g.beginPath(); g.arc(cx, cy + s * 0.05, s * 0.5, 0, TAU); g.fill(); g.stroke()
+        g.fillStyle = 'rgba(255,255,255,0.75)'
+        g.beginPath(); g.arc(cx - s * 0.16, cy - s * 0.1, s * 0.14, 0, TAU); g.fill()
+        g.fillStyle = '#1b3fa8'
+        g.beginPath(); g.moveTo(cx - s * 0.12, cy + s * 0.52); g.lineTo(cx + s * 0.12, cy + s * 0.52); g.lineTo(cx + s * 0.05, cy + s * 0.72); g.lineTo(cx - s * 0.05, cy + s * 0.72); g.closePath(); g.fill(); g.stroke()
+        g.fillStyle = '#ffe066'
+        for (const [dx, dy, r] of [[-s * 0.55, -s * 0.45, s * 0.09], [s * 0.5, -s * 0.35, s * 0.07], [s * 0.45, s * 0.45, s * 0.06]]) {
+          g.beginPath(); g.arc(cx + dx, cy + dy, r, 0, TAU); g.fill()
+        }
+      },
+    }
+  }
   if (cid === 'japan') {
     return {
       top: '#f0554a', bot: '#b82a24', shadow: '#5a1212',
@@ -431,6 +467,24 @@ function bandTexture(cid) {
         g.arc(cx, 20, 5, 0, TAU)
         g.fill()
       }
+    } else if (cid === 'boomhill') {
+      // 붐힐마을: 남색 바탕에 아쿠아 물방울·별이 번갈아 흐르는 아케이드 띠
+      g.fillStyle = '#0b1f5e'
+      g.fillRect(0, 0, w, h)
+      g.fillStyle = '#35e0ff'
+      g.fillRect(0, 0, w, 4)
+      g.fillRect(0, h - 4, w, 4)
+      for (let i = 0; i < n; i++) {
+        const cx = i * U + U / 2
+        if (i % 3 === 0) {
+          star(g, cx, 20, 9, '#ffe066')
+        } else {
+          g.fillStyle = i % 2 ? '#2f8bff' : '#ff6f8a'
+          g.beginPath(); g.arc(cx, 21, 8, 0, TAU); g.fill()
+          g.fillStyle = 'rgba(255,255,255,0.75)'
+          g.beginPath(); g.arc(cx - 3, 18, 2.6, 0, TAU); g.fill()
+        }
+      }
     } else if (cid === 'japan') {
       seigaiha(g, w, h, 20, '#0f3a78', ['#2f6fc0', '#e9f2fb', '#0c2c5c'])
     } else if (cid === 'france') {
@@ -573,7 +627,51 @@ function bandTexture(cid) {
 // 옆면 무늬 패널 (800x400)
 function sideTexture(cid) {
   return canvasTex(800, 400, (g, w, h) => {
-    if (cid === 'korea') {
+    if (cid === 'boomhill') {
+      // 붐힐마을 아케이드 포스터: 밤하늘 네이비 + 곤돌라 관람차 + 물풍선 + 깃발 줄
+      const sky = g.createLinearGradient(0, 0, 0, h)
+      sky.addColorStop(0, '#102a72')
+      sky.addColorStop(0.55, '#1b4bb0')
+      sky.addColorStop(1, '#0a1a4a')
+      g.fillStyle = sky
+      g.fillRect(0, 0, w, h)
+      const r = rng(61)
+      for (let i = 0; i < 46; i++) star(g, r() * w, r() * h * 0.7, 2 + r() * 3, 'rgba(255,255,255,0.8)')
+      const wx = w * 0.66, wy = h * 0.58, wr = h * 0.33
+      g.strokeStyle = '#bfe8ff'
+      g.lineWidth = 4
+      g.beginPath(); g.arc(wx, wy, wr, 0, TAU); g.stroke()
+      g.beginPath(); g.arc(wx, wy, wr * 0.82, 0, TAU); g.stroke()
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * TAU
+        g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + Math.cos(a) * wr, wy + Math.sin(a) * wr); g.stroke()
+        g.fillStyle = ['#ff6f8a', '#ffe066', '#39e0c0', '#2f8bff'][i % 4]
+        g.beginPath(); g.arc(wx + Math.cos(a) * wr, wy + Math.sin(a) * wr, 10, 0, TAU); g.fill()
+        g.strokeStyle = '#2B1E4A'; g.lineWidth = 2; g.stroke()
+        g.strokeStyle = '#bfe8ff'; g.lineWidth = 4
+      }
+      g.fillStyle = '#bfe8ff'
+      g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx - wr * 0.6, h); g.lineTo(wx + wr * 0.6, h); g.closePath(); g.fill()
+      for (const [bx, by, bc] of [[w * 0.16, h * 0.42, '#2f8bff'], [w * 0.34, h * 0.68, '#ff6f8a']]) {
+        g.fillStyle = bc
+        g.beginPath(); g.arc(bx, by, 30, 0, TAU); g.fill()
+        g.fillStyle = 'rgba(255,255,255,0.7)'
+        g.beginPath(); g.arc(bx - 9, by - 10, 8, 0, TAU); g.fill()
+      }
+      g.fillStyle = '#2f8b4a'
+      g.beginPath()
+      g.moveTo(0, h * 0.88)
+      for (let x = 0; x <= w; x += 40) g.lineTo(x, h * 0.88 - 8 * Math.sin(x * 0.02))
+      g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill()
+      const cols = ['#ff6f8a', '#ffe066', '#39e0c0', '#ffffff']
+      for (let i = 0; i < 14; i++) {
+        const t = i / 13
+        const x = 20 + t * (w - 40)
+        const y = 22 + Math.sin(t * Math.PI) * 22
+        g.fillStyle = cols[i % 4]
+        g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.lineTo(x, y + 16); g.closePath(); g.fill()
+      }
+    } else if (cid === 'korea') {
       // 꽃살문: 붉은 바탕에 금색 마름모 살 + 단청색 꽃
       g.fillStyle = '#7d1f1a'
       g.fillRect(0, 0, w, h)
@@ -955,6 +1053,7 @@ function makeBatch() {
 
 // 나라별 전구 모양
 function bulbGeometry(cid) {
+  if (cid === 'boomhill') return new THREE.SphereGeometry(0.055, 10, 8).scale(0.9, 1.15, 0.9) // 물방울 전구
   if (cid === 'korea') return new THREE.SphereGeometry(0.048, 10, 6).scale(0.9, 1.55, 0.9) // 등불
   if (cid === 'japan') return new THREE.SphereGeometry(0.062, 10, 8).scale(1.15, 1, 1.15) // 둥근 초롱
   if (cid === 'brazil') return new THREE.OctahedronGeometry(0.075, 0) // 반짝이
@@ -1020,7 +1119,33 @@ export function buildCountryDecor(cid, { LAYOUT, low = false } = {}) {
     }
   }
 
-  if (cid === 'korea') {
+  if (cid === 'boomhill') {
+    // 붐힐마을 아케이드 (2026-12): 네온 아쿠아 테두리 + 물방울 전구 줄 + 기둥 물방울 램프. 옛 한판더/한옥 장식은 모두 벗긴다
+    frameStripes(['#35e0ff', '#ffe066', '#35e0ff'])
+    const aqua = neon('#35e0ff', 1.5)
+    const gold = std('#ffd23f', { roughness: 0.35, metalness: 0.25 })
+    const navyM = std('#0b1f5e', { roughness: 0.45 })
+    // 간판 위 유리 캐노피 + 위 물방울 구슬 줄 + 네온 띠
+    b.add(new THREE.BoxGeometry(CAB * 2 - 0.1, 0.05, 0.36), std('#8fe8ff', { roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.82 }), { y: topY - 0.02, z: signZ + 0.12 })
+    for (let i = 0; i < 13; i++) {
+      const x = -3.0 + i * 0.5
+      b.add(new THREE.SphereGeometry(0.055, 10, 8), i % 2 ? aqua : gold, { x, y: topY + 0.06 + 0.12 * Math.sin((i / 12) * Math.PI), z: signZ + 0.18 })
+    }
+    b.add(new THREE.CylinderGeometry(0.02, 0.02, 6.4, 8), aqua, { y: topY + 0.16, z: signZ + 0.18, rz: Math.PI / 2 })
+    // 간판 좌우 물풍선 등 (높이를 기준 안(+0.3)으로 눕혀 카메라 밖으로 나가지 않게)
+    for (const sx of [-1, 1]) {
+      b.add(new THREE.SphereGeometry(0.17, 14, 10), std('#2f8bff', { roughness: 0.1, metalness: 0.05, emissive: 0x1b4bb0, emissiveIntensity: 0.35, transparent: true, opacity: 0.92 }), { x: sx * 3.05, y: topY + 0.19, z: signZ + 0.04, sy: 1.12 })
+      b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.09, 8), gold, { x: sx * 3.05, y: topY + 0.36, z: signZ + 0.04 })
+    }
+    // 앞 모서리 기둥: 남색 슬리브 + 아쿠아 물방울 링
+    for (const sx of [-1, 1]) {
+      b.add(new THREE.CylinderGeometry(0.1, 0.1, 2.35, 10), navyM, { x: sx * (CAB + 0.055), y: -2.1, z: CAB + 0.055 })
+      for (let k = 0; k < 3; k++) b.add(new THREE.TorusGeometry(0.105, 0.022, 6, 14), aqua, { x: sx * (CAB + 0.055), y: -3.0 + k * 0.8, z: CAB + 0.055, rx: Math.PI / 2 })
+      b.add(new THREE.SphereGeometry(0.06, 10, 8), gold, { x: sx * (CAB + 0.055), y: -2.92, z: CAB + 0.15 })
+    }
+    // 몸통 앞 하단 띠 위 물방울 눈금 (아케이드 기계 느낌)
+    for (let i = 0; i < 15; i++) b.add(new THREE.SphereGeometry(0.045, 8, 6), i % 3 ? aqua : gold, { x: -3.0 + i * 0.43, y: -0.24, z: CAB + 0.07 })
+  } else if (cid === 'korea') {
     frameStripes(['#f4c430', '#1f5fa8', '#f4c430'])
     // 장식은 카메라 맞춤 기준(폭 ±3.35, 높이 TOP_Y)을 크게 넘지 않게: 폭 ±3.5, 간판 위 +0.3 이하
     const tile = std('#3d4450', { roughness: 0.6 })

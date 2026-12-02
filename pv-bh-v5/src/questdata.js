@@ -1,7 +1,7 @@
 // 퀘스트·업적 '정의 값' (보상·목표·요일 표). 이 파일은 rules.js 외에는 아무것도 불러오지 않는다 —
 // tools/sync-server-shared.mjs 가 그대로 읽어 서버(server/functions/shared/quests.js)와 같은 값을 쓰게 한다.
 // 진행 계산·저장·화면은 quests.js. 무작위 없음.
-import { rw } from './rules.js?v=20'
+import { rw } from './rules.js?v=21'
 
 // ---- 일일 퀘스트 정의 { id: {kind, target, reward} } ----
 // 2026-11-18: 전부 raw 20~30 에 몰려 있어 rw()(×0.4, 5단위 반올림) 를 거치면 전부 10으로 뭉개지던

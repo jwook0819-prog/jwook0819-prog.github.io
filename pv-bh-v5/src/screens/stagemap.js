@@ -1,13 +1,13 @@
 // 스테이지 길: 노드(나라별 스테이지 수 = 데이터 길이, 최대 20)가 지그재그 길로 이어진 세로 스크롤 화면. 없는 번호는 노드를 그리지 않는다.
 // 노드 상태: 잠김(자물쇠) / 열림(금색, 통통) / 클리어(민트 + 별 0~3). 특별(special)·보스(마지막 번호)는 크게. 열림 규칙 = 이전 스테이지 클리어(별 1개 이상)
-import * as store from '../storage.js?v=20'
-import { h, icon, starsRow } from '../ui/dom.js?v=20'
-import { t, pick } from '../ui/i18n.js?v=20'
-import { createCurrencyBar } from '../ui/currency.js?v=20'
-import { isUnlimited } from '../testMode.js?v=20'
-import { stageCount, countryName } from '../stage.js?v=20'
-import { isUnlocked, currentCountry } from '../world.js?v=20'
-import { spaceGateProgress } from '../spaceGate.js?v=20'
+import * as store from '../storage.js?v=21'
+import { h, icon, starsRow } from '../ui/dom.js?v=21'
+import { t, pick } from '../ui/i18n.js?v=21'
+import { createCurrencyBar } from '../ui/currency.js?v=21'
+import { isUnlimited } from '../testMode.js?v=21'
+import { stageCount, countryName } from '../stage.js?v=21'
+import { isUnlocked, currentCountry } from '../world.js?v=21'
+import { spaceGateProgress } from '../spaceGate.js?v=21'
 
 // 노드 가로 위치(폭 비율). 앞 9개는 기존 배치 그대로, 10~20번은 같은 지그재그를 이어 간다. 마지막 노드(보스)는 항상 중앙
 const XS = [0.3, 0.7, 0.32, 0.68, 0.5, 0.27, 0.7, 0.36, 0.5, 0.7, 0.3, 0.68, 0.34, 0.5, 0.27, 0.7, 0.32, 0.66, 0.5, 0.5]
@@ -15,6 +15,10 @@ const xRatio = (i, n) => (i === n - 1 && n > 1 ? 0.5 : XS[Math.min(i, XS.length 
 const STEP = 126 // 노드 세로 간격(px)
 const PAD_TOP = 70
 const PAD_BOTTOM = 90
+// 2026-12: 붐힐마을 지도는 노드가 빽빽하다는 지적 — 지도를 화면보다 크게(가로 940px 이상) 그려 세로 길이를 1600~2500px 로 늘리고,
+//         스크롤에 맞춰 좌우로 살짝 따라가며(자동 팬) 길 위의 노드를 화면 가운데에 둔다
+const BH_MIN_W = 940
+const BH_MAX_W = 1400
 
 // 붐힐마을 세로 맵(assets/boomhill/ui/stagemap-bg.png, 1024x1792) 위에 1~10 노드를 길을 따라 앉힌다.
 // 길: 광장(위) → 놀이공원 → 리본 가게 → 간식집 → 부둣 → 해적선(아래). 값은 그림 기준 비율(left, top)
@@ -61,10 +65,14 @@ export function stageMapScreen(ctx) {
     let RW = 0 // 길 폭 (붐힐맵에서는 높이 = 폭 x 그림 비율)
     const setSize = (W) => {
       N = stageCount(ctx.country)
-      if (W) RW = W
       if (bh) {
-        H = Math.round((RW || road.clientWidth || scroll.clientWidth || 390) * BH_ASPECT)
+        const vw = scroll.clientWidth || W || 390
+        RW = Math.max(BH_MIN_W, Math.min(BH_MAX_W, Math.max(vw, BH_MIN_W)))
+        road.style.width = `${RW}px`
+        road.style.margin = '0'
+        H = Math.round(RW * BH_ASPECT)
       } else {
+        if (W) RW = W
         H = PAD_TOP + (N - 1) * STEP + PAD_BOTTOM
       }
       road.style.height = `${H}px`
@@ -119,7 +127,7 @@ export function stageMapScreen(ctx) {
 
       // 말풍선 대상: 열림 여부와 무관하게 '별 0인 가장 작은 번호' 한 곳 (테스트 빌드에서 전부 열려도 하나만)
       const curIdx = stars.findIndex((s, k) => k < N && !(s > 0))
-      const sizeOf = (k) => { const s = ctx.getStage(k + 1); return s.boss ? 96 : s.special ? 80 : 66 }
+      const sizeOf = (k) => { const s = ctx.getStage(k + 1); return bh ? (s.boss ? 112 : s.special ? 96 : 82) : s.boss ? 96 : s.special ? 80 : 66 }
       // 말풍선 위치: 기본은 노드 위(노드 윗면에서 12px 띄움). 위쪽 노드/별과 겹치거나, 보스(왕관), 좌우 끝이면 옆으로
       const flagSide = (k) => {
         const stg = ctx.getStage(k + 1)
@@ -152,7 +160,7 @@ export function stageMapScreen(ctx) {
         const isOpen = open(i)
         const cleared = stars[i] > 0
         const frontier = isOpen && i === curIdx
-        const size = st.boss ? 96 : st.special ? 80 : 66
+        const size = bh ? (st.boss ? 112 : st.special ? 96 : 82) : st.boss ? 96 : st.special ? 80 : 66
         const cls = ['node', st.boss ? 'boss' : '', st.special ? 'special' : '', !isOpen ? 'locked' : cleared ? 'cleared' : 'open', frontier ? 'frontier' : '', unlockingNo === no ? 'unlocking' : ''].filter(Boolean).join(' ')
         const btn = h(
           'button',
@@ -184,6 +192,28 @@ export function stageMapScreen(ctx) {
       }
       ctx.nav.push('start', { no })
     }
+
+    // 지도가 화면보다 넓을 때: 지금 보고 있는 세로 위치의 노드가 화면 가운데 오도록 좌우로 부드럽게 따라간다
+    let panT = -1
+    function panTo(scrollTop) {
+      if (!bh || !nodes.length) return
+      const vw = scroll.clientWidth || 390
+      if (RW <= vw + 2) { road.style.transform = ''; return }
+      const cy = scrollTop + scroll.clientHeight * 0.52
+      let x = nodes[0].p.x
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i].p
+        const b = nodes[Math.min(i + 1, nodes.length - 1)].p
+        if (cy >= a.y && cy <= b.y && b.y !== a.y) { x = a.x + ((cy - a.y) / (b.y - a.y)) * (b.x - a.x); break }
+        if (cy > b.y) x = b.x
+      }
+      const target = Math.max(vw - RW, Math.min(0, Math.round(vw / 2 - x)))
+      if (target === panT) return
+      panT = target
+      road.style.transform = `translateX(${target}px)`
+    }
+    const onScroll = () => panTo(scroll.scrollTop)
+    scroll.addEventListener('scroll', onScroll, { passive: true })
 
     function scrollToFrontier(smooth) {
       const stars = store.get().progress[ctx.country].stars
@@ -217,11 +247,14 @@ export function stageMapScreen(ctx) {
         render(unlocking)
         cbar.update()
         scrollToFrontier(resumed && !!unlocking)
+        panT = -1
+        panTo(scroll.scrollTop)
         ctx.checkCountryClear() // 한국 보스를 막 클리어했으면 여권 도장 연출
       },
       destroy() {
         cbar.destroy()
         window.removeEventListener('resize', onResize)
+        scroll.removeEventListener('scroll', onScroll)
       },
     }
   }
