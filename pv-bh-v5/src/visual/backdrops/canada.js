@@ -2,7 +2,7 @@
 // 눈 덮인 침엽수 숲, 단풍 든 나무 몇 그루(가을빛 포인트, 둥근 잎 덩어리), 통나무 오두막, 썰매, 스케이트장 울타리, 천천히 내리는 눈송이
 // (그리지 않는 것: CN 타워 단독·국기형 단풍잎·이눅슈크·토템 기둥·깃털 머리장식·기마경찰·허드슨 베이 줄무늬 배색·퀘벡 카니발 캐릭터. 단풍은 나무의 둥근 잎 덩어리로만)
 import * as THREE from 'three'
-import { TAU, rng, poly, disc, ell, hazeOver, wrapDraw, bush, pineTree, roundTree, rock, polar, FLOOR_Y, canvasTex, makeCanvas, glow } from './draw.js?v=16'
+import { TAU, rng, poly, disc, ell, hazeOver, wrapDraw, bush, pineTree, roundTree, rock, polar, FLOOR_Y, canvasTex, makeCanvas, glow } from './draw.js?v=17'
 
 const Y0 = FLOOR_Y
 

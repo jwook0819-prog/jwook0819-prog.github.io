@@ -2,16 +2,16 @@
 // 지도 위의 지역(붐힐 광장 · 아케이드 거리 · 크레이지파크 · 버블 항구 · 해적의 만)을 누르면 그 구역의 스테이지 길로 들어가고,
 // 잠긴 구역은 앞 스테이지를 깨야 열린다고 알려 준다. 지역마다 별 현황(★ n/m)을 함께 보여 준다.
 // 아래 '다른 세계' 띠에는 붐힐마을 밖의 나라(한국·일본…)를 두어 진행을 이어 갈 수 있게 한다(해금 규칙은 world.js 그대로).
-import * as store from '../storage.js?v=16'
-import { h, icon } from '../ui/dom.js?v=16'
-import { t, pick } from '../ui/i18n.js?v=16'
-import { pageHead } from '../ui/page.js?v=16'
-import { COUNTRIES, isUnlocked, isCleared, currentCountry } from '../world.js?v=16'
-import { nextCountry } from '../fxIntro.js?v=16'
-import { isUnlimited } from '../testMode.js?v=16'
-import { ENT_UNLOCK } from '../iapConfig.js?v=16'
-import { getSupport } from '../iap.js?v=16'
-import { BOOMHILL_REGIONS, BH_MAP_LABELS } from '../worldmapData.js?v=16'
+import * as store from '../storage.js?v=17'
+import { h, icon } from '../ui/dom.js?v=17'
+import { t, pick } from '../ui/i18n.js?v=17'
+import { pageHead } from '../ui/page.js?v=17'
+import { COUNTRIES, isUnlocked, isCleared, currentCountry } from '../world.js?v=17'
+import { nextCountry } from '../fxIntro.js?v=17'
+import { isUnlimited } from '../testMode.js?v=17'
+import { ENT_UNLOCK } from '../iapConfig.js?v=17'
+import { getSupport } from '../iap.js?v=17'
+import { BOOMHILL_REGIONS, BH_MAP_LABELS } from '../worldmapData.js?v=17'
 
 // 붐힐마을 지역: 지도 그림 위 좌표(비율)와 이 구역이 담당하는 스테이지 번호 (worldmapData.js)
 const REGIONS = BOOMHILL_REGIONS

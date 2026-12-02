@@ -3,10 +3,10 @@
 //  - 연습: 마지막 단계의 [연습 시작] → game.startPractice(3). 코인·통계·퀘스트·도감·별·저장 진행에 일절 반영하지 않는다 (막는 곳은 game.js 의 practice)
 //  - 끄기(개발용): 개발 서버·테스트 빌드에서 주소에 ?notut=1
 //  - 말풍선·하이라이트는 실제 DOM 요소의 위치를 재서 배치한다(화면 크기마다 계산). 대상 위/아래 중 들어가는 쪽에 두고 화면 밖으로 나가지 않게 가둔다
-import * as store from './storage.js?v=16'
-import { h } from './ui/dom.js?v=16'
-import { t } from './ui/i18n.js?v=16'
-import { sfx } from './audio.js?v=16'
+import * as store from './storage.js?v=17'
+import { h } from './ui/dom.js?v=17'
+import { t } from './ui/i18n.js?v=17'
+import { sfx } from './audio.js?v=17'
 
 
 const PRACTICE_CHANCES = 3
