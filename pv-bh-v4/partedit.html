@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- 개발 전용: 인형 부품(눈·코·입 제외 타원체/막대/원뿔 등) 하나하나를 직접 만지는 도구.
+     furtune.html(전체 털 느낌)과 짝이다. 구조(부품 종류 자체를 바꾸거나 새 부품을 넣는 것)는 코드로만 가능하고,
+     이미 있는 부품의 위치·크기·회전·색·털(길이/색/유무)은 여기서 자유롭게 조정해 "내보내기"로 채팅에 붙여넣으면 반영해 드립니다.
+     사용: npm run dev 로 서버를 띄운 뒤 http://localhost:5199/partedit.html 접속 -->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>부품 다듬기 도구</title>
+    <style>
+      body { margin: 0; background: #1b1430; font: 13px/1.4 -apple-system, sans-serif; color: #f1ecff; display: flex; height: 100vh; overflow: hidden; }
+      #view { flex: 1; position: relative; }
+      #view canvas { width: 100%; height: 100%; display: block; }
+      #panel { width: 380px; flex: none; overflow-y: auto; background: #241b40; padding: 16px; box-sizing: border-box; border-left: 1px solid #3a2d60; }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      p.hint { color: #b7a8e8; font-size: 12px; margin: 0 0 12px; }
+      select, input[type='text'] { width: 100%; padding: 6px; margin-bottom: 10px; background: #352a57; color: #fff; border: 1px solid #4a3b7a; border-radius: 6px; font-size: 13px; box-sizing: border-box; }
+      #tip { background: #352a57; border-radius: 8px; padding: 10px; font-size: 11.5px; color: #d9cdf5; margin-bottom: 12px; }
+      button { width: 100%; padding: 10px; margin-top: 6px; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+      #exportBtn { background: #ffd166; color: #241b40; }
+      #resetAllBtn { background: #4a3b7a; color: #fff; }
+      #out { width: 100%; height: 130px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 11px; background: #15102a; color: #9cf0a0; border: 1px solid #3a2d60; border-radius: 6px; padding: 8px; box-sizing: border-box; resize: vertical; }
+      details.part { background: #2c2250; border: 1px solid #3a2d60; border-radius: 8px; margin-bottom: 6px; padding: 6px 10px; }
+      details.part.edited { border-color: #ffd166; }
+      details.part.selected { border-color: #6cf0ff; box-shadow: 0 0 0 1px #6cf0ff; }
+      details.part summary { cursor: pointer; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+      details.part summary .pl { flex: 1; }
+      details.part summary .pk { font-family: ui-monospace, monospace; font-size: 10px; color: #8a79bf; }
+      .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid #0006; flex: none; }
+      .field { margin: 8px 0 0; }
+      .field label { display: block; font-size: 11px; color: #b7a8e8; margin-bottom: 2px; }
+      .field input[type='range'] { width: 60%; vertical-align: middle; }
+      .field input.numtxt { width: 72px; vertical-align: middle; background: #15102a; color: #ffd166; border: 1px solid #3a2d60; border-radius: 4px; padding: 2px 4px; font-family: ui-monospace, monospace; font-size: 11px; margin-left: 4px; }
+      .field input[type='color'] { width: 40%; height: 26px; border: none; background: none; vertical-align: middle; }
+      .field .val { font-family: ui-monospace, monospace; color: #ffd166; font-size: 11px; margin-left: 6px; }
+      .field select { margin-bottom: 4px; }
+      #partList { max-height: 50vh; overflow-y: auto; margin-bottom: 10px; }
+      #snapshotBox { background:#30264f; border:1px solid #4a3b7a; border-radius:8px; padding:10px; margin:10px 0; }
+      #snapshotBox h2 { font-size:13px; margin:0 0 7px; }
+      #snapshotName { margin-bottom:4px; }
+      #snapshotList { margin-top:8px; display:grid; gap:6px; }
+      .snapshot { background:#1d1733; border-radius:6px; padding:7px; }
+      .snapshot-title { font-weight:700; }
+      .snapshot-meta { font-size:10px; color:#9c8dc8; margin:2px 0 5px; }
+      .snapshot-actions { display:flex; gap:4px; }
+      .snapshot-actions button { width:auto; flex:1; padding:5px; margin:0; font-size:11px; background:#4a3b7a; color:#fff; }
+      .snapshot-actions .load { background:#6cf0ff; color:#1b1430; }
+      .snapshot-actions .delete { background:#5a2a3a; }
+      #staleBanner { display:none; background:#4a3a1a; border:1px solid #c9a227; color:#ffe9a8; border-radius:8px; padding:8px; margin:8px 0; font-size:12px; }
+      #staleBanner button { margin-top:6px; padding:6px; font-size:12px; background:#5a2a3a; color:#fff; }
+      #furBox { background:#2c2250; border:1px solid #3a2d60; border-radius:8px; padding:6px 10px; margin:0 0 10px; }
+      #furBox summary { cursor:pointer; font-size:12.5px; font-weight:700; }
+      #furBody { max-height:38vh; overflow-y:auto; padding-top:6px; }
+      #furBody .furOn { display:block; margin:6px 0; font-size:12px; }
+      #furBody .furSect { font-size:11px; letter-spacing:.05em; color:#8a79bf; margin:12px 0 2px; }
+      #furBody .field input[type='range'] { width:55%; }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <div id="panel">
+      <h1>🔧 부품 다듬기</h1>
+      <p class="hint">인형을 고르면 모든 부품이 아래 목록에 뜹니다. 펼쳐서 위치·크기·회전·색·털을 바로 조정하세요.</p>
+      <div id="tip">3D 화면에서 부위를 <b>직접 클릭</b>해도 그 부품이 목록에서 펼쳐집니다. 인형을 여러 개 돌아다니며 바꿔도 각자 기억돼요(새로고침해도 안 날아감) — 다 끝나면 <b>"건드린 인형 전부 한번에 내보내기"</b> 한 번만 눌러서 채팅에 붙여넣어 주세요. 구조(부품을 새로 넣거나 빼는 것, 타원체↔막대 바꾸기)는 코드로만 가능해요.</div>
+      <select id="dollSel"></select>
+      <input type="text" id="filterInput" placeholder="부품 번호나 종류로 찾기 (예: ell, #3)" />
+      <div id="status" style="font-size:11px;color:#8a79bf;margin-bottom:6px;"></div>
+      <div id="staleBanner"></div>
+      <div id="snapshotBox">
+        <h2>💾 중간저장</h2>
+        <input type="text" id="snapshotName" placeholder="저장 이름 (예: 귀 수정 전)" />
+        <button id="saveSnapshotBtn" style="background:#8ce99a;color:#17251a;">현재 상태 중간저장</button>
+        <div id="snapshotList"></div>
+      </div>
+      <details id="furBox"><summary id="furSummary">🧶 털 설정 (이 인형 전체)</summary><div id="furBody"></div></details>
+      <div id="partList"></div>
+      <button id="exportBtn">📋 이 인형만 내보내기</button>
+      <button id="exportAllBtn" style="background:#6cf0ff;color:#1b1430;">📦 건드린 인형 전부 한번에 내보내기</button>
+      <button id="resetAllBtn">이 인형 되돌리기</button>
+      <button id="clearAllBtn" style="background:#5a2a3a;color:#fff;">전체 초기화(모든 인형)</button>
+      <textarea id="out" readonly placeholder="내보내기를 누르면 여기에 표시됩니다"></textarea>
+    </div>
+    <script type="module" src="/src/dev/partedit.js"></script>
+  </body>
+</html>

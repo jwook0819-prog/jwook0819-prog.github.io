@@ -1,0 +1,238 @@
+/* 첫 실행 연령 확인 팝업 (screens/agegate.js). 홈 위에 뜨는 기존 팝업(.popup/.sheet/리본)을 재사용하고 휠만 게임 톤으로 꾸민다 */
+.ag-root {
+  --ag-row: 44px;
+  --ag-ink: var(--navy);
+  --ag-dim: #9a88bd;
+}
+.ag-sheet {
+  width: min(340px, 90vw);
+}
+.ag-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--navy);
+  outline: none;
+}
+.ag-lead {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #7a6a9a;
+}
+.ag-root[lang='ko'] :is(.ag-title, .ag-lead) {
+  word-break: keep-all;
+}
+.ag-root:not([lang='ko']) :is(.ag-title, .ag-lead) {
+  overflow-wrap: break-word;
+}
+.ag-main {
+  padding: 14px 0 4px;
+}
+.ag-wheels {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  height: calc(var(--ag-row) * 3);
+  padding: 0 8px;
+  box-sizing: border-box;
+  background: #fffdf5;
+  border: var(--line);
+  border-radius: 20px;
+  box-shadow: inset 0 3px 0 rgba(43, 30, 74, 0.08);
+  overflow: hidden;
+}
+.ag-col {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.ag-col-m {
+  flex: 1.2;
+}
+.ag-list {
+  list-style: none;
+  margin: 0;
+  padding: calc(var(--ag-row) * 1) 0;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* 앱 전체 규칙(* { touch-action: none })이 목록 항목까지 덮으므로 목록과 모든 자식에 세로 팬을 다시 허용한다 */
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.35) 0, #000 33%, #000 67%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(rgba(0, 0, 0, 0.35) 0, #000 33%, #000 67%, rgba(0, 0, 0, 0.35) 100%);
+}
+.ag-list,
+.ag-list * {
+  touch-action: pan-y;
+}
+.ag-list.dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+.ag-list::-webkit-scrollbar {
+  display: none;
+}
+.ag-list:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+.ag-list li {
+  height: var(--ag-row);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  white-space: nowrap;
+  font-family: var(--font-title);
+  font-size: 20px;
+  color: var(--ag-dim);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.ag-list li[aria-selected='true'] {
+  color: var(--ag-ink);
+  font-size: 24px;
+}
+.ag-list li.ag-ph[aria-selected='true'] {
+  font-size: 18px;
+  color: #7a6a9a;
+}
+/* 선택 줄 하이라이트: 노란 알약 + 남색 테두리 (글자 뒤) */
+.ag-band {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: calc(var(--ag-row) * 1 + 2px);
+  height: calc(var(--ag-row) - 4px);
+  z-index: 0;
+  box-sizing: border-box;
+  border: 3px solid var(--navy);
+  border-radius: 14px;
+  background: linear-gradient(rgba(255, 224, 102, 0.55), rgba(255, 201, 60, 0.4));
+  pointer-events: none;
+}
+.ag-col {
+  z-index: 1;
+}
+.ag-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ag-msg {
+  min-height: 22px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #7a6a9a;
+  text-align: center;
+}
+.ag-msg--err {
+  color: #d1403a;
+}
+.ag-msg--err::before {
+  content: '! ';
+}
+.ag-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ag-ok {
+  width: 100%;
+  height: 58px;
+  font-size: 26px;
+}
+.ag-ok[aria-disabled='true'] {
+  filter: grayscale(0.85) brightness(0.97);
+  opacity: 0.8;
+}
+.ag-skip {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font: 700 14px var(--font-body);
+  color: #7a6a9a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ag-legal {
+  margin-top: 0;
+  text-align: center;
+}
+.ag-legal-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #7a6a9a;
+}
+.ag-root[lang='ko'] .ag-legal-text {
+  word-break: keep-all;
+}
+.ag-legal-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.ag-legal-link {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: 700 12px var(--font-body);
+  color: #7a6a9a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ag-ok:focus-visible,
+.ag-skip:focus-visible,
+.ag-legal-link:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+@media (max-height: 720px) {
+  .ag-root {
+    --ag-row: 38px;
+  }
+  .ag-title {
+    font-size: 19px;
+  }
+  .ag-lead {
+    font-size: 13px;
+  }
+  .ag-main {
+    padding-top: 8px;
+  }
+  .ag-ok {
+    height: 52px;
+    font-size: 23px;
+  }
+  .ag-list li {
+    font-size: 18px;
+  }
+  .ag-list li[aria-selected='true'] {
+    font-size: 22px;
+  }
+}

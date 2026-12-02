@@ -1,0 +1,34 @@
+{
+  "name": "game",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:phonetest": "vite build --mode phonetest",
+    "build:test": "vite build --mode testmode --outDir dist-test",
+    "preview": "vite preview",
+    "preview:test": "vite preview --outDir dist-test",
+    "check-release": "node tools/check-release.mjs",
+    "check-release:strict": "node tools/check-release.mjs --release",
+    "test:unit": "node --test test/wallet.test.mjs test/achievements.test.mjs test/dexTier.test.mjs test/shop.test.mjs test/notice.test.mjs test/errorguard.test.mjs test/screensfix.test.mjs test/purchaseflow.test.mjs test/iaplog.test.mjs test/usage.test.mjs test/clock.test.mjs test/clockguard.test.mjs test/fx.test.mjs test/fxintro.test.mjs test/newzealand.test.mjs test/canada.test.mjs test/webviewguard.test.mjs test/joyguard.test.mjs test/resetlayout.test.mjs test/attendperfect.test.mjs test/passpromo.test.mjs test/audioplan.test.mjs test/weekly.test.mjs test/clawupgrade.test.mjs test/avatar.test.mjs test/avatarvisual.test.mjs test/shopchar.test.mjs test/avatarcoverage.test.mjs test/avatarmake.test.mjs test/isleintro.test.mjs test/avatarsnap.test.mjs test/clawyaw.test.mjs test/spacefx.test.mjs test/spacegate.test.mjs test/share.test.mjs test/parteditAllParts.test.mjs test/parteditCore.test.mjs test/parteditFur.test.mjs test/parteditInteraction.test.mjs test/parteditRegression.test.mjs test/parteditSnapshots.test.mjs test/dollRequestedFixes.test.mjs test/furReadability.test.mjs test/villageLayout.test.mjs test/villageStudio.test.mjs test/spaceRoute.test.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4",
+    "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.2.1",
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/cli": "^8.5.2",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/ios": "8.5.3",
+    "@capacitor/share": "^8.0.3",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@revenuecat/purchases-capacitor": "13.7.4",
+    "three": "^0.186.1"
+  }
+}
