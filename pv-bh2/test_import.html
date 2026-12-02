@@ -12,20 +12,7 @@
 </script>
 </head>
 <body>
-<div id="log">Testing...</div>
-<script type="module">
-window.addEventListener('error', (e) => {
-  document.getElementById('log').innerText = 'ERROR: ' + e.message + ' at ' + e.filename + ':' + e.lineno + ':' + e.colno;
-});
-try {
-  import('./src/screens/home.js').then(() => {
-    document.getElementById('log').innerText = 'SUCCESS';
-  }).catch(e => {
-    document.getElementById('log').innerText = 'CATCH: ' + e.message + '\n' + (e.stack || '');
-  });
-} catch(err) {
-  document.getElementById('log').innerText = 'SYNC: ' + err.message;
-}
-</script>
+<div id="log">Testing static import...</div>
+<script type="module" src="./src/screens/home.js"></script>
 </body>
 </html>
