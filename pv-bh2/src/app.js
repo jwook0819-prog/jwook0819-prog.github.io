@@ -433,20 +433,20 @@ function buildApp(game) {
     },
     // 시작 팝업의 [입장]: 입장은 무료. 시작 팝업 자리에 플레이 화면을 올린다 (코인은 플레이 화면의 [코인 넣기]로 넣는다)
     startStage: async (no) => {
-      console.log('[DEBUG] startStage called for:', ctx.country, no, 'isUnlocked:', World.isUnlocked(ctx.country))
+      (window.__debugLogs = window.__debugLogs || []).push(['LOG', startStage called for:', ctx.country, no, 'isUnlocked:', World.isUnlocked(ctx.country))
       if (!World.isUnlocked(ctx.country)) {
-        console.warn('[DEBUG] country locked, returning')
+        (window.__debugLogs = window.__debugLogs || []).push(['WARN', country locked, returning')
         ctx.country = World.currentCountry()
         nav.back()
         return
       }
       if (SERVER_ON && !(await enterSession(ctx.country, no))) return // 서버 모드: 입장 세션을 먼저 받는다 (실패하면 시작 팝업에 머문다)
       try {
-        console.log('[DEBUG] replacing top with play', no);
+        (window.__debugLogs = window.__debugLogs || []).push(['LOG', replacing top with play', no);
       try {
         nav.replaceTop('play', { no });
       } catch (err) {
-        console.error('[DEBUG] play replaceTop error:', err);
+        (window.__debugLogs = window.__debugLogs || []).push(['ERR', play replaceTop error:', err);
       }
       } catch (e) {
         console.error('스테이지 진입 실패', e)
