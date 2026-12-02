@@ -3,17 +3,17 @@
 //   'refundinfo' = 짧은 안내 + [환불 신청서] + 환불정책 링크
 //   'refundform' = 구매 건·사유 선택 → 앱이 요건을 먼저 확인 → 요건이 맞을 때만 접수 메일이 만들어진다 (checkRefund, refundCheck.js)
 //   요건이 안 맞아도 결제 오류·중복 결제 / 미성년자 결제 사유는 사람이 확인하도록 접수된다 (법정 사유는 자동으로 걸러내지 않는다)
-import { h } from '../ui/dom.js'
-import { t } from '../ui/i18n.js'
-import { popupShell } from '../ui/popup.js'
-import { getPurchaseLog, getPaidLots, getLostLots, getAppUserId } from '../iap.js'
-import { IAP_PRODUCTS } from '../iapConfig.js'
-import { buildRefundMailto, buildRefundText, SUPPORT_EMAIL, TERMS_URL, REFUND_URL, PRIVACY_URL } from '../supportConfig.js'
-import { checkRefund } from '../refundCheck.js'
-import { usedAtFor } from '../usage.js'
-import * as store from '../storage.js'
-import { openMail, copyText } from './contact.js'
-import { productLabel } from './purchases.js'
+import { h } from '../ui/dom.js?v=5'
+import { t } from '../ui/i18n.js?v=5'
+import { popupShell } from '../ui/popup.js?v=5'
+import { getPurchaseLog, getPaidLots, getLostLots, getAppUserId } from '../iap.js?v=5'
+import { IAP_PRODUCTS } from '../iapConfig.js?v=5'
+import { buildRefundMailto, buildRefundText, SUPPORT_EMAIL, TERMS_URL, REFUND_URL, PRIVACY_URL } from '../supportConfig.js?v=5'
+import { checkRefund } from '../refundCheck.js?v=5'
+import { usedAtFor } from '../usage.js?v=5'
+import * as store from '../storage.js?v=5'
+import { openMail, copyText } from './contact.js?v=5'
+import { productLabel } from './purchases.js?v=5'
 
 const REASONS = [
   ['change', 'rfReasonChange'],

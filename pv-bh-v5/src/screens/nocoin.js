@@ -1,14 +1,14 @@
 // 코인 부족 시트: 코인이 모자랄 때. 큰 [광고 보고 +N코인](남은 횟수) > 코인 묶음 3종 바로 구매 > [상점으로] > [닫기] (docs/COIN_POLICY.md). 충전 타이머는 표시하지 않는다.
 // 열려 있는 동안 플레이는 잠깐 멈춘다.
-import { h, icon } from '../ui/dom.js'
-import { t } from '../ui/i18n.js'
-import { popupShell } from '../ui/popup.js'
-import { watchForCoins, coinAdsLeft, adErrorCode } from '../ads.js'
-import { hasRemoveAds, getProducts, buy } from '../iap.js'
-import { josa } from '../ui/josa.js'
-import { AD_POLICY } from '../adConfig.js'
-import { NOCOIN_PACK_IDS } from '../iapConfig.js'
-import { PRICE_NORMAL } from '../economy.js'
+import { h, icon } from '../ui/dom.js?v=5'
+import { t } from '../ui/i18n.js?v=5'
+import { popupShell } from '../ui/popup.js?v=5'
+import { watchForCoins, coinAdsLeft, adErrorCode } from '../ads.js?v=5'
+import { hasRemoveAds, getProducts, buy } from '../iap.js?v=5'
+import { josa } from '../ui/josa.js?v=5'
+import { AD_POLICY } from '../adConfig.js?v=5'
+import { NOCOIN_PACK_IDS } from '../iapConfig.js?v=5'
+import { PRICE_NORMAL } from '../economy.js?v=5'
 
 
 // args.price = 현재 스테이지 1판 가격 (일반 10 · 보스 20)

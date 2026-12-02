@@ -3,16 +3,16 @@
 // 지도는 지구처럼 좌우로 무한 순환한다: 지도 3장(왼·가운데·오른)을 이어 붙인 띠(.wm-strip)를 transform 으로 움직이고,
 // 가로 위치 offX 는 제한 없이 늘어나며 화면에는 offX % MAP_W 만 쓴다(그래서 어느 쪽으로든 계속 이동). 세로(offY)만 범위 제한.
 // 나라 해금 연출: 나라 클리어 직후 이 화면이 unlock 값과 함께 열리면, 비행기가 앞 나라 → 새 나라로 항로를 따라 날고 도착하면 섬이 열린다.
-import * as store from '../storage.js'
-import { h, icon } from '../ui/dom.js'
-import { t, pick } from '../ui/i18n.js'
-import { pageHead } from '../ui/page.js'
-import { COUNTRIES, countryIndex, isUnlocked, isCleared, currentCountry } from '../world.js'
-import { nextCountry } from '../fxIntro.js'
-import { TEST_MODE } from '../testMode.js'
-import { ENT_UNLOCK } from '../iapConfig.js'
-import { MAP_W, MAP_H, LATLON, SUPPORT_LATLON, LAND_PATHS, project } from '../worldmapData.js'
-import { getSupport, markSupportSeen } from '../iap.js'
+import * as store from '../storage.js?v=5'
+import { h, icon } from '../ui/dom.js?v=5'
+import { t, pick } from '../ui/i18n.js?v=5'
+import { pageHead } from '../ui/page.js?v=5'
+import { COUNTRIES, countryIndex, isUnlocked, isCleared, currentCountry } from '../world.js?v=5'
+import { nextCountry } from '../fxIntro.js?v=5'
+import { TEST_MODE } from '../testMode.js?v=5'
+import { ENT_UNLOCK } from '../iapConfig.js?v=5'
+import { MAP_W, MAP_H, LATLON, SUPPORT_LATLON, LAND_PATHS, project } from '../worldmapData.js?v=5'
+import { getSupport, markSupportSeen } from '../iap.js?v=5'
 
 // 섬 상징 (48x48, 외곽선 네이비 3D 토이 랜드마크)
 const SYM = {

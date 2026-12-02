@@ -1,6 +1,6 @@
 // 프랑스 상품 6종 모델 (productVisual.js 의 BUILDERS 에 합쳐 쓴다). partsKit 조립 도구로 타원체·막대·원뿔·고리를 정점 색으로 칠해 합친다.
 // 원칙: 모든 부품은 본체와 맞닿거나 살짝 파묻힌다 (tools/check_visual_parts.mjs france). 충돌체(products_france.js)는 그대로.
-import { makeParts, eyes, smile, hangLoop, addKeyring, blot } from './partsKit.js'
+import { makeParts, eyes, smile, hangLoop, addKeyring, blot } from './partsKit.js?v=5'
 
 const DARK = '#2B1E4A'
 

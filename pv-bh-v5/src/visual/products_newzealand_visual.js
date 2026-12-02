@@ -3,7 +3,7 @@
 // 모든 부품은 본체와 맞닿거나 살짝 파묻히게 만든다 — tools/check_visual_parts.mjs newzealand 로 '떨어진 부품 0' 을 확인한다. 공용 도구는 partsKit.js.
 // 기준: docs/art/인형_디자인기준_2026-10-29.md (납작한 인형 금지, 실물 사진의 시그니처 반영)
 // 금지: 마오리 문양·조각·하카 연상 장식, 말린 고사리 새순 소용돌이·은고사리 로고, 'Kiwi' 구두약 상표 연상(노란 통·붉은 글자), 유명 클레이 애니메이션 양(검은 얼굴+큰 눈), 유명 펭귄 캐릭터(고글·헬멧)
-import { makeParts, eyes, smile, blot, pt } from './partsKit.js'
+import { makeParts, eyes, smile, blot, pt } from './partsKit.js?v=5'
 
 // 타원체 E 의 정면(+z) 쪽 곡면 위에 앉는 점 (yaw 좌우, pitch 위아래 라디안)
 const onE = (E, yaw, pitch, lift = 0) => pt(E, yaw, pitch, lift)

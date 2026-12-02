@@ -1,8 +1,8 @@
 // 익명(게스트) 로그인: Firebase JS SDK 없이 REST 로. refreshToken·uid 만 기기에 저장한다 (앱 데이터를 지우면 새 게스트 — 의도된 동작).
 //  - 가입  : POST identitytoolkit accounts:signUp {returnSecureToken:true}
 //  - 갱신  : POST securetoken token (grant_type=refresh_token). 만료 5분 전에 미리 갱신
-import { FB_PROJECT_ID, SIGNUP_URL, TOKEN_URL } from './config.js'
-import { post, ServerError } from './http.js'
+import { FB_PROJECT_ID, SIGNUP_URL, TOKEN_URL } from './config.js?v=5'
+import { post, ServerError } from './http.js?v=5'
 
 const KEY = `omg.auth.${FB_PROJECT_ID}` // 프로젝트별 키: dev/prod 계정이 섞이지 않게
 const MARGIN_MS = 5 * 60 * 1000

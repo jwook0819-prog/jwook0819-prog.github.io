@@ -4,14 +4,14 @@
 import { Capacitor } from '@capacitor/core'
 import { Share } from '@capacitor/share'
 import { Filesystem, Directory } from '@capacitor/filesystem'
-import * as store from './storage.js'
-import { gameDay } from './clock.js'
-import { SERVER_ON } from './server/config.js'
-import { t, getLang, LOGO_TEXT } from './ui/i18n.js'
-import { displayName } from './avatar/avatar.js'
-import { isUnlimited } from './testMode.js'
-import { COUNTRY_ITEMS, owned as isOwned } from './collection.js'
-import { spaceGateProgress } from './spaceGate.js'
+import * as store from './storage.js?v=5'
+import { gameDay } from './clock.js?v=5'
+import { SERVER_ON } from './server/config.js?v=5'
+import { t, getLang, LOGO_TEXT } from './ui/i18n.js?v=5'
+import { displayName } from './avatar/avatar.js?v=5'
+import { isUnlimited } from './testMode.js?v=5'
+import { COUNTRY_ITEMS, owned as isOwned } from './collection.js?v=5'
+import { spaceGateProgress } from './spaceGate.js?v=5'
 
 export const SHARE_REWARD = 300 // 공유 성공 선물 코인
 const REWARD_DAY_KEY = 'shareRewardDay' // 선물을 마지막으로 받은 날(게임 저장과 별개 키 'omg.shareRewardDay')
