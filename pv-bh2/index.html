@@ -865,6 +865,14 @@
         </div>
       </div>
     </div>
-    <script type="module" src="./src/app.js"></script>
+    
+<script type="module">
+import RAPIER from '@dimforge/rapier3d-compat';
+await RAPIER.init();
+window.__rapierReady = true;
+console.log('RAPIER initialized successfully');
+import('./src/app.js');
+</script>
+
   </body>
 </html>
