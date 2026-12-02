@@ -1,7 +1,7 @@
 // 붐힐마을 3D 배경 (NEXON REPLAY 공식 붐힐마을 지도·크레이지파크 테마)
 // 맑고 푸른 아케이드 하늘 + 뭉게구름 + 붐힐 잔디 초원 바닥 타일 + 크레이지파크/버블아레나/해적선 랜드마크
 import * as THREE from 'three'
-import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y } from './draw.js?v=19'
+import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y } from './draw.js?v=20'
 
 const Y0 = FLOOR_Y
 

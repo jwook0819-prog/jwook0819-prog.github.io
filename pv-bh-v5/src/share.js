@@ -4,14 +4,14 @@
 import { Capacitor } from '@capacitor/core'
 import { Share } from '@capacitor/share'
 import { Filesystem, Directory } from '@capacitor/filesystem'
-import * as store from './storage.js?v=19'
-import { gameDay } from './clock.js?v=19'
-import { SERVER_ON } from './server/config.js?v=19'
-import { t, getLang, LOGO_TEXT } from './ui/i18n.js?v=19'
-import { displayName } from './avatar/avatar.js?v=19'
-import { isUnlimited } from './testMode.js?v=19'
-import { COUNTRY_ITEMS, owned as isOwned } from './collection.js?v=19'
-import { spaceGateProgress } from './spaceGate.js?v=19'
+import * as store from './storage.js?v=20'
+import { gameDay } from './clock.js?v=20'
+import { SERVER_ON } from './server/config.js?v=20'
+import { t, getLang, LOGO_TEXT } from './ui/i18n.js?v=20'
+import { displayName } from './avatar/avatar.js?v=20'
+import { isUnlimited } from './testMode.js?v=20'
+import { COUNTRY_ITEMS, owned as isOwned } from './collection.js?v=20'
+import { spaceGateProgress } from './spaceGate.js?v=20'
 
 export const SHARE_REWARD = 300 // 공유 성공 선물 코인
 const REWARD_DAY_KEY = 'shareRewardDay' // 선물을 마지막으로 받은 날(게임 저장과 별개 키 'omg.shareRewardDay')
@@ -53,7 +53,7 @@ export const hasCharacter = () => {
 function charImage(ctx) {
   const a = store.get().avatar
   const snapshot = JSON.parse(JSON.stringify(a))
-  return import('./visual/avatarSnap.js?v=19').then(
+  return import('./visual/avatarSnap.js?v=20').then(
     ({ sharedSnap }) =>
       new Promise((resolve) => {
         const sn = sharedSnap(() => ctx.avatarView())

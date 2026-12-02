@@ -2,13 +2,13 @@
 // [나중에]·뒤로 가기·바깥 눌러 닫기를 해도 하루 한 번(게임 날짜 기준) 다음 접속에서 다시 띄운다. 만들면 더 이상 안 뜬다.
 // 보여 주는 순간 오늘 날짜(offerDay)를 저장하므로 같은 날 다시 접속해도 안 뜬다.
 
-import { h } from '../ui/dom.js?v=19'
-import { t } from '../ui/i18n.js?v=19'
-import * as store from '../storage.js?v=19'
-import { popupShell } from '../ui/popup.js?v=19'
-import { ensure } from '../avatar/avatar.js?v=19'
-import { gameDay } from '../clock.js?v=19'
-import { noteOfferShown } from '../avatar/makeFlow.js?v=19'
+import { h } from '../ui/dom.js?v=20'
+import { t } from '../ui/i18n.js?v=20'
+import * as store from '../storage.js?v=20'
+import { popupShell } from '../ui/popup.js?v=20'
+import { ensure } from '../avatar/avatar.js?v=20'
+import { gameDay } from '../clock.js?v=20'
+import { noteOfferShown } from '../avatar/makeFlow.js?v=20'
 
 // 오늘 날짜: 게임 날짜, 시계 확인 보류 중(null)이면 기기 현지 날짜(보상이 없는 안내라 보류와 무관하게 판정)
 export const offerToday = () => gameDay() || new Date().toLocaleDateString('sv-SE')

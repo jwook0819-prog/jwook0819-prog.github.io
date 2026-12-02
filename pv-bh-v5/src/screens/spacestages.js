@@ -4,12 +4,12 @@
 // 한 눈에 "같은 게임의 스테이지 선택 화면"으로 보이게 한다. 지금은 행성마다 스테이지가 1개뿐이라
 // 길게 이어진 지그재그 길 대신, 가운데에 큰 보스급 노드 하나를 두고 그 행성 SVG 를 배경 워터마크로 깐다.
 // 스테이지 카드 탭 → [시작] → game.api.begin(getSpaceStage(...), hooks) 직접 호출(app.js ctx.startSpaceStage, 9절 설계: 월드맵·나라 인프라를 건드리지 않는다)
-import { h, icon, starsRow } from '../ui/dom.js?v=19'
-import { t, pick } from '../ui/i18n.js?v=19'
-import { pageHead } from '../ui/page.js?v=19'
-import * as store from '../storage.js?v=19'
-import { isUnlimited } from '../testMode.js?v=19'
-import { SPACE_PLANETS, spaceStageCount, getSpaceStage } from '../stages/space.js?v=19'
+import { h, icon, starsRow } from '../ui/dom.js?v=20'
+import { t, pick } from '../ui/i18n.js?v=20'
+import { pageHead } from '../ui/page.js?v=20'
+import * as store from '../storage.js?v=20'
+import { isUnlimited } from '../testMode.js?v=20'
+import { SPACE_PLANETS, spaceStageCount, getSpaceStage } from '../stages/space.js?v=20'
 
 const NS = 'http://www.w3.org/2000/svg'
 // spacemap.js 의 PLANET_SYM 과 같은 행성 외형(배경 워터마크용, 살짝 더 단순화)

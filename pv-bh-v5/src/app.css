@@ -3549,3 +3549,6 @@ html[dir="rtl"] .side-col.side-left {
 .bhwm-chip-name { font-size: 12px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
 .bhwm-chip-meta { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 800; color: #ffe286; white-space: nowrap; }
 .bhwm-chip-meta .ico { width: 9px; height: 9px; }
+.bhr-meta .bhr-range { color: #d6ecff; font-weight: 800; }
+.bhr-meta .bhr-stars { display: inline-flex; align-items: center; gap: 2px; color: #ffe286; }
+.bhr-meta .bhr-stars .ico { width: 9px; height: 9px; }
