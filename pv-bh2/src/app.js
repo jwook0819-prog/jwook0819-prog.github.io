@@ -433,8 +433,9 @@ function buildApp(game) {
     },
     // 시작 팝업의 [입장]: 입장은 무료. 시작 팝업 자리에 플레이 화면을 올린다 (코인은 플레이 화면의 [코인 넣기]로 넣는다)
     startStage: async (no) => {
+      console.log('[DEBUG] startStage called for:', ctx.country, no, 'isUnlocked:', World.isUnlocked(ctx.country))
       if (!World.isUnlocked(ctx.country)) {
-        // 잠긴 나라(초기화·환불 직후 등)는 열지 않고 지금 열려 있는 나라로 되돌린다
+        console.warn('[DEBUG] country locked, returning')
         ctx.country = World.currentCountry()
         nav.back()
         return
