@@ -603,7 +603,7 @@
       #loading { justify-content: flex-end; padding: env(safe-area-inset-top, 0px) 0 calc(22px + env(safe-area-inset-bottom, 0px)); }
       /* 위쪽 하늘에 앉는 로고 (그림의 밝은 하늘 위에서도 읽히게 옅은 남색 그라데이션 + 흰 글자) */
       #loading::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 34%; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 42, 104, 0.55), rgba(8, 42, 104, 0)); }
-      .ld-brand { position: absolute; left: 0; right: 0; top: calc(22px + env(safe-area-inset-top, 0px)); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; text-align: center; padding: 0 18px; }
+      .ld-brand { position: absolute; left: 50%; top: calc(18px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 7px; pointer-events: none; text-align: center; padding: 12px 20px 13px; border-radius: 20px; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; background: rgba(7, 32, 78, 0.42); box-shadow: 0 8px 24px rgba(4, 22, 56, 0.35), inset 0 0 0 1.5px rgba(255, 255, 255, 0.22); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
       .ld-brand-en { font-size: 11px; font-weight: 900; letter-spacing: 0.42em; text-indent: 0.42em; color: #bfeaff; text-shadow: 0 2px 8px rgba(6, 34, 84, 0.7); }
       .ld-brand-ko { font-family: var(--font-title, 'Jua', 'Malgun Gothic', sans-serif); font-size: clamp(24px, 7.4vw, 34px); line-height: 1.1; color: #fff; text-shadow: 0 3px 0 #1b56b8, 0 6px 16px rgba(6, 34, 84, 0.55); }
       .ld-brand-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: #1b56b8; font-size: 11px; font-weight: 900; letter-spacing: 0.04em; box-shadow: 0 3px 0 rgba(14, 62, 140, 0.35); }
@@ -940,6 +940,6 @@
         </div>
       </div>
     </div>
-    <script type="module" src="./src/app.js?v=15"></script>
+    <script type="module" src="./src/app.js?v=16"></script>
   </body>
 </html>

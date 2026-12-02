@@ -15,10 +15,10 @@ import {
   HUB_RADIUS,
   HUB_HALF_H,
   PLUNGER_BOTTOM,
-} from '../config.js?v=15'
-import { materials } from './palette.js?v=15'
-import { TUNE } from '../tuning.js?v=15'
-import { tierInfo, CLAW_TIER_MAX } from '../clawUpgrade.js?v=15'
+} from '../config.js?v=16'
+import { materials } from './palette.js?v=16'
+import { TUNE } from '../tuning.js?v=16'
+import { tierInfo, CLAW_TIER_MAX } from '../clawUpgrade.js?v=16'
 
 const CLAW_TIER_TOP = CLAW_TIER_MAX
 

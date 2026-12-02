@@ -2,7 +2,7 @@
 // 요청은 앱을 켤 때와 10분 이상 숨었다 돌아올 때(그리고 세션이 깨졌거나 신뢰 시각이 5분 넘게 없을 때) 나간다. 요청 모양은 예전 공지 확인과 같다: 식별값·쿠키·추가 헤더 없음, 4초 제한, 실패는 null.
 // 안드로이드 앱: CapacitorHttp(네이티브 요청, CORS 제한 없음)로 받아 응답 Date 헤더(서버 시각)를 읽는다.
 // 웹/그 외: 기존 fetch. JS 가 Date 를 못 읽으므로 Expires - max-age 를 '하한'으로만 쓴다.
-import { NOTICE_JSON_URL } from './supportConfig.js?v=15'
+import { NOTICE_JSON_URL } from './supportConfig.js?v=16'
 
 const TIMEOUT_MS = 4000
 const REUSE_MS = 120 * 1000 // 방금 받은 응답은 이 시간 동안 다시 쓴다(요청 수를 늘리지 않음)

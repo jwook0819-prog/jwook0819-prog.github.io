@@ -1,6 +1,6 @@
 // 사용 개시 기록을 저장소에 남기는 얇은 연결부 (판정 규칙은 usage.js). 처음 남길 때는 앱이 곧 꺼져도 사라지지 않게 즉시 저장한다.
-import * as store from './storage.js?v=15'
-import { recordEnter, recordAdSkip } from './usage.js?v=15'
+import * as store from './storage.js?v=16'
+import { recordEnter, recordAdSkip } from './usage.js?v=16'
 
 export function noteStageEnter(cid) {
   const first = !((store.get().usage || {}).enter || {})[cid]?.first

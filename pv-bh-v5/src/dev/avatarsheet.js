@@ -1,7 +1,7 @@
 // 개발 전용 캐릭터 시트 (avatarsheet.html). avatarBody.js 의 buildAvatar 로 만든 캐릭터를 여러 각도·피부톤·머리형으로 한 장에 모은다.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildAvatar, HAIR_STYLES, SKIN_TONES, HAIR_COLORS, setExpression, poseWave, poseBreath, setBlink, countTriangles } from '../visual/avatarBody.js?v=15'
+import { buildAvatar, HAIR_STYLES, SKIN_TONES, HAIR_COLORS, setExpression, poseWave, poseBreath, setBlink, countTriangles } from '../visual/avatarBody.js?v=16'
 
 const q = new URLSearchParams(location.search)
 const mode = q.get('mode') || 'grid'
