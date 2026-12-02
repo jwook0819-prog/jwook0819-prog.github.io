@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+    "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/+esm"
+  }
+}
+</script>
+</head>
+<body>
+<div id="log">Testing...</div>
+<script type="module">
+window.addEventListener('error', (e) => {
+  document.getElementById('log').innerText = 'ERROR: ' + e.message + ' at ' + e.filename + ':' + e.lineno + ':' + e.colno;
+});
+try {
+  import('./src/screens/home.js').then(() => {
+    document.getElementById('log').innerText = 'SUCCESS';
+  }).catch(e => {
+    document.getElementById('log').innerText = 'CATCH: ' + e.message + '\n' + (e.stack || '');
+  });
+} catch(err) {
+  document.getElementById('log').innerText = 'SYNC: ' + err.message;
+}
+</script>
+</body>
+</html>
