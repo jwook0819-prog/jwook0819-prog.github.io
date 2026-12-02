@@ -14,7 +14,7 @@ const pkg = { version: '1.0.9' };
 import * as store from './storage.js'
 import { applyRefill, STAR_REWARD, refundInserted, stashInserted, restoreLeft, reconcileInserted, spaceStashInserted, spaceRestoreLeft } from './economy.js'
 import { initAudio, sfx, setMusicHold } from './audio.js'
-import { getStage, hasStage, isLastStage, stageCount, MAX_STAGES } from './stage.js'
+import { getStage, hasStage, isLastStage, stageCount, MAX_STAGES } from './stage.js?v=bust2'
 import { initLang, t, setLang, getLang } from './ui/i18n.js'
 import { installErrorGuards } from './errorGuard.js'
 import { boot } from './ui/boot.js'
