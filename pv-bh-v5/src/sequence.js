@@ -55,8 +55,8 @@ import {
   GRIP_FAR_DIST,
   GRIP_ASCEND_END,
   GRIP_CARRY_DROP_FRAC,
-} from './config.js?v=18'
-import { CLAW_HOME } from './claw.js?v=18'
+} from './config.js?v=19'
+import { CLAW_HOME } from './claw.js?v=19'
 
 export function createGrabSequence(claw) {
   // onStutter: 닫다가 멈칫하는 순간 (화면 떨림·진동 연출용), onAscended: 다 올라갔을 때

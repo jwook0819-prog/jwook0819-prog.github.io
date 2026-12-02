@@ -2,12 +2,12 @@
 //  상태: launch(분수에서 포물선으로 날아옴) → land(착지, 납작했다 펴짐 + 물결) → idle(잠깐 서서 두리번) ↔ walk(통통 튀며 걷기) · joy(눌렀을 때 신나게 점프+하트) · recall(분수로 돌아가 사라짐)
 //  내 캐릭터가 가까이 가면 인형이 반갑게 한 번 뛴다. 많이 모은 인형은 마당에서도 은은히 빛난다(컬렉션 룸과 같은 빛 단계, 링·후광만).
 import * as THREE from 'three'
-import { createDollGroup } from '../visual/productVisual.js?v=18'
-import { PRODUCT_TYPES, productDiameter } from '../products.js?v=18'
-import { blocked, resolveMove, FOUNTAIN } from './layout.js?v=18'
-import { glowLook } from './collectionGlow.js?v=18'
-import { launchVelocity, ballisticAt, hopHeight, squash, pickWander, yardScale, countScale, MAX_YARD } from './yardModel.js?v=18'
-import { makeLabelSprite } from './labels.js?v=18'
+import { createDollGroup } from '../visual/productVisual.js?v=19'
+import { PRODUCT_TYPES, productDiameter } from '../products.js?v=19'
+import { blocked, resolveMove, FOUNTAIN } from './layout.js?v=19'
+import { glowLook } from './collectionGlow.js?v=19'
+import { launchVelocity, ballisticAt, hopHeight, squash, pickWander, yardScale, countScale, MAX_YARD } from './yardModel.js?v=19'
+import { makeLabelSprite } from './labels.js?v=19'
 
 const G = 16 // 소환 포물선의 중력
 const SPOUT = { x: 0, y: 1.95, z: 0 } // 분수 꼭대기(물줄기 끝)
@@ -37,6 +37,24 @@ export function createYard(parent, { getCount = () => 1, track = (o) => o, onCha
   let burst = null // 소환 때 튀는 물방울
   const ringGeo = mine(new THREE.RingGeometry(0.35, 0.5, 28))
   const pickables = []
+
+  // 붐힐마을 물풍선(2026-12): 마당 분수 둘레에 반짝이는 물풍선 네 개가 둥실 떠 있다 (크아 블루·레드)
+  const balloonGeo = mine(new THREE.SphereGeometry(0.26, 16, 12))
+  const balloonMats = [0x2f8bff, 0xff4d61, 0x39e0c0, 0xffd23f].map((c) => mine(new THREE.MeshPhysicalMaterial({
+    color: c, roughness: 0.05, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04,
+    transparent: true, opacity: 0.8, sheen: 0.6, sheenColor: new THREE.Color(0xdff2ff),
+    emissive: new THREE.Color(c).multiplyScalar(0.15),
+  })))
+  const balloons = balloonMats.map((m, i) => {
+    const mesh = new THREE.Mesh(balloonGeo, m)
+    const a = (i / balloonMats.length) * Math.PI * 2 + 0.4
+    const bx = Math.cos(a) * 2.55, bz = Math.sin(a) * 2.55, by = 1.25 + (i % 2) * 0.35
+    mesh.position.set(bx, by, bz)
+    mesh.scale.set(1, 1.08, 1)
+    mesh.userData = { bx, by, bz, ph: i * 1.7 }
+    group.add(mesh)
+    return mesh
+  })
 
   const groundOk = (x, z) => !blocked(x, z, R, 'village')
   const wander = (from) => pickWander(rnd, from, (x, z) => !groundOk(x, z))
@@ -137,6 +155,10 @@ export function createYard(parent, { getCount = () => 1, track = (o) => o, onCha
   const _v = new THREE.Vector3()
   function update(t, dt, player, camera) {
     pulse = Math.max(0, pulse - dt * 1.6)
+    for (const b of balloons) {
+      b.position.y = b.userData.by + Math.sin(t * 1.5 + b.userData.ph) * 0.12
+      b.rotation.y = t * 0.6 + b.userData.ph
+    }
     if (burst) {
       burst.t += dt
       for (let i = 0; i < burst.n; i++) { const v = burst.vel[i]; burst.pos[i * 3] += v.x * dt; burst.pos[i * 3 + 1] += v.y * dt; v.y -= 14 * dt; burst.pos[i * 3 + 2] += v.z * dt; if (burst.pos[i * 3 + 1] < 0.05) burst.pos[i * 3 + 1] = 0.05 }

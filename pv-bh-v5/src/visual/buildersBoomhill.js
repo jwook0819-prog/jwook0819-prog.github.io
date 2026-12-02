@@ -1,5 +1,5 @@
 // 붐힐마을 3D 캐릭터 7종 절차적 지오메트리 빌더 (InstancedMesh / 도감 썸네일 / GLB 로드 전 즉시 렌더용)
-import { makeParts, eyes, smile } from './partsKit.js?v=18'
+import { makeParts, eyes, smile } from './partsKit.js?v=19'
 
 function buildDao() {
   const P = makeParts()
