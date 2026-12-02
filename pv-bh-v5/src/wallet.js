@@ -2,7 +2,7 @@
 //  - s.coins = 합계(예전과 같음). s.paid = 구매 건별 lot 배열. 무료 코인 = coins - sum(lot.left) (저장하지 않는 파생값)
 //  - 코인을 쓰면(coins 가 줄면) 무료가 먼저 줄고, 합계가 유료 잔량 합보다 작아지면 오래된 lot 부터 깎인다 (무료 먼저 → 오래된 유료)
 //  - 불변식  I1 모든 lot: bought ≥ 1 정수, 0 ≤ left ≤ bought 정수 / I2 sum(left) ≤ coins / I3 free ≥ 0 / I4 lot 은 at 오름차순
-// import 가 없는 순수 함수 파일이다(node 에서 그대로 시험). 저장 객체 s 를 받아 직접 고친다. localStorage·({ DEV: false, MODE: 'production', BASE_URL: './' }) 를 쓰지 않는다.
+// import 가 없는 순수 함수 파일이다(node 에서 그대로 시험). 저장 객체 s 를 받아 직접 고친다. localStorage·import.meta.env 를 쓰지 않는다.
 
 // 비상 스위치: false 로 바꾸면 addPaid 가 lot 을 만들지 않고 coins 만 올린다(= 분리 도입 전 동작). 코인 숫자가 합계 그대로라 이 상수 하나로 철회할 수 있다.
 export const PAID_TRACKING = true

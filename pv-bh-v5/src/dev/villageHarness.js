@@ -1,8 +1,11 @@
 // 마을·전시 공방 개발 하니스 (village.html). 진짜 createNav + 진짜 village/studio 화면. 그 밖의 화면은 자리표시.
-import { createNav } from '../ui/nav.js?v=7'
-import { h } from '../ui/dom.js?v=7'
-import { villageScreen } from '../screens/village.js?v=7'
-import { studioScreen } from '../screens/studio.js?v=7'
+
+
+
+import { createNav } from '../ui/nav.js?v=8'
+import { h } from '../ui/dom.js?v=8'
+import { villageScreen } from '../screens/village.js?v=8'
+import { studioScreen } from '../screens/studio.js?v=8'
 
 const nav = createNav(document.getElementById('screens'))
 const ctx = { nav, toast: (m) => console.log('[toast]', m), thumbs: () => ({}), bigThumbs: () => ({}) }

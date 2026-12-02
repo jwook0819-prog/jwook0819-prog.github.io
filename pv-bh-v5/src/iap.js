@@ -10,18 +10,18 @@
 //  - 어떤 일회성 상품이 '소모성'으로 처리되는지는 RevenueCat/Play 콘솔 설정에 달려 있다. 소모성 코인 팩(coin_pack_*)은 소모되어 다시 살 수 있어야 하고,
 //    remove_ads 는 소모되면 안 된다(소모되면 다시 구매 가능해지고 복원이 안 됨). 대시보드에서 상품 유형이 올바른지 시험 구매로 꼭 확인할 것 (docs\REVENUECAT_SETUP.md).
 //  - 소모성 지급은 기기 쪽 코드가 한다(RevenueCat 는 코인 개념이 없음). 그래서 localStorage 의 처리 완료 목록(tx)으로 중복 지급을 막는다.
-import * as store from './storage.js?v=7'
-import { submitLowerBound } from './clock.js?v=7'
-import { addPaid, findSamePurchase, addLotKeys, spend } from './wallet.js?v=7'
-import { IAP_PRODUCTS, TROPHY_TIERS, storeIdOf, REMOVE_ADS_ID, ENT_REMOVE_ADS, ENT_ATTEND_PLUS, ENT_UNLOCK, UNLOCK_ENT_LIST, UNLOCK_COIN_PRICE, UNLOCK_NEAR_SKIP_DISCOUNT } from './iapConfig.js?v=7'
-import { unlockCountryOfProduct } from './shopRules.js?v=7'
-import { matchProductIds, baseId } from './productMatch.js?v=7'
-import { classifyPurchaseError, mergeIntent, shouldClearOnCancel, pickUnrecordedTx, addLogEntry, seedFromLog } from './purchaseFlow.js?v=7'
-import { SERVER_ON } from './server/config.js?v=7'
-import * as api from './server/api.js?v=7'
-import { srv } from './server/state.js?v=7'
-import { initServer, applyClaim } from './server/sync.js?v=7'
-import { applyWalletExtras, srvRemoveAds } from './server/entitlements.js?v=7'
+import * as store from './storage.js?v=8'
+import { submitLowerBound } from './clock.js?v=8'
+import { addPaid, findSamePurchase, addLotKeys, spend } from './wallet.js?v=8'
+import { IAP_PRODUCTS, TROPHY_TIERS, storeIdOf, REMOVE_ADS_ID, ENT_REMOVE_ADS, ENT_ATTEND_PLUS, ENT_UNLOCK, UNLOCK_ENT_LIST, UNLOCK_COIN_PRICE, UNLOCK_NEAR_SKIP_DISCOUNT } from './iapConfig.js?v=8'
+import { unlockCountryOfProduct } from './shopRules.js?v=8'
+import { matchProductIds, baseId } from './productMatch.js?v=8'
+import { classifyPurchaseError, mergeIntent, shouldClearOnCancel, pickUnrecordedTx, addLogEntry, seedFromLog } from './purchaseFlow.js?v=8'
+import { SERVER_ON } from './server/config.js?v=8'
+import * as api from './server/api.js?v=8'
+import { srv } from './server/state.js?v=8'
+import { initServer, applyClaim } from './server/sync.js?v=8'
+import { applyWalletExtras, srvRemoveAds } from './server/entitlements.js?v=8'
 
 // 서버 모드(SERVER_ON): 결제는 서버가 구글 플레이에 직접 확인한 뒤에만 코인·광고 제거를 준다(verifyPurchase). 기기 쪽 grant()/omg.iap 은 쓰지 않는다.
 // 이번 RevenueCat 교체는 로컬 모드 경로만 바꿨다. 서버 모드의 네이티브 구매는 RevenueCat 구매 결과의 purchaseToken 을 서버로 보내는 식으로만 이어 두었고
@@ -46,8 +46,8 @@ const byTxId = (id) => byId(id) || byStoreId(id) || byId(baseId(id)) || byStoreI
 const MAX_TX = 200
 const isIOS = () => typeof window !== 'undefined' && !!(window.Capacitor && typeof window.Capacitor.getPlatform === 'function' && window.Capacitor.getPlatform() === 'ios')
 // RevenueCat 공개 SDK 키(비밀 아님). env 가 없어도 빌드가 결제를 잃지 않게 기본값을 둔다 (iOS appl_, Android goog_)
-const RC_ANDROID_KEY = undefined || 'goog_OYnenhiWRmaeURdOwlKAfTaViFW'
-const RC_IOS_KEY = undefined || 'appl_SFbGDyuilhgvwCmdRQpqrNxuBJh'
+const RC_ANDROID_KEY = import.meta.env.VITE_RC_ANDROID_KEY || 'goog_OYnenhiWRmaeURdOwlKAfTaViFW'
+const RC_IOS_KEY = import.meta.env.VITE_RC_IOS_KEY || 'appl_SFbGDyuilhgvwCmdRQpqrNxuBJh'
 const getRcKey = () => (isIOS() ? RC_IOS_KEY : RC_ANDROID_KEY)
 // RevenueCat 대시보드의 entitlement 이름: 'remove_ads'(광고 제거) · 'attendance_plus'(출석 보상 2배). 프리미엄 패스는 둘 다에 연결한다.
 const INTENT_TTL = 3 * 24 * 3600 * 1000 // 결제 보류가 승인될 때까지 기다려 주는 기간

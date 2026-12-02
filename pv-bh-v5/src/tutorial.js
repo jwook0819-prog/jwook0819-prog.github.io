@@ -3,13 +3,13 @@
 //  - 연습: 마지막 단계의 [연습 시작] → game.startPractice(3). 코인·통계·퀘스트·도감·별·저장 진행에 일절 반영하지 않는다 (막는 곳은 game.js 의 practice)
 //  - 끄기(개발용): 개발 서버·테스트 빌드에서 주소에 ?notut=1
 //  - 말풍선·하이라이트는 실제 DOM 요소의 위치를 재서 배치한다(화면 크기마다 계산). 대상 위/아래 중 들어가는 쪽에 두고 화면 밖으로 나가지 않게 가둔다
-import * as store from './storage.js?v=7'
-import { h } from './ui/dom.js?v=7'
-import { t } from './ui/i18n.js?v=7'
-import { sfx } from './audio.js?v=7'
+import * as store from './storage.js?v=8'
+import { h } from './ui/dom.js?v=8'
+import { t } from './ui/i18n.js?v=8'
+import { sfx } from './audio.js?v=8'
 
 const PRACTICE_CHANCES = 3
-const DEV_FLAGS = false || 'production' === 'phonetest' || 'production' === 'testmode'
+const DEV_FLAGS = false || 'production' === 'phonetest' || false
 
 // target: 하이라이트할 요소(없으면 화면 가운데 말풍선), side: 말풍선을 둘 쪽 선호, free: 화면 조작을 막지 않음(시점 단계), pad: 하이라이트 여백
 const STEPS = [

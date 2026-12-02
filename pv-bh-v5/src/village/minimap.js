@@ -1,6 +1,6 @@
 // 마을 미니맵 (오른쪽 아래). 북쪽이 위인 고정 지도: 광장·큰길·주기장·건물 아이콘 + 내 위치(노란 점+방향) + 느낌표.
 // 건물 아이콘을 누르면 그 문 앞까지 걸어간다. 그림은 2D 캔버스 한 장이라 가볍다(8fps 로 갱신).
-import { BUILDINGS, FOUNTAIN, PLAZA_R, WORLD_HALF } from './layout.js?v=7'
+import { BUILDINGS, FOUNTAIN, PLAZA_R, WORLD_HALF } from './layout.js?v=8'
 
 const X0 = -19, X1 = 19, Z0 = -19, Z1 = 42 // 지도에 보이는 월드 범위(m)
 const ICON = { arcade: '🎮', collection: '📚', atelier: '🧱', home: '🏠', shop: '🛍️', plane: '✈️' }

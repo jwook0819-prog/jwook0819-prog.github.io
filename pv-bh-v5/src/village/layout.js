@@ -1,7 +1,7 @@
 // 마을 배치 데이터 + 이동 충돌 판정 (순수 함수 — THREE·DOM 없이 단위 테스트한다)
 // 좌표: x 오른쪽(+), z 아래쪽(+, 남쪽), 단위 m. 지면은 중심 (0,0), 반폭 WORLD_HALF.
 // 두 구역: 'village'(바깥 마을) · 'house'(내 집 안). 충돌·이동 함수는 area 로 고른다.
-import { XMAS_PROPS, XMAS_HOUSE } from './theme.js?v=7'
+import { XMAS_PROPS, XMAS_HOUSE } from './theme.js?v=8'
 export const WORLD_HALF = 24 // 2026-11-21: 마을을 더 넓게(기존 18)
 export const WORLD_ZMAX = 68 // 남쪽(+z)은 68m 까지 — 집·상점 아래 넓은 공터(건물보다 큰 비행기와 활주로)
 export const PLAYER_R = 0.45

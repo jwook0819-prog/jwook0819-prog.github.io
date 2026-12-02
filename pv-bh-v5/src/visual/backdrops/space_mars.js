@@ -1,6 +1,6 @@
 // 화성: 붉은 갈색·주황 톤. 모래바람 날리는 붉은 사막 지면 + 주황빛 하늘.
 import * as THREE from 'three'
-import { TAU, rng, mixc, FLOOR_Y } from './draw.js?v=7'
+import { TAU, rng, mixc, FLOOR_Y } from './draw.js?v=8'
 
 const Y0 = FLOOR_Y
 

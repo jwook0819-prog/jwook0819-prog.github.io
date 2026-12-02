@@ -1,9 +1,9 @@
 // 상점 입장 시 프리미엄 패스 소개 팝업. 버튼 3개: 구매하기(상점의 기존 구매 확인·결제 흐름으로 이어짐) · 오늘 다시 보지 않기 · 닫기
 // 닫기·오늘 다시 보지 않기는 같은 크기(높이 54px)의 눈에 띄는 버튼이다. 뒤로 가기·바깥 눌러 닫기도 [닫기]와 같다.
-import { h, icon } from '../ui/dom.js?v=7'
-import { t } from '../ui/i18n.js?v=7'
-import { popupShell } from '../ui/popup.js?v=7'
-import { hidePassPromoToday } from '../passPromo.js?v=7'
+import { h, icon } from '../ui/dom.js?v=8'
+import { t } from '../ui/i18n.js?v=8'
+import { popupShell } from '../ui/popup.js?v=8'
+import { hidePassPromoToday } from '../passPromo.js?v=8'
 
 // params = { upgrade: 광고 제거 보유자용(출석 플러스 업그레이드), priceText, onBuy }
 export function passPromoPopup(ctx) {

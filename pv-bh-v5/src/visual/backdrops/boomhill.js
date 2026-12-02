@@ -1,7 +1,7 @@
 // 붐힐마을 3D 배경 (NEXON REPLAY 공식 붐힐마을 지도·크레이지파크 테마)
 // 맑고 푸른 아케이드 하늘 + 뭉게구름 + 붐힐 잔디 초원 바닥 타일 + 크레이지파크/버블아레나/해적선 랜드마크
 import * as THREE from 'three'
-import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y } from './draw.js?v=7'
+import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y } from './draw.js?v=8'
 
 const Y0 = FLOOR_Y
 
@@ -133,7 +133,7 @@ function scene(K) {
   const r = rng(888)
 
   // 1. 원경 랜드마크: 크레이지파크 관람차 & 버블 타워
-  A.add(36, 0.28, 14, 16, (g, W, H) => {
+  const far = A.sprite(420, 320, (g, W, H) => {
     // 거대 관람차 실루엣
     g.strokeStyle = '#2b7cd3'
     g.lineWidth = 4
@@ -162,15 +162,16 @@ function scene(K) {
     g.closePath()
     g.fill()
   })
+  A.put(far, 32, 30, 15) // 뒤쪽 오른편에 큰 관람차
 
   // 2. 원경: 붐힐 아기자기한 빨간지붕·파란지붕 집들
-  for (const [ang, d, color] of [
-    [-0.45, 32, '#ff5252'],
-    [-0.2, 34, '#3897f0'],
-    [0.6, 30, '#ffb300'],
-    [0.9, 33, '#4caf50']
+  for (const [deg, d, color] of [
+    [-45, 32, '#ff5252'],
+    [-18, 34, '#3897f0'],
+    [52, 30, '#ffb300'],
+    [78, 33, '#4caf50']
   ]) {
-    A.add(d, ang, 8, 7, (g, W, H) => {
+    const hs = A.sprite(200, 180, (g, W, H) => {
       // 둥근 굴뚝 집
       g.fillStyle = '#ffffff'
       g.fillRect(W * 0.2, H * 0.4, W * 0.6, H * 0.6)
@@ -191,6 +192,7 @@ function scene(K) {
       g.lineWidth = 3
       g.stroke()
     })
+    A.put(hs, deg, d, 7.5)
   }
 
   // 3. 3D 근경 소품: 둥글둥글 만화풍 나무 & 물방울 버블 기둥

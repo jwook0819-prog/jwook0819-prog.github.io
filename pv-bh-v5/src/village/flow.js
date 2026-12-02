@@ -3,7 +3,7 @@
 
 export function villageHomeOn() {
   try {
-    if ('production' === 'testmode' && new URLSearchParams(location.search).has('oldhome')) return false
+    if (false && new URLSearchParams(location.search).has('oldhome')) return false
   } catch {}
   return true
 }

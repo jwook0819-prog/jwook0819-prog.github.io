@@ -1,7 +1,7 @@
 // 서버(Firebase) 연결 설정. 값은 빌드 모드별 .env 파일에서 온다 (game\.env.production / .env.testmode — 예시는 .env.*.example).
 // 값이 비어 있으면 SERVER_ON=false → 앱은 지금처럼 기기 저장(localStorage)만 쓰는 '로컬 모드'로 동작한다.
 //  - 출시 빌드(production)는 prod 프로젝트, 테스트 빌드(testmode)는 dev 프로젝트에만 붙인다 (섞지 말 것).
-const env = ({ DEV: false, MODE: 'production', BASE_URL: './' })
+const env = import.meta.env
 
 export const FB_API_KEY = String(env.VITE_FB_API_KEY || '').trim()
 export const FB_PROJECT_ID = String(env.VITE_FB_PROJECT_ID || '').trim()

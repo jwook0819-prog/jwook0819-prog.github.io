@@ -1,7 +1,7 @@
 // 스테이지 준비 중 화면 (입장·다음 스테이지로 넘어갈 때). 화면 전환 코드는 동기로 물리 세계를 만들어서 그동안 화면이 멈춘 것처럼 보였다.
 // run(label, fn, onError): 먼저 이 화면을 그려 놓고(두 프레임 기다림) 그 다음에 fn 을 돌린다. 너무 번쩍이지 않게 최소 MIN_MS 는 보여 준다.
-import { h } from './dom.js?v=7'
-import { t } from './i18n.js?v=7'
+import { h } from './dom.js?v=8'
+import { t } from './i18n.js?v=8'
 
 const MIN_MS = 650
 let el = null
@@ -12,7 +12,7 @@ let token = 0
 // 나라별 로딩 그림(8개): 있으면 그 나라 그림을 배경으로, 없으면(우주·아직 못 받음) 예전 집게 화면. 그림 위에는 제목·막대만 아래쪽에 얹는다
 export const LOADING_ART = ['korea', 'japan', 'usa', 'france', 'brazil', 'canada', 'australia', 'newzealand']
 const artReady = {}
-const artUrl = (c) => `${'./'}assets/loading/${c}.jpg`
+const artUrl = (c) => `${''}assets/loading/${c}.jpg`
 let artCountry = null
 export function setLoadingCountry(c) { artCountry = c || null }
 export function preloadLoadingArt(c) {

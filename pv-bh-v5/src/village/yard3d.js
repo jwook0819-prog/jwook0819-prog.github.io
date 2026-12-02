@@ -2,12 +2,12 @@
 //  상태: launch(분수에서 포물선으로 날아옴) → land(착지, 납작했다 펴짐 + 물결) → idle(잠깐 서서 두리번) ↔ walk(통통 튀며 걷기) · joy(눌렀을 때 신나게 점프+하트) · recall(분수로 돌아가 사라짐)
 //  내 캐릭터가 가까이 가면 인형이 반갑게 한 번 뛴다. 많이 모은 인형은 마당에서도 은은히 빛난다(컬렉션 룸과 같은 빛 단계, 링·후광만).
 import * as THREE from 'three'
-import { createDollGroup } from '../visual/productVisual.js?v=7'
-import { PRODUCT_TYPES, productDiameter } from '../products.js?v=7'
-import { blocked, resolveMove, FOUNTAIN } from './layout.js?v=7'
-import { glowLook } from './collectionGlow.js?v=7'
-import { launchVelocity, ballisticAt, hopHeight, squash, pickWander, yardScale, countScale, MAX_YARD } from './yardModel.js?v=7'
-import { makeLabelSprite } from './labels.js?v=7'
+import { createDollGroup } from '../visual/productVisual.js?v=8'
+import { PRODUCT_TYPES, productDiameter } from '../products.js?v=8'
+import { blocked, resolveMove, FOUNTAIN } from './layout.js?v=8'
+import { glowLook } from './collectionGlow.js?v=8'
+import { launchVelocity, ballisticAt, hopHeight, squash, pickWander, yardScale, countScale, MAX_YARD } from './yardModel.js?v=8'
+import { makeLabelSprite } from './labels.js?v=8'
 
 const G = 16 // 소환 포물선의 중력
 const SPOUT = { x: 0, y: 1.95, z: 0 } // 분수 꼭대기(물줄기 끝)

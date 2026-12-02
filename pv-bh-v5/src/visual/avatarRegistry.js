@@ -1,4 +1,4 @@
-// 아이템 시각 레지스트리 (순수: three 를 불러오지 않는다 → node 시험 가능). avatarVisual.js 가 ({ env: { DEV: false, MODE: 'production', BASE_URL: './' } }).glob 으로 모은 파일들을 여기로 합친다.
+// 아이템 시각 레지스트리 (순수: three 를 불러오지 않는다 → node 시험 가능). avatarVisual.js 가 import.meta.glob 으로 모은 파일들을 여기로 합친다.
 // 계약: 각 avatarItems_*.js 는 `export const ITEM_VISUALS = { '<아이템id>': (av, helpers) => ({ covers: [...], dispose?: fn }) | void }`
 export function mergeItemModules(mods) {
   const out = {}
