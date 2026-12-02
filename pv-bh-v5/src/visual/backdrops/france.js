@@ -1,6 +1,6 @@
 // 프랑스: 파스텔 석양의 파리 광장 — 보도블록 + 카페 체크 타일 + 별 문양 분수 광장, 가로등·튤립 화단·카페 테라스, 멀리 에펠탑·개선문·오스만 건물
 import * as THREE from 'three'
-import { TAU, rng, ell, poly, disc, wrapDraw, hazeOver, tint, mixc, roundTree, bush, box, polar, FLOOR_Y, flowerPatch, lampPost } from './draw.js?v=9'
+import { TAU, rng, ell, poly, disc, wrapDraw, hazeOver, tint, mixc, roundTree, bush, box, polar, FLOOR_Y, flowerPatch, lampPost } from './draw.js?v=10'
 
 const Y0 = FLOOR_Y
 

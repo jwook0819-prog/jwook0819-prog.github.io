@@ -1,12 +1,12 @@
 // 전시 공방 화면 (nav 'studio'): 수집한 인형과 블록을 쌓아 꾸미고, 자동 저장하고, 사진으로 남긴다.
 // 저장은 별도 키(omg_village_v1) — 본 세이브·지갑·결제와 무관.
-import { h } from '../ui/dom.js?v=9'
-import { pageHead } from '../ui/page.js?v=9'
-import { getLang } from '../ui/i18n.js?v=9'
-import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=9'
-import { createStudio } from '../village/studio3d.js?v=9'
-import { BLOCKS, load, save, createEmpty, score, blockCount, dollCount, GRID, MAX_H } from '../village/studioModel.js?v=9'
-import { effectiveOwned, demoAll } from '../village/demoOwn.js?v=9'
+import { h } from '../ui/dom.js?v=10'
+import { pageHead } from '../ui/page.js?v=10'
+import { getLang } from '../ui/i18n.js?v=10'
+import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=10'
+import { createStudio } from '../village/studio3d.js?v=10'
+import { BLOCKS, load, save, createEmpty, score, blockCount, dollCount, GRID, MAX_H } from '../village/studioModel.js?v=10'
+import { effectiveOwned, demoAll } from '../village/demoOwn.js?v=10'
 
 
 const L = {

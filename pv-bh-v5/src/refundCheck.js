@@ -2,7 +2,7 @@
 //   reason: 'change'(단순 변심) | 'error'(결제 오류·중복 결제) | 'minor'(미성년자 결제) | 'defect'(상품 설명과 다르거나 결함) | 'etc'(기타)
 //   결과: { ok, kind, code }  ok=false 면 접수하지 않고 code 문구를 보여 준다.
 //   kind 'auto' = 요건 충족, 'review' = 사람이 확인(법정 사유·기록 없음 등. 여기서 걸러내지 않는다)
-import { lotView, kstDay } from './wallet.js?v=9'
+import { lotView, kstDay } from './wallet.js?v=10'
 
 //   usedAt = 권리형(해금권·광고 제거·패스)의 구매 시각 이후 사용 시작 시각(ms, 없으면 0. usage.js usedAtFor). 출석 플러스는 항상 0 (7일 안 환불)
 export function checkRefund({ entry, lot, lost, coin, reason, usedAt = 0, now = Date.now() }) {

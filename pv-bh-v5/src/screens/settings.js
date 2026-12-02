@@ -1,19 +1,19 @@
 // 설정 팝업: 그래픽(높음/낮음) · 언어(한국어/English) · 진동 · 데이터 초기화(확인) · 버전
-import * as store from '../storage.js?v=9'
-import { h, vibrate } from '../ui/dom.js?v=9'
-import { t, getLang, setLang, LANGS } from '../ui/i18n.js?v=9'
-import { refresh as refreshAudio, sfx, setAudioMode, audioDebugLine } from '../audio.js?v=9'
-import { isIOSDevice, getAudioMode, nextAudioMode, AUDIO_MODES } from '../audioPlan.js?v=9' // 시험용
-import { popupShell } from '../ui/popup.js?v=9'
-import { requestReplay } from '../tutorial.js?v=9'
-import { isAdult, personalizedOn, setPersonalized } from '../age.js?v=9'
-import { refreshAdPersonalization } from '../ads.js?v=9'
-import { NOTICE_URL, SUPPORT_URL, HOME_URL } from '../supportConfig.js?v=9'
-import { registerContactScreens } from './contact.js?v=9'
-import { registerRefundScreens } from './refund.js?v=9'
-import { SERVER_ON } from '../server/config.js?v=9'
-import { IS_TESTING } from '../adConfig.js?v=9'
-import { getUid } from '../server/auth.js?v=9'
+import * as store from '../storage.js?v=10'
+import { h, vibrate } from '../ui/dom.js?v=10'
+import { t, getLang, setLang, LANGS } from '../ui/i18n.js?v=10'
+import { refresh as refreshAudio, sfx, setAudioMode, audioDebugLine } from '../audio.js?v=10'
+import { isIOSDevice, getAudioMode, nextAudioMode, AUDIO_MODES } from '../audioPlan.js?v=10' // 시험용
+import { popupShell } from '../ui/popup.js?v=10'
+import { requestReplay } from '../tutorial.js?v=10'
+import { isAdult, personalizedOn, setPersonalized } from '../age.js?v=10'
+import { refreshAdPersonalization } from '../ads.js?v=10'
+import { NOTICE_URL, SUPPORT_URL, HOME_URL } from '../supportConfig.js?v=10'
+import { registerContactScreens } from './contact.js?v=10'
+import { registerRefundScreens } from './refund.js?v=10'
+import { SERVER_ON } from '../server/config.js?v=10'
+import { IS_TESTING } from '../adConfig.js?v=10'
+import { getUid } from '../server/auth.js?v=10'
 
 export function settingsPopup(ctx) {
   registerContactScreens(ctx) // 문의하기 안쪽 화면(문의·회사 정보·오픈소스 라이선스) 등록 (한 번만)

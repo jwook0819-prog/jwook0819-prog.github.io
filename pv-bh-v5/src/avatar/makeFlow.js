@@ -1,6 +1,6 @@
 // 캐릭터 만들기 화면(screens/avatarmake.js)의 단계 로직. 순수 파일(DOM·three 없음) → node 에서 그대로 시험. 기획서 §5-1·§9-2
-import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=9'
-import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES } from './avatarData.js?v=9'
+import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=10'
+import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES } from './avatarData.js?v=10'
 
 // 1 이름 · 2 성별 · 3 피부색 · 4 헤어(머리형+머리색). 환영·완성(선물) 화면 없음: 마지막 단계의 [완료]가 저장한다
 export const STEPS = ['name', 'gender', 'skin', 'hair']

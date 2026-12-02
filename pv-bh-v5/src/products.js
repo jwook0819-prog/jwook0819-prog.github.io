@@ -1,21 +1,21 @@
-import { PRODUCTS_BOOMHILL, TUNING_BOOMHILL, BOOMHILL_IDS } from './products_boomhill.js?v=9'
+import { PRODUCTS_BOOMHILL, TUNING_BOOMHILL, BOOMHILL_IDS } from './products_boomhill.js?v=10'
 // 상품 데이터(이름·등급·충돌체)와 물리 생성/제거. 보이는 모양은 src/visual/productVisual.js (인스턴싱)
 // 월드투어 1 한국 상품 6종: 몽글곰(★1) · 송편 말랑이(★1) · 달토끼(★2) · 복주머니 키링(★2, 걸기 고리) · 까봉이(★3) · 까치호랑이 대장(★4, 보스는 1.9배 대왕판). 모두 오리지널 캐릭터(가칭)
 import RAPIER from '@dimforge/rapier3d-compat'
-import { LANG, EXIT_SIZE, PRODUCT_TUNING, PRODUCT_DENSITY, PRODUCT_COLLIDER_K, PRODUCT_LIN_DAMP, PRODUCT_MAX_SPEED, PRODUCT_MAX_SPIN } from './config.js?v=9'
-import { GROUP } from './machine.js?v=9'
-import { PRODUCTS_JAPAN, TUNING_JAPAN } from './products_japan.js?v=9'
-import { PRODUCT_TYPES_FRANCE, PRODUCT_TUNING_FRANCE } from './products_france.js?v=9'
-import { PRODUCT_TYPES_USA, PRODUCT_TUNING_USA } from './products_usa.js?v=9'
-import { PRODUCT_TYPES_BRAZIL, PRODUCT_TUNING_BRAZIL } from './products_brazil.js?v=9'
-import { PRODUCT_TYPES_AUSTRALIA, PRODUCT_TUNING_AUSTRALIA } from './products_australia.js?v=9'
-import { PRODUCT_TYPES_NEWZEALAND, PRODUCT_TUNING_NEWZEALAND } from './products_newzealand.js?v=9'
-import { PRODUCT_TYPES_CANADA, PRODUCT_TUNING_CANADA } from './products_canada.js?v=9'
-import { PRODUCT_TYPES_SPACE_MOON, PRODUCT_TUNING_SPACE_MOON } from './products_space_moon.js?v=9'
-import { PRODUCT_TYPES_SPACE_MARS, PRODUCT_TUNING_SPACE_MARS } from './products_space_mars.js?v=9'
-import { PRODUCT_TYPES_SPACE_SATURN, PRODUCT_TUNING_SPACE_SATURN } from './products_space_saturn.js?v=9'
-import { PRODUCT_TYPES_SPACE_JUPITER, PRODUCT_TUNING_SPACE_JUPITER } from './products_space_jupiter.js?v=9'
-import { EXTRA_COLLIDERS } from './colliderPatches.js?v=9'
+import { LANG, EXIT_SIZE, PRODUCT_TUNING, PRODUCT_DENSITY, PRODUCT_COLLIDER_K, PRODUCT_LIN_DAMP, PRODUCT_MAX_SPEED, PRODUCT_MAX_SPIN } from './config.js?v=10'
+import { GROUP } from './machine.js?v=10'
+import { PRODUCTS_JAPAN, TUNING_JAPAN } from './products_japan.js?v=10'
+import { PRODUCT_TYPES_FRANCE, PRODUCT_TUNING_FRANCE } from './products_france.js?v=10'
+import { PRODUCT_TYPES_USA, PRODUCT_TUNING_USA } from './products_usa.js?v=10'
+import { PRODUCT_TYPES_BRAZIL, PRODUCT_TUNING_BRAZIL } from './products_brazil.js?v=10'
+import { PRODUCT_TYPES_AUSTRALIA, PRODUCT_TUNING_AUSTRALIA } from './products_australia.js?v=10'
+import { PRODUCT_TYPES_NEWZEALAND, PRODUCT_TUNING_NEWZEALAND } from './products_newzealand.js?v=10'
+import { PRODUCT_TYPES_CANADA, PRODUCT_TUNING_CANADA } from './products_canada.js?v=10'
+import { PRODUCT_TYPES_SPACE_MOON, PRODUCT_TUNING_SPACE_MOON } from './products_space_moon.js?v=10'
+import { PRODUCT_TYPES_SPACE_MARS, PRODUCT_TUNING_SPACE_MARS } from './products_space_mars.js?v=10'
+import { PRODUCT_TYPES_SPACE_SATURN, PRODUCT_TUNING_SPACE_SATURN } from './products_space_saturn.js?v=10'
+import { PRODUCT_TYPES_SPACE_JUPITER, PRODUCT_TUNING_SPACE_JUPITER } from './products_space_jupiter.js?v=10'
+import { EXTRA_COLLIDERS } from './colliderPatches.js?v=10'
 
 // 원호 위에 작은 공 n 개를 붙인 고리 충돌체 (수평 고리: 집게 발이 구멍으로 들어가 걸 수 있다)
 const ringBalls = (R, r, y, share, n = 6) =>
@@ -110,7 +110,7 @@ export const PRODUCT_TYPES = {
 // 우주 히든 스테이지(달·화성·토성, docs/planning/SPACE_STAGE_PLAN.md)는 월드맵 나라 목록과 분리되어 있지만,
 // 인형 물리 등록(PRODUCT_TYPES/PRODUCT_TUNING)은 나라 상품과 같은 전역 표를 그대로 쓴다(9절 설계: stage.js BY_COUNTRY 만 분리)
 Object.assign(PRODUCT_TYPES, PRODUCTS_JAPAN, PRODUCT_TYPES_FRANCE, PRODUCT_TYPES_USA, PRODUCT_TYPES_BRAZIL, PRODUCT_TYPES_AUSTRALIA, PRODUCT_TYPES_NEWZEALAND, PRODUCT_TYPES_CANADA, PRODUCT_TYPES_SPACE_MOON, PRODUCT_TYPES_SPACE_MARS, PRODUCT_TYPES_SPACE_SATURN, PRODUCT_TYPES_SPACE_JUPITER)
-Object.assign(PRODUCT_TUNING, TUNING_JAPAN, PRODUCT_TUNING_FRANCE, PRODUCT_TUNING_USA, PRODUCT_TUNING_BRAZIL, PRODUCT_TUNING_AUSTRALIA, PRODUCT_TUNING_NEWZEALAND, PRODUCT_TUNING_CANADA, PRODUCT_TUNING_SPACE_MOON, PRODUCT_TUNING_SPACE_MARS, PRODUCT_TUNING_SPACE_SATURN, PRODUCT_TUNING_SPACE_JUPITER)
+Object.assign(PRODUCT_TUNING, TUNING_BOOMHILL, TUNING_JAPAN, PRODUCT_TUNING_FRANCE, PRODUCT_TUNING_USA, PRODUCT_TUNING_BRAZIL, PRODUCT_TUNING_AUSTRALIA, PRODUCT_TUNING_NEWZEALAND, PRODUCT_TUNING_CANADA, PRODUCT_TUNING_SPACE_MOON, PRODUCT_TUNING_SPACE_MARS, PRODUCT_TUNING_SPACE_SATURN, PRODUCT_TUNING_SPACE_JUPITER)
 // 그림이 충돌체 밖으로 튀어나온 부분(팔·귀·꼬리 등)을 덮는 보조 공 (tools/gen_collider_patches.mjs 가 만든다). 생성기는 원래 모양을 재야 해서 끌 수 있다
 if (!globalThis.__NO_COLLIDER_PATCH) {
   for (const [id, extra] of Object.entries(EXTRA_COLLIDERS)) if (PRODUCT_TYPES[id]) PRODUCT_TYPES[id].colliders.push(...extra)

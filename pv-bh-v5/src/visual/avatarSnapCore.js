@@ -1,6 +1,6 @@
 // 그림 찍기 큐·캐시·실패 대체 (three 없음 → node 에서 시험). 엔진(avatarSnap.js 의 createWebglEngine)을 받아 쓴다.
 // 요청은 한 줄 큐로 하나씩 처리한다. 실패하면 엔진을 새로 만들어 1회 재시도하고, 그래도 안 되면 실루엣을 돌려준다(이모지 대체 없음).
-import { lookKey, createLru } from '../avatar/avatarLook.js?v=9'
+import { lookKey, createLru } from '../avatar/avatarLook.js?v=10'
 
 export const HOME_W = 192
 export const HOME_H = 256

@@ -3,7 +3,7 @@
 //  - 이름은 도감 인형 강화(브론즈~다이아몬드, dexTier.js)와 겹치지 않는 집게 전용 가안. 색·모양 기호도 금속 등급과 다르게 쓴다.
 //  - 효과 = 스테이지 gripScale 에 곱하는 배율(mult). 배율은 tools/sim_grip_upgrade.mjs 로 '평균 판 수 약 5%/단계 절감'이 되게 정했고, 상한 CLAW_MULT_CAP 을 둔다.
 //  - 구매는 코인만, 순서대로만(0→1→2→3), 확률 없음. 저장 필드 s.clawTier(0~3, 옛 저장에는 없어 0).
-import { spend } from './wallet.js?v=9'
+import { spend } from './wallet.js?v=10'
 
 export const CLAW_TIERS = [
   { key: 'base', name: { ko: '기본 집게', en: 'Basic Claw' }, price: 0, mult: 1, pct: 0, fingers: 3, color: '#8e97a8', chrome: '#cfd5df', sleeve: '#f6f9ff', gem: '#e3e7ee', badge: 'dot' },

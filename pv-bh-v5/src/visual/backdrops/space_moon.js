@@ -1,6 +1,6 @@
 // 달: 회색·은색·연보라 톤. 회색 크레이터 지면 + 지구가 떠 있는 짙은 하늘 + 별.
 import * as THREE from 'three'
-import { TAU, rng, disc, ell, FLOOR_Y, mixc } from './draw.js?v=9'
+import { TAU, rng, disc, ell, FLOOR_Y, mixc } from './draw.js?v=10'
 
 const Y0 = FLOOR_Y
 
