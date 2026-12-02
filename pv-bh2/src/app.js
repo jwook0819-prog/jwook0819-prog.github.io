@@ -76,7 +76,7 @@ if (false && devParams.has('day')) { const off = (Number(devParams.get('day')) -
 // ---------------------------------------------------------------------------
 const LOAD_STEPS = 6
 const MIN_LOAD_MS = 1200
-const MAX_LOAD_MS = false ? 120000 : 30000 // 개발 서버(소프트웨어 렌더링 스크린샷)에서는 넉넉히
+const MAX_LOAD_MS = 120000 // 개발 서버(소프트웨어 렌더링 스크린샷)에서는 넉넉히
 const ld = { root: $('#loading'), fill: $('#ld-fill'), step: $('#ld-step'), tip: $('#ld-tip'), pct: $('#ld-pct'), retry: $('#ld-retry') }
 const loadT0 = performance.now()
 let loadReal = 0 // 실제 진행 (0~1)
