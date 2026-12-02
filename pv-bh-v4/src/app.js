@@ -1,7 +1,7 @@
 // 앱 골격: 로딩 → 홈 → 스테이지 길(나라별) → 시작 팝업([입장] 무료) → 플레이(game.js: [코인 넣기] → 내리기) → 결과([다음 스테이지]·[나가기])
 // 화면 구조·뒤로 가기는 ui/nav.js, 저장은 storage.js, 코인 시간 충전은 economy.js, 화면별 파일은 screens/
 import RAPIER from '@dimforge/rapier3d-compat'
-import pkg from '../package.json'
+const pkg = { version: '1.0.9' };
 import * as store from './storage.js'
 import { applyRefill, STAR_REWARD, refundInserted, stashInserted, restoreLeft, reconcileInserted, spaceStashInserted, spaceRestoreLeft } from './economy.js'
 import { initAudio, sfx, setMusicHold } from './audio.js'
@@ -75,17 +75,17 @@ const $ = (s) => document.querySelector(s)
 const frame = () => new Promise((r) => requestAnimationFrame(() => r()))
 let diag = null // 화면 크기 진단 오버레이 (viewportDiag.js, 처음 켤 때 만든다)
 window.__ommBoot = 1 // index.html 의 구형 WebView 안내가 '앱 코드가 실행되기 시작했다'를 알아보는 신호 (이 줄까지 못 오면 20초 뒤 안내 화면)
-const devParams = import.meta.env.DEV ? new URLSearchParams(location.search) : new URLSearchParams()
-if (import.meta.env.DEV && devParams.get('avatarall') === '1') setAvatarAll(true) // 개발 전용: 3D 미완성 아이템도 열기 (?avatarall=1)
-if (import.meta.env.DEV && devParams.get('avatar') === '1') setAvatarOn(true) // 개발 전용: 캐릭터 만들기·꾸미기 켜기 (?avatar=1)
-if (import.meta.env.DEV && devParams.has('day')) { const off = (Number(devParams.get('day')) - new Date().getDate()) * 86400000; const realNow = Date.now.bind(Date); Date.now = () => realNow() + off; clockOff(true) } // 개발 전용(시간 확인 끄기): 오늘을 이번 달 N일로 옮겨 출석 달력 확인 (?day=30)
+const devParams = false ? new URLSearchParams(location.search) : new URLSearchParams()
+if (false && devParams.get('avatarall') === '1') setAvatarAll(true) // 개발 전용: 3D 미완성 아이템도 열기 (?avatarall=1)
+if (false && devParams.get('avatar') === '1') setAvatarOn(true) // 개발 전용: 캐릭터 만들기·꾸미기 켜기 (?avatar=1)
+if (false && devParams.has('day')) { const off = (Number(devParams.get('day')) - new Date().getDate()) * 86400000; const realNow = Date.now.bind(Date); Date.now = () => realNow() + off; clockOff(true) } // 개발 전용(시간 확인 끄기): 오늘을 이번 달 N일로 옮겨 출석 달력 확인 (?day=30)
 
 // ---------------------------------------------------------------------------
 // 로딩 화면: 단계별 진행 막대. 최소 1.2초(깜빡임 방지), 30초 넘으면 실패 안내 + [다시 시도] (느린 폰·소프트웨어 렌더링은 13~20초 걸릴 수 있어 완화, 2026-10-22)
 // ---------------------------------------------------------------------------
 const LOAD_STEPS = 6
 const MIN_LOAD_MS = 1200
-const MAX_LOAD_MS = import.meta.env.DEV ? 120000 : 30000 // 개발 서버(소프트웨어 렌더링 스크린샷)에서는 넉넉히
+const MAX_LOAD_MS = false ? 120000 : 30000 // 개발 서버(소프트웨어 렌더링 스크린샷)에서는 넉넉히
 const ld = { root: $('#loading'), fill: $('#ld-fill'), step: $('#ld-step'), tip: $('#ld-tip'), pct: $('#ld-pct'), retry: $('#ld-retry') }
 // 로딩 화면·캐릭터 만들기 화면에서는 배경음악을 쉰다 (화면 이름은 nav 가 body.dataset.screen 에 적는다)
 const syncMusicHold = () => setMusicHold((ld.root.isConnected && !ld.root.classList.contains('done')) || document.body.dataset.screen === 'avatarmake')
@@ -195,7 +195,7 @@ async function main() {
     return img.decode().catch(() => null)
   }))
   setLoad(6, 'loadTheme')
-  if (import.meta.env.DEV && devParams.has('hold')) {
+  if (false && devParams.has('hold')) {
     loadReal = Number(devParams.get('hold')) || 0.6 // 개발 전용: 로딩 화면 스크린샷용으로 진행 막대를 중간에서 멈춘다
     return
   }
@@ -214,8 +214,8 @@ async function main() {
   ])
   loadDone = true // 여기부터는 사용자 입력을 기다리므로 로딩 시간 제한을 적용하지 않는다
   // 첫 실행: 로딩이 끝나 홈이 보인 뒤 연령 확인 팝업을 홈 위에 띄운다 (광고 초기화는 판정이 끝나야 진행: ads.js initAds 가 ageReady 를 기다린다). 저장된 판정이 있으면 건너뜀
-  const askAge = needsGate() && !(import.meta.env.DEV && devParams.has('noage'))
-  if (!askAge && import.meta.env.DEV && devParams.has('noage')) setAgeGroup('unknown', false)
+  const askAge = needsGate() && !(false && devParams.has('noage'))
+  if (!askAge && false && devParams.has('noage')) setAgeGroup('unknown', false)
   try {
     app.start()
   } catch (err) {
@@ -237,7 +237,7 @@ async function main() {
     app.afterAge() // 팝업이 열려 있어 건너뛴 출석 팝업을 이어서 띄운다
   }
   // 원격 공지: 로딩이 끝나고 홈이 열린 뒤 비동기로 확인(기다리지 않음, 하루 1회, 실패는 조용히 무시)
-  checkNotice(app.nav, { force: import.meta.env.DEV && devParams.has('notice') })
+  checkNotice(app.nav, { force: false && devParams.has('notice') })
 }
 
 // ---------------------------------------------------------------------------
@@ -245,7 +245,7 @@ async function main() {
 // ---------------------------------------------------------------------------
 function buildApp(game) {
   const nav = createNav($('#screens'))
-  if (import.meta.env.DEV) window.__ommNav = nav // 개발 전용: tools/scroll_audit.mjs 가 화면·팝업을 직접 여는 데 쓴다
+  if (false) window.__ommNav = nav // 개발 전용: tools/scroll_audit.mjs 가 화면·팝업을 직접 여는 데 쓴다
 
   // 안드로이드 백버튼: 앱이 바로 꺼지지 않고 화면 스택(nav)을 한 칸씩 되돌린다. 홈에서 누르면 종료 확인 팝업
   let nativeApp = null
@@ -866,17 +866,17 @@ function buildApp(game) {
     nav,
     afterAge: () => attendAfterAge(nav),
     start() {
-      if (import.meta.env.DEV && devParams.has('avatarmade')) { // 개발 전용: ?avatarmade=성별,피부(0~5),머리(0~3),머리색(hc_*) 로 만들기를 끝낸 저장을 만든다 (캡처용)
+      if (false && devParams.has('avatarmade')) { // 개발 전용: ?avatarmade=성별,피부(0~5),머리(0~3),머리색(hc_*) 로 만들기를 끝낸 저장을 만든다 (캡처용)
         const [b, sk, hr, hc, nm] = devParams.get('avatarmade').split(',')
         store.update((s) => { finishMake(s, { body: b === 'f' ? 'f' : 'm', skin: Number(sk) || 0, hair: Number(hr) || 0, hairColor: hc || undefined, name: nm || undefined }) })
       }
-      if (import.meta.env.DEV && devParams.has('own')) store.update((s) => { const a = s.avatar; if (!a.made) return; const ids = devParams.get('own') === 'all' ? CATALOG.filter((x) => x.enabled || devParams.get('avatarall') === '1').map((x) => x.id) : devParams.get('own') === 'starter' ? STARTER_IDS : devParams.get('own').split(','); for (const id of ids) if (!a.owned.includes(id)) a.owned.push(id); for (const id of (devParams.get('wear') || '').split(',')) if (id) equipItem(s, id) }) // 개발 전용: ?own=starter|all|id,id 보유 아이템 지급 + &wear=id,id 착용 (캡처용)
-      if (import.meta.env.DEV && devParams.has('avatarreset')) { // 개발 전용: ?avatarreset=1 기존 이용자(튜토리얼 끝, 만들기 미완료) / =new 신규(튜토리얼 전) 흐름 시험
+      if (false && devParams.has('own')) store.update((s) => { const a = s.avatar; if (!a.made) return; const ids = devParams.get('own') === 'all' ? CATALOG.filter((x) => x.enabled || devParams.get('avatarall') === '1').map((x) => x.id) : devParams.get('own') === 'starter' ? STARTER_IDS : devParams.get('own').split(','); for (const id of ids) if (!a.owned.includes(id)) a.owned.push(id); for (const id of (devParams.get('wear') || '').split(',')) if (id) equipItem(s, id) }) // 개발 전용: ?own=starter|all|id,id 보유 아이템 지급 + &wear=id,id 착용 (캡처용)
+      if (false && devParams.has('avatarreset')) { // 개발 전용: ?avatarreset=1 기존 이용자(튜토리얼 끝, 만들기 미완료) / =new 신규(튜토리얼 전) 흐름 시험
         store.update((s) => { s.avatar = defaultAvatar(); s.tutorialDone = devParams.get('avatarreset') !== 'new'; if (devParams.get('avatarreset') === 'new') s.progress.korea.stars[0] = 0 })
       }
       noteBoot(store.get()) // 신규/기존 맞이 문구 구분: 이번 접속 시작 때의 상태
       nav.boot('home')
-      if (import.meta.env.DEV) {
+      if (false) {
         // 개발 전용 주소 옵션 (스크린샷·확인용, 릴리스 빌드에는 없음): ?go=map | settings | start&no=3 | play&no=1, ?coins=N, ?stars=3,2,1
         if (devParams.get('lang') === 'en' || devParams.get('lang') === 'ko') setLang(devParams.get('lang')) // 개발 전용: 캡처용 언어 지정
         if (devParams.has('country')) ctx.country = devParams.get('country')

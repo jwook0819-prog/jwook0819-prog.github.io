@@ -20,7 +20,7 @@ export const QUALITY = {
 }
 
 // 비교용 주소 옵션 ?bloom=0.25&exp=0.72 (개발 빌드에서만 읽힘 — 출시 빌드에서는 번들에서 제거됨)
-const DEV_OVERRIDE = import.meta.env.DEV
+const DEV_OVERRIDE = false
   ? (() => {
       const p = new URLSearchParams(location.search)
       const num = (k) => (p.has(k) && Number.isFinite(parseFloat(p.get(k))) ? parseFloat(p.get(k)) : null)
@@ -41,7 +41,7 @@ export const MAX_PERF_LEVEL = PERF_LEVELS.length - 1
 
 // 시작 단계: 수동이면 그 등급, 자동이면 저장된 단계 → 기기 성능(코어·메모리 4 이하는 3단계) → 0단계
 function initialLevel(manualQuality, savedLevel) {
-  if (import.meta.env.DEV) {
+  if (false) {
     const q = new URLSearchParams(location.search).get('quality')
     if (q && QUALITY[q]) return { manual: true, level: q === 'low' ? MAX_PERF_LEVEL : 0 }
   }
@@ -59,7 +59,7 @@ export function createRenderView(container, { savedQuality = null, perfLevel = -
   // 톤 매핑: 기본은 Khronos PBR Neutral(파스텔·상품 색이 덜 바래고 하이라이트는 ACES처럼 부드럽게 눌러 줌).
   // 비교용 주소 옵션 ?tm=aces / ?tm=agx 는 개발 빌드에서만 동작한다
   const TM = { neutral: THREE.NeutralToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping }
-  const tmParam = import.meta.env.DEV ? new URLSearchParams(location.search).get('tm') : null
+  const tmParam = false ? new URLSearchParams(location.search).get('tm') : null
   renderer.toneMapping = TM[tmParam] ?? TM.neutral
   renderer.toneMappingExposure = 0.8
   renderer.shadowMap.enabled = true

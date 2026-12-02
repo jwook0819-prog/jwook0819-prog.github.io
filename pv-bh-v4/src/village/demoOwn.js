@@ -4,7 +4,7 @@ import { countOf } from '../collection.js'
 
 // 2026-11-21: 테스트 빌드라고 모든 인형을 주지 않는다 — 공방에는 내가 뽑은 인형만 전시할 수 있다. 시험이 필요하면 개발 서버에서 ?village=all 을 붙인다.
 export const demoAll = () => {
-  if (!import.meta.env.DEV) return false
+  if (!false) return false
   try { return new URLSearchParams(location.search).get('village') === 'all' } catch { return false }
 }
 export const effectiveOwned = (id) => (demoAll() ? Math.max(countOf(id), 3) : countOf(id))

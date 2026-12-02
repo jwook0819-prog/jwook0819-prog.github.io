@@ -265,7 +265,7 @@ export function villageScreen(ctx, { asHome = false } = {}) {
       onAreaShown()
       renderLeft()
       refreshBangs()
-      if (import.meta.env.DEV || /[?&]v3debug/.test(location.search)) window.__v3 = v3 // 시험용(주소에 ?v3debug 가 있을 때만)
+      if (false || /[?&]v3debug/.test(location.search)) window.__v3 = v3 // 시험용(주소에 ?v3debug 가 있을 때만)
       timers.push(setTimeout(() => hint.classList.add('off'), 7000))
     }
 
@@ -273,7 +273,7 @@ export function villageScreen(ctx, { asHome = false } = {}) {
       el: root,
       show({ resumed } = {}) {
         init3D()
-        if (xmasOn()) setFileBgm(`${import.meta.env.BASE_URL}${XMAS_BGM}`) // 크리스마스에는 마을·집 안에서 겨울 BGM(CC0)
+        if (xmasOn()) setFileBgm(`${({ DEV: false, MODE: 'production' }).BASE_URL}${XMAS_BGM}`) // 크리스마스에는 마을·집 안에서 겨울 BGM(CC0)
         v3.resetTakeoff() // 비밀의 섬에서 돌아오면 비행기는 다시 주기장에
         v3.setActive(true)
         v3.setPaused(false)

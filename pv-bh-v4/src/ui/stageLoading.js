@@ -12,7 +12,7 @@ let token = 0
 // 나라별 로딩 그림(8개): 있으면 그 나라 그림을 배경으로, 없으면(우주·아직 못 받음) 예전 집게 화면. 그림 위에는 제목·막대만 아래쪽에 얹는다
 export const LOADING_ART = ['korea', 'japan', 'usa', 'france', 'brazil', 'canada', 'australia', 'newzealand']
 const artReady = {}
-const artUrl = (c) => `${import.meta.env.BASE_URL}assets/loading/${c}.jpg`
+const artUrl = (c) => `${({ DEV: false, MODE: 'production' }).BASE_URL}assets/loading/${c}.jpg`
 let artCountry = null
 export function setLoadingCountry(c) { artCountry = c || null }
 export function preloadLoadingArt(c) {

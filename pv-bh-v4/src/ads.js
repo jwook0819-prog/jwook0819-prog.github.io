@@ -26,7 +26,7 @@ const POLL_MAX_MS = 15000
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const isNative = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
-const log = (...a) => import.meta.env.DEV && console.log('[광고]', ...a)
+const log = (...a) => false && console.log('[광고]', ...a)
 
 // ---- 저장 (게임 저장과 별개 키 'omg.ads') ----
 // 게임 시각의 기기 현지 날짜 (정상이면 기기 날짜 그대로). null = 시간 보상 보류 → 날짜 관련 초기화를 하지 않는다

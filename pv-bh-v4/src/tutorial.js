@@ -9,7 +9,7 @@ import { t } from './ui/i18n.js'
 import { sfx } from './audio.js'
 
 const PRACTICE_CHANCES = 3
-const DEV_FLAGS = import.meta.env.DEV || import.meta.env.MODE === 'phonetest' || import.meta.env.MODE === 'testmode'
+const DEV_FLAGS = false || ({ DEV: false, MODE: 'production' }).MODE === 'phonetest' || ({ DEV: false, MODE: 'production' }).MODE === 'testmode'
 
 // target: 하이라이트할 요소(없으면 화면 가운데 말풍선), side: 말풍선을 둘 쪽 선호, free: 화면 조작을 막지 않음(시점 단계), pad: 하이라이트 여백
 const STEPS = [

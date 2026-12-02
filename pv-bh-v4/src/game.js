@@ -412,13 +412,13 @@ function checkTier(ms) {
 }
 resetGovernor()
 
-// ---------- 개발 전용 기능 (import.meta.env.DEV 일 때만. 릴리스 빌드에는 이 블록이 빠진다) ----------
+// ---------- 개발 전용 기능 (false 일 때만. 릴리스 빌드에는 이 블록이 빠진다) ----------
 // ?cam=side|top: 시작 시점 / ?autodrop=초: 준비되면 그 시간 뒤 자동으로 내리기 / ?stats: 왼쪽 아래 fps·그리기 호출 표시
 // window.__dev: 콘솔에서 view·claw 접근
 let devStatsEl = null
 let statsFrames = 0
 let statsT0 = performance.now()
-if (import.meta.env.DEV) {
+if (false) {
   const devParams = new URLSearchParams(location.search)
   window.__dev = {
     view,
@@ -1527,7 +1527,7 @@ window.addEventListener('blur', () => heldKeys.clear())
 // ---------- 개발 전용 주소 옵션 (개발 서버에서만, 첫 begin 때 한 번) ----------
 let devDone = false
 function devInit() {
-  if (!import.meta.env.DEV || devDone) return
+  if (!false || devDone) return
   devDone = true
   // 확인·스크린샷용 주소 옵션 (개발 빌드에서만): ?cam=side|top, ?autodrop=초
   const devParams = new URLSearchParams(location.search)
@@ -1828,4 +1828,4 @@ export const api = {
 
 // 흔들림 조절 패널: 개발 서버·테스트 빌드 전용이며 주소에 ?tune=1 이 있을 때만 켠다(평소엔 버튼이 안 보임). 출시 빌드에서는 이 조건이 거짓으로 굳어 패널 코드가 번들에서 빠진다.
 // (플레이 화면에서만 보이게 하는 것은 style.css 의 body[data-screen] 규칙)
-if ((import.meta.env.DEV || import.meta.env.MODE === 'phonetest' || import.meta.env.MODE === 'testmode') && new URLSearchParams(location.search).get('tune') === '1') import('./tunePanel.js').then((m) => m.mountTunePanel())
+if ((false || ({ DEV: false, MODE: 'production' }).MODE === 'phonetest' || ({ DEV: false, MODE: 'production' }).MODE === 'testmode') && new URLSearchParams(location.search).get('tune') === '1') import('./tunePanel.js').then((m) => m.mountTunePanel())

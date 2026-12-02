@@ -114,7 +114,7 @@ export function studioScreen(ctx) {
       if (st3) return
       st3 = createStudio(map, { getState: () => state, ownedOf: effectiveOwned, onChange: changed, onMessage: toast })
       st3.setTool(tool); st3.setBlock(blockId); dollId && st3.setDoll(dollId)
-      if (import.meta.env.DEV) { window.__st3 = st3; window.__studioState = () => state }
+      if (false) { window.__st3 = st3; window.__studioState = () => state }
     }
 
     return {

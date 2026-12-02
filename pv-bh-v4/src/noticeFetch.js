@@ -8,7 +8,7 @@ const TIMEOUT_MS = 4000
 const REUSE_MS = 120 * 1000 // 방금 받은 응답은 이 시간 동안 다시 쓴다(요청 수를 늘리지 않음)
 
 // 개발 서버에서만 ?notice=<주소> 로 시험용 파일을 가리킬 수 있다 (릴리스 빌드에는 없음)
-export const noticeUrl = () => (import.meta.env.DEV && new URLSearchParams(location.search).get('notice')) || NOTICE_JSON_URL
+export const noticeUrl = () => (false && new URLSearchParams(location.search).get('notice')) || NOTICE_JSON_URL
 
 const isNative = () => !!(typeof window !== 'undefined' && window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
 
