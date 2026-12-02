@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko">
   <head>
+
+<script>
+window.__debugLogs = window.__debugLogs || [];
+window.addEventListener('error', function(e) {
+  window.__debugLogs.push('GLOBAL: ' + e.message + ' in ' + e.filename + ':' + e.lineno);
+});
+</script>
+
 <script type="importmap">
 {
   "imports": {

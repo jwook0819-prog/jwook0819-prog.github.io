@@ -1,3 +1,12 @@
+
+window.__debugLogs = [];
+window.addEventListener('error', (e) => {
+  window.__debugLogs.push('ERROR: ' + e.message + ' at ' + e.filename + ':' + e.lineno);
+});
+window.addEventListener('unhandledrejection', (e) => {
+  window.__debugLogs.push('REJECTION: ' + (e.reason ? (e.reason.message || e.reason) : e));
+});
+
 // 앱 골격: 로딩 → 홈 → 스테이지 길(나라별) → 시작 팝업([입장] 무료) → 플레이(game.js: [코인 넣기] → 내리기) → 결과([다음 스테이지]·[나가기])
 // 화면 구조·뒤로 가기는 ui/nav.js, 저장은 storage.js, 코인 시간 충전은 economy.js, 화면별 파일은 screens/
 import RAPIER from '@dimforge/rapier3d-compat'
