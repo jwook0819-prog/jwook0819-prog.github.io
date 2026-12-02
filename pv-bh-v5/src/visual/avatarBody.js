@@ -8,7 +8,8 @@
 //   setPartVisible(avatar, name, visible) / applyCovers(avatar, covers[]) / setExpression / setBlink / poseWave / poseBreath / disposeAvatar / countTriangles
 //   데이터: SKIN_TONES, HAIR_STYLES, HAIR_COLORS, BODY
 import * as THREE from 'three'
-import { makeParts, pt } from './partsKit.js?v=26'
+import { makeParts, pt } from './partsKit.js?v=27'
+import { BOOMHILL_CHARS, BODY_COLORS, HAIR_COLORS as HOOD_COLORS } from '../avatar/avatarData.js?v=27'
 
 // ---------- 데이터 ----------
 // 피부톤 6색 (기획서 2-4). 화면에는 색 동그라미만 보이고 번호 외 이름은 붙이지 않는다.
@@ -310,13 +311,17 @@ export function buildAvatar(opts = {}) {
   const gender = opts.gender === 'f' ? 'f' : 'm'
   const tone = SKIN_TONES.find((t) => t.id === opts.skin) || SKIN_TONES[DEFAULT_SKIN - 1]
   const style = HAIR_STYLES.find((h) => h.id === opts.hair) || HAIR_STYLES.find((h) => h.gender === gender)
-  const hc = (HAIR_COLORS.find((c) => c.id === opts.hairColor) || HAIR_COLORS[0]).color
-  const S = tone.skin
-  const SH = tone.shade
   // 붐힐마을 캐릭터(look): 후드를 쓰고 몸 색(bodyColor)을 입는다. 팔·다리는 옷, 손·발은 장갑·신발 색
   const look = HOOD_BUILD[opts.look] ? opts.look : ''
   const hood = look ? HOOD_BUILD[look] : null
-  const suit = typeof opts.bodyColor === 'string' && opts.bodyColor ? opts.bodyColor : '#F7F2E8'
+  // 후드 색은 그 캐릭터의 색(다오=파랑·배찌=빨강 …). 저장된 머리색이 비어 있거나 어긋나도 캐릭터 색으로 그린다
+  const lookChar = look ? BOOMHILL_CHARS.find((c) => c.id === look) : null
+  const hc = lookChar
+    ? (HOOD_COLORS.find((c) => c.id === lookChar.hood) || { color: '#2F7BFF' }).color
+    : (HAIR_COLORS.find((c) => c.id === opts.hairColor) || HAIR_COLORS[0]).color
+  const S = tone.skin
+  const SH = tone.shade
+  const suit = typeof opts.bodyColor === 'string' && opts.bodyColor ? opts.bodyColor : lookChar ? (BODY_COLORS.find((c) => c.id === lookChar.suit) || { color: '#2F7BFF' }).color : '#F7F2E8'
   const suitShade = new THREE.Color(suit).multiplyScalar(0.78).getStyle()
   const LIMB = look ? suit : S
   const LIMB_SH = look ? suitShade : SH

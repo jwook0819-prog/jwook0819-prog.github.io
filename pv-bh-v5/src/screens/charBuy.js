@@ -1,13 +1,13 @@
 // 붐힐 캐릭터 잠금 해제 팝업 (만들기 화면 · 캐릭터 페이지 · 상점 캐릭터 탭이 함께 쓴다).
 //  다오·배찌는 무료, 나머지는 코인으로 연다. 코인이 모자라면 모자란 만큼을 알려 주고 [닫기]만 둔다.
 //  연 뒤에는 그 캐릭터 모습으로 바로 바뀌므로(buyChar apply) 부른 쪽은 onDone 으로 화면을 다시 그린다.
-import { h, icon } from '../ui/dom.js?v=26'
-import { t, pick } from '../ui/i18n.js?v=26'
-import { popupShell } from '../ui/popup.js?v=26'
-import * as store from '../storage.js?v=26'
-import { charOf, HAIR_COLORS, BODY_COLORS } from '../avatar/avatarData.js?v=26'
-import { planBuyChar, buyChar } from '../avatar/avatar.js?v=26'
-import { SERVER_ON } from '../server/config.js?v=26'
+import { h, icon } from '../ui/dom.js?v=27'
+import { t, pick } from '../ui/i18n.js?v=27'
+import { popupShell } from '../ui/popup.js?v=27'
+import * as store from '../storage.js?v=27'
+import { charOf, HAIR_COLORS, BODY_COLORS } from '../avatar/avatarData.js?v=27'
+import { planBuyChar, buyChar } from '../avatar/avatar.js?v=27'
+import { SERVER_ON } from '../server/config.js?v=27'
 
 const n = (v) => v.toLocaleString('en-US')
 

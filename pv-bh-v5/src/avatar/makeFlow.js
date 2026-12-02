@@ -1,6 +1,6 @@
 // 캐릭터 만들기 화면(screens/avatarmake.js)의 단계 로직. 순수 파일(DOM·three 없음) → node 에서 그대로 시험. 기획서 §5-1·§9-2
-import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=26'
-import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=26'
+import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=27'
+import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=27'
 
 // 1 이름 · 2 성별 · 3 붐힐 캐릭터(다오·배찌…) · 4 피부색 · 5 헤어(머리형+머리색). 환영·완성(선물) 화면 없음: 마지막 단계의 [완료]가 저장한다
 // 2026-12: 붐힐마을 캐릭터 스타일을 기본으로 고를 수 있게 'char' 단계를 넣었다(직접 만들기 = look 없음).
@@ -13,7 +13,7 @@ export const NAME_INPUT_MAX = 20 // 입력칸에서 받는 글자 수(너무 길
 
 // 기본값이 미리 골라져 있다 → [다음]만 눌러도 끝까지 간다 (건너뛰기 버튼 없음)
 // 2026-12: 처음엔 다오(무료 캐릭터)가 골라진 채로 시작한다 — 직접 만들기·배찌도 바로 고를 수 있다
-export const newMake = () => ({ step: 0, body: 'm', skin: SKIN_DEFAULT, hair: 0, hairColor: HAIR_COLOR_DEFAULT, look: 'dao', bodyColor: BODY_COLOR_DEFAULT, name: '' })
+export const newMake = () => ({ step: 0, body: 'm', skin: 1, hair: 0, hairColor: 'hc_blue', look: 'dao', bodyColor: 'suit_blue', name: '' })
 
 // ---------- 이름 실시간 안내 ----------
 // 입력 중 호출: { ok, name, reason(chars|long|bad|private|null), empty, count, max, msg('ok'|'empty'|'chars'|'long'|'bad') }

@@ -1,13 +1,13 @@
 // 나라 목록과 해금·클리어 규칙 (docs/WORLD_TOUR.md, MONETIZATION.md 4-1). 무작위 없음.
 // 해금 = 앞 나라 클리어만. 한국·일본·프랑스·미국·브라질이 모두 열려 있다(available). 아직 안 만든 나라는 해금돼도 "곧 열려요".
-import * as store from './storage.js?v=26'
-import { rw } from './rules.js?v=26'
-import { isUnlimited } from './testMode.js?v=26'
-import { SERVER_ON } from './server/config.js?v=26'
-import { claim } from './server/sync.js?v=26'
-import { stageCount, hasStage } from './stage.js?v=26'
-import { hasCountryUnlock } from './iap.js?v=26'
-import { openedByProgress } from './shopRules.js?v=26'
+import * as store from './storage.js?v=27'
+import { rw } from './rules.js?v=27'
+import { isUnlimited } from './testMode.js?v=27'
+import { SERVER_ON } from './server/config.js?v=27'
+import { claim } from './server/sync.js?v=27'
+import { stageCount, hasStage } from './stage.js?v=27'
+import { hasCountryUnlock } from './iap.js?v=27'
+import { openedByProgress } from './shopRules.js?v=27'
 
 // clearReward: 나라 클리어 보상(1회) · setReward: 나라 도감 6종 완성 보상(1회). 수치는 옛 값에 rules.js 의 rw()(절반)를 적용
 // 2026-12: 세계지도가 붐힐마을 세계관 하나로 정리됐다 — 다른 나라(한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다)는 목록에서 뺐다.

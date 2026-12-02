@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=26'
+import { PRODUCT_TYPES } from '../products.js?v=27'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<{ scene, animations, normScale, yOffset, rot }> | null

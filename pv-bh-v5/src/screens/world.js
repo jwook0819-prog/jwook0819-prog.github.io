@@ -3,14 +3,14 @@
 // 잠긴 구역은 앞 스테이지를 깨야 열린다고 알려 준다. 지역마다 별 현황(★ n/m)을 함께 보여 준다.
 // 2026-12: 아래 띠에서 다른 나라(한국·일본…)를 모두 걷어냈다. 세계지도는 붐힐마을 세계관 지역만 보여 주고,
 // 아래 띠는 그 지역들로 바로 들어가는 지름길 + 비밀의 섬만 남긴다.
-import * as store from '../storage.js?v=26'
-import { h, icon } from '../ui/dom.js?v=26'
-import { t, pick } from '../ui/i18n.js?v=26'
-import { pageHead } from '../ui/page.js?v=26'
-import { currentCountry } from '../world.js?v=26'
-import { isUnlimited } from '../testMode.js?v=26'
-import { getSupport } from '../iap.js?v=26'
-import { BOOMHILL_REGIONS, BH_MAP_LABELS } from '../worldmapData.js?v=26'
+import * as store from '../storage.js?v=27'
+import { h, icon } from '../ui/dom.js?v=27'
+import { t, pick } from '../ui/i18n.js?v=27'
+import { pageHead } from '../ui/page.js?v=27'
+import { currentCountry } from '../world.js?v=27'
+import { isUnlimited } from '../testMode.js?v=27'
+import { getSupport } from '../iap.js?v=27'
+import { BOOMHILL_REGIONS, BH_MAP_LABELS } from '../worldmapData.js?v=27'
 
 // 붐힐마을 지역: 지도 그림 위 좌표(비율)와 이 구역이 담당하는 스테이지 번호 (worldmapData.js)
 const REGIONS = BOOMHILL_REGIONS

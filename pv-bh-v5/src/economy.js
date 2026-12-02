@@ -1,10 +1,10 @@
 // 코인 경제: 가격·투입 단위·보상 수치는 rules.js(여기서 다시 내보냄), 이 파일은 시간 충전과 [코인 넣기]·환불. 무작위 없음. 시각은 기기 시계(Date.now) 기준.
-import * as store from './storage.js?v=26'
-import { COIN_UNIT } from './rules.js?v=26'
-import { isUnlimited } from './testMode.js?v=26'
-import { spend } from './wallet.js?v=26'
-import { gameNow } from './clock.js?v=26'
-export * from './rules.js?v=26'
+import * as store from './storage.js?v=27'
+import { COIN_UNIT } from './rules.js?v=27'
+import { isUnlimited } from './testMode.js?v=27'
+import { spend } from './wallet.js?v=27'
+import { gameNow } from './clock.js?v=27'
+export * from './rules.js?v=27'
 
 export const REFILL_PER_HOUR = 5 // 시간당 무료 충전 (전 나라 공통)
 export const REFILL_CAP = 40 // 8시간치. 코인이 이 값 미만일 때만 충전되고, 이 값까지만 채워진다

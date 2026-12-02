@@ -1,8 +1,8 @@
 // 서버 함수 호출 (Firebase callable 의 HTTP 규약): POST <base>/<name>, Authorization: Bearer <idToken>, body {"data":...}
 //  성공 {"result":...} / 실패 {"error":{message,status,details}} (message = 서버 오류 이름). 네트워크 문제는 모두 ServerError('offline').
-import { FUNCTIONS_BASE } from './config.js?v=26'
-import { getIdToken } from './auth.js?v=26'
-import { post, ServerError } from './http.js?v=26'
+import { FUNCTIONS_BASE } from './config.js?v=27'
+import { getIdToken } from './auth.js?v=27'
+import { post, ServerError } from './http.js?v=27'
 
 // 나중에 App Check 를 붙일 자리: { 'X-Firebase-AppCheck': token } 을 돌려주면 모든 호출에 실린다
 async function appCheckHeaders() {
