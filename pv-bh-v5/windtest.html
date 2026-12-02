@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- 개발 전용: 바람 연출(windFx) 확인 페이지. npm run dev 에서만 쓰고 출구 번들에는 들어가지 않는다 (vite build 는 index.html 만 묶음).
+     사용: http://localhost:5199/windtest.html?gust=1&ang=0.3   (캡처: node tools/shot.mjs <url> <png> "window.__windDone===true" 300 430x932) -->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>바람 연출 시험 (개발용)</title>
+    <style>
+      html, body { margin: 0; height: 100%; }
+      #app { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(#bfe6ff 0%, #e8f6ff 38%, #9fd98a 62%, #78c56a 100%); }
+      .hill { position: absolute; left: -10%; width: 120%; border-radius: 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="app"><div class="hill" style="top:45%;height:60%;background:#8bd36f"></div><div class="hill" style="top:62%;height:60%;background:#6fbf5b"></div></div>
+    <script type="module" src="/src/dev/windtest.js"></script>
+  </body>
+</html>

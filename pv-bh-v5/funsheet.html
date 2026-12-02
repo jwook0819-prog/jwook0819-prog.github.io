@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웃음 의상 갤러리 (개발용)</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#fff6e5}
+nav{display:flex;gap:6px;padding:8px;background:#3a2f5b;height:38px}
+nav button{flex:1;padding:0 4px;border:0;border-radius:10px;font-size:15px;font-weight:700;background:#fff;color:#3a2f5b;cursor:pointer}
+nav button.on{background:#ffb84a}
+iframe{display:block;width:100%;height:calc(100% - 54px);border:0}
+</style></head><body>
+<nav id="nav"></nav><iframe id="f"></iframe>
+<script>
+const TABS=[["hat", "모자", "head", ["hat_fun_onigiri", "hat_fun_chicken", "hat_fun_watermelon", "hat_fun_egg", "hat_fun_pizza", "hat_fun_propeller", "hat_fun_unicorn", "hat_fun_shark", "hat_fun_frog", "hat_fun_duck"]], ["top", "상의", "full", ["top_fun_frog", "top_fun_penguin", "top_fun_watermelon", "top_fun_burger", "top_fun_bee", "top_fun_cow", "top_fun_box", "top_fun_armor", "top_fun_rainbow", "top_fun_duckcoat"]], ["bottom", "하의", "full", ["bottom_fun_tutu", "bottom_fun_tube", "bottom_fun_hero", "bottom_fun_aloha", "bottom_fun_grass", "bottom_fun_tiger", "bottom_fun_clown", "bottom_fun_disco", "bottom_fun_pajama", "bottom_fun_pirate"]], ["shoes", "신발", "lower", ["shoes_fun_flippers", "shoes_fun_bunny", "shoes_fun_bear", "shoes_fun_rocket", "shoes_fun_roller", "shoes_fun_wings", "shoes_fun_frog", "shoes_fun_clown", "shoes_fun_chickfoot", "shoes_fun_donut"]], ["acc", "악세서리", "full", ["acc_fun_mustache", "acc_fun_nose", "acc_fun_heartshade", "acc_fun_snorkel", "acc_fun_shell", "acc_fun_dino", "acc_fun_tail", "acc_fun_balloons", "acc_fun_scallion", "acc_fun_chick"]]]
+const nav=document.getElementById('nav'),f=document.getElementById('f')
+function go(i){[...nav.children].forEach((b,j)=>b.classList.toggle('on',i===j));const t=TABS[i]
+ f.src='itemsheet.html?mode=views&hair=hair_m1&base=none&cell=150&slot='+t[0]+'&view='+t[2]+'&ids='+t[3].join(',');location.hash=t[0]}
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t[1]+' ('+t[3].length+')';b.onclick=()=>go(i);nav.appendChild(b)})
+go(Math.max(0,TABS.findIndex(t=>'#'+t[0]===location.hash)))
+</script></body></html>

@@ -1,0 +1,255 @@
+/* 첫 입장 가이드(툴팁 말풍선) + 연습 모드 배지. 로직은 tutorial.js. 층: HUD·조작(z 2) < 가이드(z 8) < 팝업을 담는 #screens(z 20) */
+
+/* 플레이 화면이 아니면(팝업이 위에 있거나 홈 등) 숨긴다 */
+body:not([data-screen='play']) :is(#tut, #practice-badge) {
+  display: none !important;
+}
+
+#tut {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  font-family: var(--font-body, inherit);
+}
+/* 뒤 화면 터치 차단 (시점 단계는 카메라를 직접 만져 볼 수 있게 끈다) */
+.tut-block {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+#tut.free .tut-block {
+  pointer-events: none;
+}
+/* 대상이 없는 단계의 어둡게 덮기 */
+.tut-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 8, 30, 0.62);
+  pointer-events: none;
+}
+.tut-dim.light {
+  background: rgba(14, 8, 30, 0.3);
+}
+/* 대상 하이라이트: 큰 그림자로 주변을 어둡게 하고 대상만 밝게 + 펄스 테두리 */
+.tut-hole {
+  position: absolute;
+  display: none;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 9999px rgba(14, 8, 30, 0.62);
+  outline: 3px solid var(--gold);
+  outline-offset: 0;
+  pointer-events: none;
+  transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+  animation: tutPulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes tutPulse {
+  to {
+    outline-offset: 5px;
+    outline-color: #fff;
+  }
+}
+/* 가이드 중에는 코인 전이라 흐리게 잠긴 조작 UI 도 대상일 때 밝게 보이도록 */
+body.tut-open #joystick.locked,
+body.tut-open .rot-btn.disabled,
+body.tut-open #drop.disabled {
+  filter: none;
+  opacity: 1;
+}
+
+/* 말풍선 */
+.tut-bubble {
+  position: absolute;
+  box-sizing: border-box;
+  width: min(300px, calc(100vw - 16px));
+  padding: 10px 12px 10px;
+  border: var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--navy);
+  box-shadow: 0 4px 0 var(--navy);
+  pointer-events: auto;
+}
+.tut-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tut-title {
+  font-family: var(--font-title);
+  font-size: 18px;
+  line-height: 1.2;
+}
+.tut-count {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 13px;
+}
+.tut-body {
+  margin: 5px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.tut-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.tut-btn {
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.tut-btns .btn-primary {
+  flex: 1 1 auto;
+}
+/* 꼬리 화살표: 대상 쪽을 가리킨다 (down = 말풍선이 대상 위, up = 대상 아래) */
+.tut-arrow {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: var(--line);
+  background: var(--cream);
+  transform: rotate(45deg);
+  display: none;
+}
+.tut-arrow.down {
+  display: block;
+  bottom: -10px;
+  border-top: 0;
+  border-left: 0;
+}
+.tut-arrow.up {
+  display: block;
+  top: -10px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+/* 시점 단계: 손가락 동작 그림 (이미지 없이 CSS 점 애니메이션) */
+.tut-gest {
+  position: absolute;
+  display: flex;
+  gap: 16px;
+  pointer-events: none;
+}
+.tut-g {
+  position: relative;
+  width: 116px;
+  height: 76px;
+  box-sizing: border-box;
+  border: 2px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  background: rgba(14, 8, 30, 0.35);
+}
+.tut-g small {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.tut-g .dot {
+  position: absolute;
+  top: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.28);
+}
+.tut-g.drag .dot {
+  left: 14px;
+  animation: tutDrag 1.8s ease-in-out infinite;
+}
+.tut-g.pinch .dot.a {
+  left: 46px;
+  animation: tutSpreadA 1.8s ease-in-out infinite;
+}
+.tut-g.pinch .dot.b {
+  left: 46px;
+  animation: tutSpreadB 1.8s ease-in-out infinite;
+}
+@keyframes tutDrag {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+  80%,
+  100% {
+    transform: translateX(62px);
+  }
+}
+@keyframes tutSpreadA {
+  0%,
+  10% {
+    transform: translateX(-4px);
+  }
+  80%,
+  100% {
+    transform: translateX(-30px);
+  }
+}
+@keyframes tutSpreadB {
+  0%,
+  10% {
+    transform: translateX(4px);
+  }
+  80%,
+  100% {
+    transform: translateX(30px);
+  }
+}
+
+/* 연습 모드 배지: HUD 바로 아래 가운데 (top 은 JS 가 HUD 아래로 맞춘다) */
+#practice-badge {
+  position: fixed;
+  left: 50%;
+  top: 110px;
+  z-index: 3;
+  max-width: calc(100vw - 20px);
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--navy);
+  font-family: var(--font-title);
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#practice-badge[hidden] {
+  display: none;
+}
+#practice-badge.real {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+@media (max-width: 370px) {
+  .tut-title {
+    font-size: 17px;
+  }
+  .tut-body {
+    font-size: 13px;
+  }
+  .tut-g {
+    width: 106px;
+  }
+}
