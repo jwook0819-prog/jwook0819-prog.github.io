@@ -2,7 +2,7 @@
 // 레퍼런스: 토성 고리(얼음·암석 조각이 뒤섞인 모래빛~옅은 갈색 도넛 형태), 황제펭귄(검은 등+흰 배+귀/목의 노랑-주황 패치),
 // 토성 고리 키링(작은 반짝이는 고리), 거북이(등껍질을 고리 모양 줄무늬로 표현), 보스=펭귄 확대판+고리 왕관.
 // 우주비행사 곰(astrobear, 미국)은 기존 인형을 그대로 재사용한다(여기 새로 만들지 않음).
-import { makeParts, eyes, smile, hangLoop } from './partsKit.js?v=10'
+import { makeParts, eyes, smile, hangLoop } from './partsKit.js?v=11'
 
 const SAND = '#D9C190' // 토성 고리 색(모래빛 베이지)
 const ICE = '#E8E0C8'

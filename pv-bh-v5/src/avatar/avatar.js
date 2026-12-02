@@ -1,17 +1,18 @@
 // 캐릭터 꾸미기 로직 (순수 파일: wallet.js·avatarData.js 만 불러온다 → node 에서 그대로 시험).
 // 저장 객체 s(storage 상태) 의 s.avatar 를 직접 고친다. 기획서 §6. 구매는 코인만(wallet.spend: 무료 먼저 → 오래된 유료), 실패하면 상태 불변.
 //  - 서버 모드(SERVER_ON)에서는 코인 잔액을 서버가 관리해 로컬 차감이 서버 동기화로 되돌려지므로 구매를 막는다: buyItem 의 opts.serverOn 에 SERVER_ON 을 넘긴다.
-import { spend } from '../wallet.js?v=10'
+import { spend } from '../wallet.js?v=11'
 import {
   SLOTS, REQUIRED_SLOTS, BODIES, HAIR_COLOR_IDS, HAIR_COLOR_DEFAULT, SKIN_DEFAULT, NAME_DEFAULT, STARTER_SET, STARTER_IDS, itemOf,
-} from './avatarData.js?v=10'
+  BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT,
+} from './avatarData.js?v=11'
 
 export const OWNED_MAX = 500
 export const NAME_MAX_HANGUL = 8
 export const NAME_MAX_LATIN = 12
 
 export const defaultAvatar = () => ({
-  made: false, gift: false, offerDay: '', body: '', skin: SKIN_DEFAULT, hair: 0, hairColor: HAIR_COLOR_DEFAULT, name: '',
+  made: false, gift: false, offerDay: '', body: '', skin: SKIN_DEFAULT, hair: 0, hairColor: HAIR_COLOR_DEFAULT, look: '', bodyColor: BODY_COLOR_DEFAULT, name: '',
   equip: { hat: '', top: '', bottom: '', shoes: '', acc: '' }, owned: [], fresh: [], madeAt: 0,
 })
 
@@ -56,6 +57,8 @@ export function sanitizeAvatar(s) {
     skin: Number.isInteger(a.skin) && a.skin >= 0 && a.skin <= 5 ? a.skin : d.skin,
     hair: Number.isInteger(a.hair) && a.hair >= 0 && a.hair <= 3 ? a.hair : 0,
     hairColor: HAIR_COLOR_IDS.includes(a.hairColor) ? a.hairColor : d.hairColor,
+    look: BOOMHILL_LOOK_IDS.includes(a.look) ? a.look : '',
+    bodyColor: BODY_COLOR_IDS.includes(a.bodyColor) ? a.bodyColor : BODY_COLOR_DEFAULT,
     name: validateName(typeof a.name === 'string' ? a.name.slice(0, 40) : '').name,
     equip: { ...d.equip },
     owned: cleanIds(a.owned),
@@ -80,8 +83,12 @@ export function finishMake(s, choice, now = Date.now()) {
   if (!BODIES.includes(c.body)) return { ok: false, reason: 'body' }
   if (!Number.isInteger(c.skin) || c.skin < 0 || c.skin > 5) return { ok: false, reason: 'skin' }
   if (!Number.isInteger(c.hair) || c.hair < 0 || c.hair > 3) return { ok: false, reason: 'hair' }
-  const hairColor = c.hairColor === undefined ? HAIR_COLOR_DEFAULT : c.hairColor
+  const look = BOOMHILL_LOOK_IDS.includes(c.look) ? c.look : ''
+  const def = BOOMHILL_CHARS.find((x) => x.id === look)
+  const hairColor = c.hairColor === undefined ? (def ? def.hood : HAIR_COLOR_DEFAULT) : c.hairColor
   if (!HAIR_COLOR_IDS.includes(hairColor)) return { ok: false, reason: 'hairColor' }
+  const bodyColor = c.bodyColor === undefined ? (def ? def.suit : BODY_COLOR_DEFAULT) : c.bodyColor
+  if (!BODY_COLOR_IDS.includes(bodyColor)) return { ok: false, reason: 'bodyColor' }
   const nm = validateName(c.name)
   if (!nm.ok) return { ok: false, reason: 'name', nameReason: nm.reason }
   const a = ensure(s)
@@ -89,6 +96,8 @@ export function finishMake(s, choice, now = Date.now()) {
   a.skin = c.skin
   a.hair = c.hair
   a.hairColor = hairColor
+  a.look = look
+  a.bodyColor = bodyColor
   a.name = nm.name
   if (!a.made) { a.made = true; a.madeAt = now }
   const g = giveStarter(s)
@@ -99,7 +108,7 @@ export function finishMake(s, choice, now = Date.now()) {
 export function changeLook(s, patch) {
   const a = ensure(s)
   if (!a.made) return { ok: false, reason: 'notmade' }
-  return finishMake(s, { body: a.body, skin: a.skin, hair: a.hair, hairColor: a.hairColor, name: a.name, ...(isObj(patch) ? patch : {}) })
+  return finishMake(s, { body: a.body, skin: a.skin, hair: a.hair, hairColor: a.hairColor, look: a.look, bodyColor: a.bodyColor, name: a.name, ...(isObj(patch) ? patch : {}) })
 }
 
 // ---------- 선물(한 번만) ----------

@@ -356,7 +356,7 @@ export default {
   homeDress: 'تزيين',
   homeChar: 'شخصيتي',
   // 캐릭터 만들기
-  mkStepOf: 'الخطوة {n} من 4',
+  mkStepOf: 'الخطوة {n} من 5',
   mkWelcome: 'إنشاء شخصية',
   mkOfferMake: 'إنشاء',
   mkOfferLater: 'لاحقًا',

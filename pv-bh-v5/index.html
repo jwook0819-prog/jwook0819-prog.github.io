@@ -594,16 +594,29 @@
       #ld-retry[hidden] { display: none; }
       @media (max-height: 640px) { .ld-tip { min-height: 32px; font-size: 12px; } .ld-bottom { gap: 6px; } .ld-dolls { padding-bottom: 18px; } }
 
-      /* --- 크리스마스 시작 화면(2026-11): 배경 = 그림 한 장(한국어 / 그 외 영어). 옛 로고·인형뽑기 기계·장식은 숨기고, 아래 진행 막대(#ld-fill, --ld-p 연동)만 그대로 쓴다 --- */
+      /* --- 붐힐마을 시작 화면(2026-12): 배경 = 세로 9:16 그림 한 장. 옛 로고·기계·장식은 숨기고
+             위에는 BOOMHILL VILLAGE 로고, 아래에는 유리 질감 진행 막대(#ld-fill, --ld-p 연동)만 얹는다 --- */
       #loading {
-        background: #0a4ec0 url(./loading/splash-en.webp) center / cover no-repeat;
+        background: #0a4ec0 url(./loading/boomhill-splash.png) center center / cover no-repeat;
       }
-      html[data-ldlang='ko'] #loading { background-image: url(./loading/splash-ko.webp); }
       #loading > .ld-bg, #loading > .ld-top, #loading > .ld-dolls, .ld-tip { display: none; }
-      #loading { justify-content: flex-end; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-      /* 그림 맨 아래는 눈밭으로 옅어지는 자리라 막대는 거기에 얹고, 읽히도록 아주 옅은 어두운 띠를 깐다 */
-      #loading::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(110px + env(safe-area-inset-bottom, 0px)); z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(10, 30, 90, 0.55), rgba(10, 30, 90, 0)); }
-      .ld-step { color: #fff; text-shadow: 0 1px 3px rgba(10, 30, 90, 0.85); }
+      #loading { justify-content: flex-end; padding: env(safe-area-inset-top, 0px) 0 calc(22px + env(safe-area-inset-bottom, 0px)); }
+      /* 위쪽 하늘에 앉는 로고 (그림의 밝은 하늘 위에서도 읽히게 옅은 남색 그라데이션 + 흰 글자) */
+      #loading::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 34%; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 42, 104, 0.55), rgba(8, 42, 104, 0)); }
+      .ld-brand { position: absolute; left: 0; right: 0; top: calc(22px + env(safe-area-inset-top, 0px)); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; text-align: center; padding: 0 18px; }
+      .ld-brand-en { font-size: 11px; font-weight: 900; letter-spacing: 0.42em; text-indent: 0.42em; color: #bfeaff; text-shadow: 0 2px 8px rgba(6, 34, 84, 0.7); }
+      .ld-brand-ko { font-family: var(--font-title, 'Jua', 'Malgun Gothic', sans-serif); font-size: clamp(24px, 7.4vw, 34px); line-height: 1.1; color: #fff; text-shadow: 0 3px 0 #1b56b8, 0 6px 16px rgba(6, 34, 84, 0.55); }
+      .ld-brand-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: #1b56b8; font-size: 11px; font-weight: 900; letter-spacing: 0.04em; box-shadow: 0 3px 0 rgba(14, 62, 140, 0.35); }
+      /* 아래쪽: 그림의 젖은 돌바닥 위에 얹는 유리 막대 */
+      #loading::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(132px + env(safe-area-inset-bottom, 0px)); z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(8, 34, 82, 0.62), rgba(8, 34, 82, 0)); }
+      .ld-bottom { z-index: 2; }
+      .ld-barrow { width: min(86%, 380px); gap: 10px; }
+      .ld-bar { height: 18px; border: 2px solid rgba(255, 255, 255, 0.85); background: rgba(9, 40, 96, 0.45); box-shadow: 0 3px 10px rgba(4, 24, 60, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.25); }
+      #ld-fill { background: linear-gradient(90deg, #57e6ff, #7bb6ff 55%, #ffffff); box-shadow: 0 0 12px rgba(110, 220, 255, 0.9); }
+      #ld-fill::before { background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.35) 0 10px, rgba(255, 255, 255, 0) 10px 20px); }
+      #ld-fill::after { height: 5px; top: 3px; background: rgba(255, 255, 255, 0.75); }
+      .ld-pct { width: auto; min-width: 58px; height: 26px; padding: 0 10px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 999px; background: rgba(12, 48, 110, 0.5); color: #fff; box-shadow: 0 3px 10px rgba(4, 24, 60, 0.4); font-size: 14px; }
+      .ld-step { color: #eaf6ff; text-shadow: 0 1px 3px rgba(6, 30, 76, 0.9); font-size: 12px; }
       @media (prefers-reduced-motion: reduce) {
         #loading *, #loading *::before, #loading *::after { animation: none !important; transition: none !important; }
         .ld-fx { display: none; }
@@ -737,6 +750,12 @@
 
     <!-- 로딩 화면: JS 가 올라오기 전부터 보인다. app.js 가 진행 막대(#ld-fill)·퍼센트(#ld-pct)를 채우고 끝나면 걷어 낸다 -->
     <div id="loading">
+      <!-- 붐힐마을 로고: 그림 위쪽 하늘에 얹는다 (아래 진행 막대는 app.js 가 #ld-fill·#ld-pct 로 채운다) -->
+      <div class="ld-brand" aria-hidden="true">
+        <span class="ld-brand-en">BOOMHILL VILLAGE</span>
+        <span class="ld-brand-ko">한 판 더! 붐힐마을 인형뽑기</span>
+        <span class="ld-brand-tag">물풍선 인형을 뽑아요</span>
+      </div>
       <!-- 배경: 햇살 · 구름 · 아래 구름 바닥 · 떠오르는 별/코인 · 떨어지는 색종이 (CSS, 장식 전용) -->
       <div class="ld-bg ld-rays" aria-hidden="true"></div>
       <div class="ld-bg ld-cloud" aria-hidden="true" style="--x:-8%;--y:30%;--w:34vw;--d:11s"></div>
@@ -921,6 +940,6 @@
         </div>
       </div>
     </div>
-    <script type="module" src="./src/app.js?v=10"></script>
+    <script type="module" src="./src/app.js?v=11"></script>
   </body>
 </html>

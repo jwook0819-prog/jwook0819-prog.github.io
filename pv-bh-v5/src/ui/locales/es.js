@@ -355,7 +355,7 @@ export default {
   homeDress: 'Vestir',
   homeChar: 'Mi personaje',
   // 캐릭터 만들기
-  mkStepOf: 'Paso {n} de 4',
+  mkStepOf: 'Paso {n} de 5',
   mkWelcome: 'Crear personaje',
   mkOfferMake: 'Crear',
   mkOfferLater: 'Después',

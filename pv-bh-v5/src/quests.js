@@ -1,17 +1,17 @@
 // 퀘스트: 일일 3개(슬롯1 고정 + 슬롯2·3 요일 고정 표) + 3개 완료 보너스, 업적(누적 단계형). docs/APP_FLOW.md 3절. 무작위 없음.
 // 진행은 게임 이벤트(onEvent)로 화면을 안 열어도 올라간다. 보상은 [받기]로 직접 수령(코인만).
-import * as store from './storage.js?v=10'
-import { gameNow } from './clock.js?v=10'
-import { PRODUCT_TYPES } from './products.js?v=10'
-import { stageCount } from './stage.js?v=10'
-import { ownedKinds, COUNTRY_ITEMS } from './collection.js?v=10'
-import { clearedCount, COUNTRIES } from './world.js?v=10'
-import { spaceTotalStars, spaceClearedStageCount } from './stages/space.js?v=10'
+import * as store from './storage.js?v=11'
+import { gameNow } from './clock.js?v=11'
+import { PRODUCT_TYPES } from './products.js?v=11'
+import { stageCount } from './stage.js?v=11'
+import { ownedKinds, COUNTRY_ITEMS } from './collection.js?v=11'
+import { clearedCount, COUNTRIES } from './world.js?v=11'
+import { spaceTotalStars, spaceClearedStageCount } from './stages/space.js?v=11'
 
-import { DAILY_DEFS, DAILY_BONUS, DAILY_BY_WEEKDAY, ACHIEVEMENT_RAW } from './questdata.js?v=10'
-import { SERVER_ON } from './server/config.js?v=10'
-import * as sync from './server/sync.js?v=10'
-import * as W from './weekly.js?v=10'
+import { DAILY_DEFS, DAILY_BONUS, DAILY_BY_WEEKDAY, ACHIEVEMENT_RAW } from './questdata.js?v=11'
+import { SERVER_ON } from './server/config.js?v=11'
+import * as sync from './server/sync.js?v=11'
+import * as W from './weekly.js?v=11'
 
 // 일일·업적 정의 값은 questdata.js (서버와 공유하는 순수 파일). 여기서는 다시 내보낸다
 export { DAILY_DEFS, DAILY_BONUS, DAILY_BY_WEEKDAY }

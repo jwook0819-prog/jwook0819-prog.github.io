@@ -8,7 +8,7 @@
 //   setPartVisible(avatar, name, visible) / applyCovers(avatar, covers[]) / setExpression / setBlink / poseWave / poseBreath / disposeAvatar / countTriangles
 //   데이터: SKIN_TONES, HAIR_STYLES, HAIR_COLORS, BODY
 import * as THREE from 'three'
-import { makeParts, pt } from './partsKit.js?v=10'
+import { makeParts, pt } from './partsKit.js?v=11'
 
 // ---------- 데이터 ----------
 // 피부톤 6색 (기획서 2-4). 화면에는 색 동그라미만 보이고 번호 외 이름은 붙이지 않는다.
@@ -29,6 +29,13 @@ export const HAIR_COLORS = [
   { id: 'chestnut', name: '밤색', color: '#9A5A2E' },
   { id: 'blond', name: '금빛', color: '#E4B44C' },
   { id: 'pink', name: '분홍', color: '#F287AE' },
+  // 2026-12 붐힐마을 후드 색 (avatarData.js HAIR_COLORS 와 같은 순서)
+  { id: 'blue', name: '크아 블루', color: '#2F7BFF' },
+  { id: 'red', name: '크아 레드', color: '#FF4D5E' },
+  { id: 'mint', name: '민트', color: '#39E0C0' },
+  { id: 'sky', name: '하늘', color: '#8FD8FF' },
+  { id: 'yellow', name: '노랑', color: '#FFD23F' },
+  { id: 'purple', name: '보라', color: '#9B6BFF' },
 ]
 export const DEFAULT_HAIR_COLOR = 'brown'
 
@@ -193,14 +200,72 @@ const HAIR_BUILD = {
   },
 }
 
+// ---------- 붐힐마을 캐릭터 후드 (2026-12) ----------
+// 넥슨 붐힐마을 캐릭터처럼 머리를 감싸는 둥근 후드 + 앞을 비운 얼굴 패치 + 색색 귀 장식.
+// 색(C)은 저장된 후드 색(hairColor), 얼굴(S)은 피부색이다. 아이템(모자 등)은 hairCrown 가림 규칙을 그대로 따른다.
+const hoodBase = (extra = null) => ({
+  faceLift: 0.05,
+  crown: (P, C) => {
+    P.ell([0, 1.255, -0.035], [0.398, 0.385, 0.372], C, { seg: [18, 12] })
+  },
+  rim: (P, C) => {
+    P.ell([0, 1.375, 0.175], [0.295, 0.07, 0.15], C) // 이마 덮개(앞머리 라인)
+    P.ell([0, 0.99, -0.01], [0.285, 0.095, 0.265], C) // 목 둘레 깃
+  },
+  back: (P, C) => P.ell([0, 1.16, -0.17], [0.318, 0.255, 0.19], C),
+  ears: (P, C) => {
+    for (const s of [-1, 1]) {
+      P.ell([s * 0.372, 1.245, 0.0], [0.075, 0.135, 0.135], C, { seg: [8, 6] })
+      P.ell([s * 0.398, 1.245, 0.02], [0.032, 0.055, 0.055], '#F7FBFF', { seg: [6, 4], outline: false })
+    }
+  },
+  face: (P, S) => {
+    P.ell([0, 1.205, 0.215], [0.255, 0.25, 0.135], S, { seg: [16, 10], tint: [{ dir: [0, -1, 0], color: TONE_SHADE || S, a: 0.15, b: 0.95, k: 0.4 }] })
+  },
+  extra,
+})
+let TONE_SHADE = null // 얼굴 패치 그늘 색(피부 그림자) — buildAvatar 가 채운다
+
+const HOOD_BUILD = {
+  dao: hoodBase((P, C) => {
+    // 정수리 작은 물방울 꼭지
+    P.ell([0, 1.63, -0.02], [0.075, 0.085, 0.075], C, { seg: [8, 6] })
+  }),
+  bazzi: hoodBase((P, C) => {
+    // 머리 위로 솟은 뿔
+    P.cone([0, 1.63, -0.03], 0.09, 0.24, C, [0.18, 0, 0], { outline: true })
+  }),
+  dizni: hoodBase((P, C) => {
+    // 노란 솜털 세 갈래
+    for (const [dx, dy] of [[-0.06, 0.16], [0, 0.22], [0.06, 0.16]]) P.ell([dx, 1.6 + dy * 0.1, -0.02], [0.045, 0.09, 0.045], C, { seg: [6, 5], rot: [0, 0, dx * 2] })
+  }),
+  marid: hoodBase((P, C) => {
+    // 양옆 리본 묶음
+    for (const s of [-1, 1]) {
+      P.ell([s * 0.42, 1.16, -0.02], [0.10, 0.16, 0.10], C, { seg: [8, 6], rot: [0, 0, s * 0.25] })
+      P.ell([s * 0.44, 1.34, 0.02], [0.07, 0.07, 0.06], '#FF7EB6', { seg: [6, 5] })
+    }
+  }),
+  kephi: hoodBase((P, C) => {
+    // 병아리 볏 + 부리
+    P.cone([0, 1.66, -0.01], 0.07, 0.2, C, [0.1, 0, 0], { outline: true })
+    P.cone([0, 1.16, 0.36], 0.055, 0.13, '#FF9F1C', [Math.PI / 2, 0, 0], { outline: true })
+  }),
+  uni: hoodBase((P, C) => {
+    // 더듬이 한 가닥
+    P.ell([0, 1.63, -0.03], [0.055, 0.12, 0.055], C, { seg: [6, 5], rot: [0.2, 0, 0] })
+    P.ell([0, 1.72, 0.0], [0.065, 0.065, 0.065], '#FFD23F', { seg: [6, 5] })
+  }),
+}
+
 // ---------- 얼굴 ----------
 const EYE_COLOR = '#2B1E4A'
-function eyeOpen(P, gender, brow) {
+function eyeOpen(P, gender, brow, base = 0) {
   for (const s of [-1, 1]) {
     const yaw = s * 0.42, pitch = -0.02
-    P.face(HEAD_E, yaw, pitch, [0.064, 0.084, 0.02], EYE_COLOR, { lift: 0, seg: [8, 5] })
-    P.face(HEAD_E, yaw - 0.07, pitch + 0.1, [0.026, 0.028, 0.012], '#FFFFFF', { lift: 0.035, seg: [6, 4] }) // 큰 하이라이트
-    P.face(HEAD_E, yaw + 0.045, pitch - 0.1, [0.011, 0.011, 0.01], '#FFFFFF', { lift: 0.035, seg: [4, 3] }) // 작은 하이라이트
+    P.face(HEAD_E, yaw, pitch, [0.064, 0.084, 0.02], EYE_COLOR, { lift: base, seg: [8, 5] })
+    P.face(HEAD_E, yaw - 0.07, pitch + 0.1, [0.026, 0.028, 0.012], '#FFFFFF', { lift: base + 0.035, seg: [6, 4] }) // 큰 하이라이트
+    P.face(HEAD_E, yaw + 0.045, pitch - 0.1, [0.011, 0.011, 0.01], '#FFFFFF', { lift: base + 0.035, seg: [4, 3] }) // 작은 하이라이트
     if (gender === 'f') for (const k of [0, 1]) P.face(HEAD_E, s * (0.62 + k * 0.03), pitch + 0.1 + k * 0.1, [0.034, 0.007, 0.01], EYE_COLOR, { lift: 0.01, spin: s * (0.5 + k * 0.35), seg: [5, 3] }) // 속눈썹 2가닥
     // 눈썹
     const w = gender === 'f' ? 0.0065 : 0.0105
@@ -208,23 +273,23 @@ function eyeOpen(P, gender, brow) {
     P.arc(p, gender === 'f' ? 0.045 : 0.05, w, 1.2, brow, { rot: [-0.2, s * 0.42, 0], spin: Math.PI / 2 - 0.6 + s * 0.12, deco: true, seg: [3, 8] })
   }
 }
-function eyeClosed(P) {
+function eyeClosed(P, base = 0) {
   for (const s of [-1, 1]) {
-    const p = pt(HEAD_E, s * 0.42, -0.02, 0.003)
+    const p = pt(HEAD_E, s * 0.42, -0.02, 0.003 + base)
     P.arc(p, 0.052, 0.0095, Math.PI, EYE_COLOR, { rot: [0.02, s * 0.42, 0], spin: 0, deco: true, seg: [3, 8] }) // ^^ (위로 볼록)
   }
 }
-function mouthSmile(P) {
-  const p = pt(HEAD_E, 0, -0.3, 0.003)
+function mouthSmile(P, base = 0) {
+  const p = pt(HEAD_E, 0, -0.3, 0.003 + base)
   P.arc(p, 0.036, 0.0085, Math.PI, '#4A1826', { spin: Math.PI, rot: [0.3, 0, 0], deco: true, seg: [3, 8] })
 }
-function mouthWave(P) {
-  P.face(HEAD_E, 0, -0.3, [0.045, 0.034, 0.014], '#4A1826', { lift: 0.004, seg: [8, 5] })
-  P.face(HEAD_E, 0, -0.34, [0.026, 0.014, 0.014], '#F28A92', { lift: 0.008, seg: [6, 4] })
+function mouthWave(P, base = 0) {
+  P.face(HEAD_E, 0, -0.3, [0.045, 0.034, 0.014], '#4A1826', { lift: base + 0.004, seg: [8, 5] })
+  P.face(HEAD_E, 0, -0.34, [0.026, 0.014, 0.014], '#F28A92', { lift: base + 0.008, seg: [6, 4] })
 }
-function mouthHappy(P) {
-  P.face(HEAD_E, 0, -0.29, [0.055, 0.044, 0.014], '#4A1826', { lift: 0.004, seg: [8, 5] })
-  P.face(HEAD_E, 0, -0.34, [0.034, 0.018, 0.014], '#F28A92', { lift: 0.008, seg: [6, 4] })
+function mouthHappy(P, base = 0) {
+  P.face(HEAD_E, 0, -0.29, [0.055, 0.044, 0.014], '#4A1826', { lift: base + 0.004, seg: [8, 5] })
+  P.face(HEAD_E, 0, -0.34, [0.034, 0.018, 0.014], '#F28A92', { lift: base + 0.008, seg: [6, 4] })
 }
 
 // ---------- 조립 ----------
@@ -236,6 +301,17 @@ export function buildAvatar(opts = {}) {
   const hc = (HAIR_COLORS.find((c) => c.id === opts.hairColor) || HAIR_COLORS[0]).color
   const S = tone.skin
   const SH = tone.shade
+  // 붐힐마을 캐릭터(look): 후드를 쓰고 몸 색(bodyColor)을 입는다. 팔·다리는 옷, 손·발은 장갑·신발 색
+  const look = HOOD_BUILD[opts.look] ? opts.look : ''
+  const hood = look ? HOOD_BUILD[look] : null
+  const suit = typeof opts.bodyColor === 'string' && opts.bodyColor ? opts.bodyColor : '#F7F2E8'
+  const suitShade = new THREE.Color(suit).multiplyScalar(0.78).getStyle()
+  const LIMB = look ? suit : S
+  const LIMB_SH = look ? suitShade : SH
+  const GLOVE = look ? '#F7FBFF' : S
+  const GLOVE_SH = look ? '#D7E4F2' : SH
+  const FACE_LIFT = look ? hood.faceLift : 0
+  TONE_SHADE = SH
   const parts = {}
   const root = new THREE.Group()
   root.name = 'avatar'
@@ -252,13 +328,14 @@ export function buildAvatar(opts = {}) {
   const torsoSkin = part('torsoSkin', (P) => P.ell(T.c, T.r, S, { seg: [10, 6], tint: shadeTint(SH), outline: false }))
   torso.add(torsoSkin)
   parts.torsoSkin = torsoSkin
-  const underTop = part('underTop', (P) => P.ell(T.c, [T.r[0] * 1.045, T.r[1] * 1.045, T.r[2] * 1.05], '#F7F2E8', { seg: [16, 10], tint: [{ dir: [0, -1, 0], color: '#D9D2C4', a: 0.1, b: 0.9, k: 0.6 }] }))
+  const underTop = part('underTop', (P) => P.ell(T.c, [T.r[0] * 1.045, T.r[1] * 1.045, T.r[2] * 1.05], look ? suit : '#F7F2E8', { seg: [16, 10], tint: [{ dir: [0, -1, 0], color: look ? suitShade : '#D9D2C4', a: 0.1, b: 0.9, k: 0.6 }] }))
   torso.add(underTop)
   parts.underTop = underTop
   const underBottom = part('underBottom', (P) => {
-    const C = '#BFD3EE'
-    P.ell([0, 0.4, 0], [0.235, 0.12, 0.215], C, { seg: [12, 6], tint: [{ dir: [0, -1, 0], color: '#9DB4D6', a: 0.1, b: 0.9, k: 0.6 }] })
-    for (const s of [-1, 1]) P.ell([s * BODY.hip[0], 0.34, 0], [0.128, 0.125, 0.128], C, { seg: [8, 6], tint: [{ dir: [0, -1, 0], color: '#9DB4D6', a: 0.1, b: 0.9, k: 0.6 }] })
+    const C = look ? suit : '#BFD3EE'
+    const C2 = look ? suitShade : '#9DB4D6'
+    P.ell([0, 0.4, 0], [0.235, 0.12, 0.215], C, { seg: [12, 6], tint: [{ dir: [0, -1, 0], color: C2, a: 0.1, b: 0.9, k: 0.6 }] })
+    for (const s of [-1, 1]) P.ell([s * BODY.hip[0], 0.34, 0], [0.128, 0.125, 0.128], C, { seg: [8, 6], tint: [{ dir: [0, -1, 0], color: C2, a: 0.1, b: 0.9, k: 0.6 }] })
   })
   torso.add(underBottom)
   parts.underBottom = underBottom
@@ -267,8 +344,8 @@ export function buildAvatar(opts = {}) {
   for (const [s, side] of [[1, 'L'], [-1, 'R']]) {
     const leg = reg(`leg${side}`, new THREE.Group())
     leg.position.set(s * BODY.hip[0], BODY.hip[1], 0)
-    leg.add(part(`legSkin${side}`, (P) => P.arm([0, 0, 0], [0, -0.2, 0.005], 0.103, S, { rEnd: 0.098, bulge: 0.04, tint: shadeTint(SH), RAD: 8, M: 1 })))
-    const foot = part(`foot${side}`, (P) => P.ell([0, -0.335, 0.045], [0.112, 0.07, 0.15], S, { seg: [8, 5], tint: shadeTint(SH) }))
+    leg.add(part(`legSkin${side}`, (P) => P.arm([0, 0, 0], [0, -0.2, 0.005], 0.103, LIMB, { rEnd: 0.098, bulge: 0.04, tint: shadeTint(LIMB_SH), RAD: 8, M: 1 })))
+    const foot = part(`foot${side}`, (P) => P.ell([0, -0.335, 0.045], [0.112, 0.07, 0.15], look ? GLOVE : S, { seg: [8, 5], tint: shadeTint(look ? GLOVE_SH : SH) }))
     reg(`foot${side}`, foot, leg)
   }
 
@@ -276,10 +353,10 @@ export function buildAvatar(opts = {}) {
   for (const [s, side] of [[1, 'L'], [-1, 'R']]) {
     const arm = reg(`arm${side}`, new THREE.Group())
     arm.position.set(s * BODY.shoulder[0], BODY.shoulder[1], 0)
-    arm.add(part(`armSkin${side}`, (P) => P.arm([0, 0, 0], [s * 0.03, -0.27, 0.025], 0.078, S, { rEnd: 0.07, bulge: 0.05, tint: shadeTint(SH), RAD: 8, M: 2 })))
+    arm.add(part(`armSkin${side}`, (P) => P.arm([0, 0, 0], [s * 0.03, -0.27, 0.025], 0.078, LIMB, { rEnd: 0.07, bulge: 0.05, tint: shadeTint(LIMB_SH), RAD: 8, M: 2 })))
     const hand = part(`hand${side}`, (P) => {
-      P.ell([s * 0.035, -0.325, 0.03], [0.083, 0.09, 0.08], S, { seg: [8, 5], tint: shadeTint(SH) })
-      P.ell([s * -0.03, -0.31, 0.085], [0.036, 0.05, 0.036], S, { seg: [6, 4], outline: false, rot: [0.4, 0, 0] }) // 엄지(안쪽 앞)
+      P.ell([s * 0.035, -0.325, 0.03], [0.083, 0.09, 0.08], look ? GLOVE : S, { seg: [8, 5], tint: shadeTint(look ? GLOVE_SH : SH) })
+      P.ell([s * -0.03, -0.31, 0.085], [0.036, 0.05, 0.036], look ? GLOVE : S, { seg: [6, 4], outline: false, rot: [0.4, 0, 0] }) // 엄지(안쪽 앞)
     })
     reg(`hand${side}`, hand, arm)
   }
@@ -298,23 +375,32 @@ export function buildAvatar(opts = {}) {
   )
   parts.skull = head.children[0]
   const face = reg('face', new THREE.Group(), head)
-  reg('eyesOpen', part('eyesOpen', (P) => eyeOpen(P, gender, hc)), face)
-  reg('eyesClosed', part('eyesClosed', (P) => eyeClosed(P)), face)
-  reg('mouthSmile', part('mouthSmile', (P) => mouthSmile(P)), face)
-  reg('mouthWave', part('mouthWave', (P) => mouthWave(P)), face)
-  reg('mouthHappy', part('mouthHappy', (P) => mouthHappy(P)), face)
+  reg('eyesOpen', part('eyesOpen', (P) => eyeOpen(P, gender, hc, FACE_LIFT)), face)
+  reg('eyesClosed', part('eyesClosed', (P) => eyeClosed(P, FACE_LIFT)), face)
+  reg('mouthSmile', part('mouthSmile', (P) => mouthSmile(P, FACE_LIFT)), face)
+  reg('mouthWave', part('mouthWave', (P) => mouthWave(P, FACE_LIFT)), face)
+  reg('mouthHappy', part('mouthHappy', (P) => mouthHappy(P, FACE_LIFT)), face)
 
-  const H = HAIR_BUILD[style.id]
-  reg('hairCrown', part('hairCrown', (P) => H.crown(P, hc), { hair: true }), head)
-  reg('hairFringe', part('hairFringe', (P) => H.fringe(P, hc), { hair: true }), head)
-  reg('hairBack', part('hairBack', (P) => H.back(P, hc), { hair: true }), head)
-  if (H.tails) reg('hairTails', part('hairTails', (P) => H.tails(P, hc), { hair: true }), head)
+  if (look) {
+    // 후드: 얼굴 앞을 비운 덮개(정수리·옆·뒤) + 얼굴 피부 패치 + 색색 귀 장식
+    reg('hairCrown', part('hairCrown', (P) => hood.crown(P, hc), { hair: true }), head)
+    reg('hairFringe', part('hairFringe', (P) => hood.rim(P, hc), { hair: true }), head)
+    reg('hairBack', part('hairBack', (P) => hood.back(P, hc), { hair: true }), head)
+    reg('hairTails', part('hairTails', (P) => hood.ears(P, hc), { hair: true }), head)
+    reg('facePatch', part('facePatch', (P) => hood.face(P, S, SH), { }), head)
+  } else {
+    const H = HAIR_BUILD[style.id]
+    reg('hairCrown', part('hairCrown', (P) => H.crown(P, hc), { hair: true }), head)
+    reg('hairFringe', part('hairFringe', (P) => H.fringe(P, hc), { hair: true }), head)
+    reg('hairBack', part('hairBack', (P) => H.back(P, hc), { hair: true }), head)
+    if (H.tails) reg('hairTails', part('hairTails', (P) => H.tails(P, hc), { hair: true }), head)
+  }
 
   // 아이템이 붙는 빈 그룹 (머리 위 / 얼굴 앞)
   reg('headTop', new THREE.Group(), head)
   reg('faceFront', new THREE.Group(), head)
 
-  root.userData = { parts, gender, skin: tone.id, hair: style.id, hairColor: hc, expression: 'smile', blink: false }
+  root.userData = { parts, gender, skin: tone.id, hair: style.id, hairColor: hc, look, bodyColor: look ? suit : '', expression: 'smile', blink: false }
   setExpression(root, 'smile')
   return root
 }

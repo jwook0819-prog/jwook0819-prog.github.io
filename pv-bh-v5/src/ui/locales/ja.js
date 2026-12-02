@@ -355,7 +355,7 @@ export default {
   homeDress: '着せ替え',
   homeChar: 'マイキャラ',
   // 캐릭터 만들기
-  mkStepOf: 'ステップ{n} / 4',
+  mkStepOf: 'ステップ{n} / 5',
   mkWelcome: 'キャラクター作成',
   mkOfferMake: 'つくる',
   mkOfferLater: 'あとで',

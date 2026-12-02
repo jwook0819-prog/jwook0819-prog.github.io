@@ -3,9 +3,9 @@
 // 홈용 2프레임(기본 / 손 흔들기, 192x256) · 만들기·그리드용 정면 1프레임. 큐·캐시·실패 대체는 avatarSnapCore.js.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildFromState } from './avatarVisual.js?v=10'
-import { setExpression, poseWave } from './avatarBody.js?v=10'
-import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=10'
+import { buildFromState } from './avatarVisual.js?v=11'
+import { setExpression, poseWave } from './avatarBody.js?v=11'
+import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=11'
 
 export { HOME_W, HOME_H }
 

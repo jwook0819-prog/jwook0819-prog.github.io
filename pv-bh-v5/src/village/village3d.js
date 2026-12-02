@@ -1,13 +1,14 @@
 // 마을 3D 장면: 걷기 · 추적 카메라 · 건물/간판 · 문 감지. 렌더러는 화면당 1개이고 destroy() 에서 모두 정리한다.
 import * as THREE from 'three'
-import { buildFromState } from '../visual/avatarVisual.js?v=10'
-import { setXmasProps, BUILDINGS, FOUNTAIN, PLAZA_R, TREES, TREE_R, START, HOUSE, COLLECTION, layoutCollection, spotsOf, splitNearId, fountainAt, FOUNTAIN_SPOT, WORLD_HALF, WORLD_ZMAX, PLAYER_R, blocked, doorAt, spotAt, doorFront, resolveMove, findPath, buildingById, tr } from './layout.js?v=10'
-import { createKit, buildBuilding, buildHouseInterior } from './buildings3d.js?v=10'
-import { createSnow, buildVillageProps, decorateBuilding, buildHouseXmas } from './xmas3d.js?v=10'
-import { makeLabelSprite, scaleLabels } from './labels.js?v=10'
-import { createCollectionRoom } from './collection3d.js?v=10'
-import { createYard } from './yard3d.js?v=10'
-import { NAME_DEFAULT } from '../avatar/avatarData.js?v=10'
+import { buildFromState } from '../visual/avatarVisual.js?v=11'
+import { setXmasProps, BUILDINGS, FOUNTAIN, PLAZA_R, TREES, TREE_R, START, HOUSE, COLLECTION, layoutCollection, spotsOf, splitNearId, fountainAt, FOUNTAIN_SPOT, WORLD_HALF, WORLD_ZMAX, PLAYER_R, blocked, doorAt, spotAt, doorFront, resolveMove, findPath, buildingById, tr } from './layout.js?v=11'
+import { createKit, buildBuilding, buildHouseInterior } from './buildings3d.js?v=11'
+import { createSnow, buildVillageProps, decorateBuilding, buildHouseXmas } from './xmas3d.js?v=11'
+import { makeLabelSprite, scaleLabels } from './labels.js?v=11'
+import { createCollectionRoom } from './collection3d.js?v=11'
+import { createYard } from './yard3d.js?v=11'
+import { buildBoomhillVillage, buildBoomhillHouse } from './boomhillDecor.js?v=11'
+import { NAME_DEFAULT } from '../avatar/avatarData.js?v=11'
 
 const SPEED = 7.6 // 2026-11-22: 5.2 → 7.6 (사용자: 이동속도 좀 빠르게). 걷기 발걸음 속도(walkClock)도 같이 올린다
 const BUILDING_LABEL = { arcade: ['#ff9ccf', '#2b2140'], collection: ['#8fcbff', '#2b2140'], atelier: ['#ffc65c', '#2b2140'], home: ['#a8f0c0', '#2b2140'], shop: ['#ffb38a', '#2b2140'], plane: ['#8fe3ff', '#2b2140'] } // 이름표 바탕·글자색
@@ -115,6 +116,8 @@ export function createVillage(container, { getAvatarState, getLang = () => 'ko',
     const xp = buildVillageProps(kit, { track }); vill.add(xp.group); updaters.push(xp.update)
     snow = createSnow({ track }); vill.add(snow.points)
   }
+  // 붐힐마을 데코(2026-12): 겨울·크리스마스 마을과 함께 어우러지는 물풍선 조형물·아케이드 부스·관람차·깃발·물빛 조명
+  const bhVill = buildBoomhillVillage(kit, { track }); vill.add(bhVill.group); updaters.push(bhVill.update)
   const FACE_YAW = { S: 0, E: Math.PI / 2, W: -Math.PI / 2, N: Math.PI }
   for (const b of BUILDINGS) {
     const nb = { ...b, name: { ko: tr(b.name, lang), en: b.name.en }, sub: { ko: tr(b.sub, lang), en: b.sub.en } }
@@ -284,6 +287,8 @@ export function createVillage(container, { getAvatarState, getLang = () => 'ko',
   room.visible = false
   scene.add(room)
   if (xmas) { const hx = buildHouseXmas(kit, { hx: HOUSE.half.x, hz: HOUSE.half.z, track }); room.add(hx.group); (room.userData.updaters ||= []).push(hx.update) }
+  // 집 안 붐힐마을 데코: 물풍선·아케이드 배너·포스터·물방울 (계절과 무관하게 늘 켠다)
+  { const bhRoom = buildBoomhillHouse(kit, { hx: HOUSE.half.x, hz: HOUSE.half.z, track }); room.add(bhRoom.group); (room.userData.updaters ||= []).push(bhRoom.update) }
   const roomSpots = room.children.filter((c) => c.userData.spotId)
   const colRoom = createCollectionRoom(kit, { track, getLang })
   scene.add(colRoom.group)

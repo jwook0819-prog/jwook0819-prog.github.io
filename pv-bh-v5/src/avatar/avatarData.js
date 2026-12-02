@@ -37,7 +37,41 @@ export const HAIR_COLORS = [
   { id: 'hc_chestnut', color: '#8A4E2B', name: { ko: '밤색', en: 'Chestnut' } },
   { id: 'hc_blonde', color: '#E3B85C', name: { ko: '금발', en: 'Blonde' } },
   { id: 'hc_pink', color: '#E87AA8', name: { ko: '분홍', en: 'Pink' } },
+  // 2026-12 붐힐마을 캐릭터 후드 색
+  { id: 'hc_blue', color: '#2F7BFF', name: { ko: '크아 블루', en: 'Crazy Blue' } },
+  { id: 'hc_red', color: '#FF4D5E', name: { ko: '크아 레드', en: 'Crazy Red' } },
+  { id: 'hc_mint', color: '#39E0C0', name: { ko: '민트', en: 'Mint' } },
+  { id: 'hc_sky', color: '#8FD8FF', name: { ko: '하늘', en: 'Sky' } },
+  { id: 'hc_yellow', color: '#FFD23F', name: { ko: '노랑', en: 'Yellow' } },
+  { id: 'hc_purple', color: '#9B6BFF', name: { ko: '보라', en: 'Purple' } },
 ]
+
+// ---------- 붐힐마을 캐릭터 (2026-12) ----------
+// 넥슨 붐힐마을 캐릭터 스타일의 기본 모습: 색색 후드를 쓴 몸 + 같은 색 점프수트.
+// look 이 있으면 머리 대신 후드를 쓰고, 몸 색(bodyColor)·후드 색(hairColor)·피부색(skin)을 따로 바꿀 수 있다.
+export const BODY_COLORS = [
+  { id: 'suit_blue', color: '#2F7BFF', name: { ko: '크아 블루', en: 'Crazy Blue' } },
+  { id: 'suit_red', color: '#FF4D5E', name: { ko: '크아 레드', en: 'Crazy Red' } },
+  { id: 'suit_yellow', color: '#FFC93C', name: { ko: '노랑', en: 'Yellow' } },
+  { id: 'suit_pink', color: '#FF7EB6', name: { ko: '분홍', en: 'Pink' } },
+  { id: 'suit_mint', color: '#3AD9B8', name: { ko: '민트', en: 'Mint' } },
+  { id: 'suit_navy', color: '#2B3F8F', name: { ko: '네이비', en: 'Navy' } },
+  { id: 'suit_purple', color: '#9B6BFF', name: { ko: '보라', en: 'Purple' } },
+  { id: 'suit_white', color: '#F5F9FF', name: { ko: '하양', en: 'White' } },
+]
+export const BODY_COLOR_IDS = BODY_COLORS.map((c) => c.id)
+export const BODY_COLOR_DEFAULT = 'suit_blue'
+
+export const BOOMHILL_CHARS = [
+  { id: 'dao', name: { ko: '다오', en: 'Dao' }, hood: 'hc_blue', suit: 'suit_blue', skin: 1, tag: { ko: '파란 헬멧의 리더', en: 'Blue helmet leader' } },
+  { id: 'bazzi', name: { ko: '배찌', en: 'Bazzi' }, hood: 'hc_red', suit: 'suit_red', skin: 1, tag: { ko: '빨간 후드의 장난꾸러기', en: 'Red hood trickster' } },
+  { id: 'dizni', name: { ko: '디지니', en: 'Dizni' }, hood: 'hc_yellow', suit: 'suit_yellow', skin: 1, tag: { ko: '노란 꽃밭 친구', en: 'Yellow flower friend' } },
+  { id: 'marid', name: { ko: '마리드', en: 'Marid' }, hood: 'hc_pink', suit: 'suit_pink', skin: 1, tag: { ko: '리본 가게 주인', en: 'Ribbon shop keeper' } },
+  { id: 'kephi', name: { ko: '케피', en: 'Kephi' }, hood: 'hc_yellow', suit: 'suit_yellow', skin: 2, tag: { ko: '간식 창고 지킴이', en: 'Snack depot keeper' } },
+  { id: 'uni', name: { ko: '우니', en: 'Uni' }, hood: 'hc_sky', suit: 'suit_mint', skin: 1, tag: { ko: '아기 장난감 친구', en: 'Baby toy friend' } },
+]
+export const BOOMHILL_LOOK_IDS = BOOMHILL_CHARS.map((c) => c.id)
+export const charOf = (id) => BOOMHILL_CHARS.find((c) => c.id === id) || null
 export const HAIR_COLOR_IDS = HAIR_COLORS.map((c) => c.id)
 export const HAIR_COLOR_DEFAULT = 'hc_brown'
 export const BODIES = ['m', 'f']

@@ -1,9 +1,9 @@
 // 나라 클리어 연출(전체 화면 팝업): 여권이 열리고 → 도장 쾅 → 보상 코인 → 다음 섬 해금 안내 → [계속] → 세계 지도(다음 섬이 구름을 걷고 열림).
 // 보상은 연출을 시작하는 순간 1회만 지급·저장한다. [건너뛰기]·뒤로 가기 = 보상은 그대로 두고 바로 닫기(도장은 본 것으로 기록)
-import * as store from '../storage.js?v=10'
-import { h, icon, vibrate } from '../ui/dom.js?v=10'
-import { t, pick } from '../ui/i18n.js?v=10'
-import { COUNTRIES, countryIndex, payClearReward, markStamped } from '../world.js?v=10'
+import * as store from '../storage.js?v=11'
+import { h, icon, vibrate } from '../ui/dom.js?v=11'
+import { t, pick } from '../ui/i18n.js?v=11'
+import { COUNTRIES, countryIndex, payClearReward, markStamped } from '../world.js?v=11'
 
 export function countryClearPopup(ctx) {
   return ({ country = 'korea' }) => {

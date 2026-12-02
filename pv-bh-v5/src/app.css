@@ -3461,3 +3461,91 @@ html[dir="rtl"] .side-col.side-left {
   border-color: #ff7675 !important;
   box-shadow: 0 5px 0 #a51d1e, 0 8px 15px rgba(214, 48, 49, 0.4) !important;
 }
+
+/* ===== 붐힐마을 스테이지 길 (2026-12) =====
+   세로 지도 그림(assets/boomhill/ui/stagemap-bg.png, 1024x1792)을 배경으로 깔고, 그 길 위에 1~10 노드를 앉힌다.
+   길 높이는 코드가 폭 x 1.75 로 잡는다(stagemap.js). 노드를 잇는 선은 그림의 길을 가리지 않게 가는 점선만. */
+.smap.bh-map { background: #0b356f; }
+.smap.bh-map .sm-sky { display: none; }
+.smap.bh-map .sm-scroll { padding-top: calc(64px + var(--safe-top)); background: #0b356f; }
+.smap.bh-map .sm-road {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  background-color: #0b356f;
+  background-position: center top;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 2px rgba(9, 40, 96, 0.35), 0 18px 40px rgba(6, 26, 60, 0.45);
+  border-radius: 0 0 22px 22px;
+  overflow: visible;
+}
+.smap.bh-map .sm-path { pointer-events: none; }
+.smap.bh-map .seg-outline { stroke: rgba(10, 44, 96, 0.5); stroke-width: 10; }
+.smap.bh-map .seg-fill { stroke: rgba(255, 255, 255, 0.9); stroke-width: 5; stroke-dasharray: 0.014 0.02; filter: drop-shadow(0 1px 2px rgba(9, 40, 96, 0.6)); }
+.smap.bh-map .seg-fill.done { stroke: var(--gold); }
+.smap.bh-map .node { border-width: 4px; box-shadow: 0 6px 0 rgba(9, 40, 96, 0.75), 0 10px 18px rgba(6, 26, 60, 0.45); }
+.smap.bh-map .node .n-num { font-size: 28px; }
+.smap.bh-map .node.boss .n-num { font-size: 40px; }
+.smap.bh-map .node.open { background: linear-gradient(#fff0a8, #ffb02e); }
+.smap.bh-map .node.cleared { background: linear-gradient(#c6fff2, #2ecfa6); }
+.smap.bh-map .node.locked { background: linear-gradient(#e4ecf7, #a9bcd6); }
+.smap.bh-map .n-stars { filter: drop-shadow(0 1px 2px rgba(9, 40, 96, 0.8)); }
+.smap.bh-map .n-tag { background: rgba(9, 40, 96, 0.78); color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+
+/* ===== 붐힐마을 가상 세계지도 (2026-12) =====
+   실제 지구 지도 대신 붐힐마을 지도 그림(assets/boomhill/map/boomhill-worldmap.png)을 배경으로 쓰고,
+   그 위 지역(붐힐 광장·아케이드 거리·크레이지파크·버블 항구·해적의 만)을 눌러 스테이지 길로 들어간다. */
+.pg-world.bhwm-page { background: #082f68; display: flex; flex-direction: column; overflow: hidden; }
+.pg-world.bhwm-page::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 0%, #2f7fe0 0%, #0d3f84 46%, #06224c 100%); z-index: 0; }
+.bhwm {
+  position: relative;
+  z-index: 1;
+  width: min(100%, calc((100vh - 250px) * 1.5));
+  max-width: 1080px;
+  aspect-ratio: 3 / 2;
+  margin: 6px auto 4px;
+  border-radius: 18px;
+  background-color: #0a3f86;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18), 0 14px 34px rgba(3, 18, 46, 0.55);
+  overflow: hidden;
+}
+.bhwm-logo { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; text-align: center; }
+.bhwm-logo-en { font-size: 10px; font-weight: 900; letter-spacing: 0.34em; text-indent: 0.34em; color: #cfeeff; text-shadow: 0 2px 6px rgba(4, 26, 62, 0.9); }
+.bhwm-logo-ko { font-family: var(--font-title, 'Jua', 'Malgun Gothic', sans-serif); font-size: clamp(17px, 3.6vw, 24px); color: #fff; text-shadow: 0 2px 0 #1b56b8, 0 5px 14px rgba(4, 26, 62, 0.75); }
+.bhwm-tag { position: absolute; transform: translate(-50%, -50%); padding: 3px 8px; border-radius: 999px; background: rgba(7, 34, 78, 0.55); color: #dff2ff; font-size: 9px; font-weight: 800; letter-spacing: 0.02em; pointer-events: none; white-space: nowrap; }
+.bhwm-region { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+.bhwm-region:active .bhr-pin { transform: translateY(2px) scale(0.96); }
+.bhr-pin { position: relative; display: flex; align-items: center; justify-content: center; width: clamp(34px, 8.4vw, 52px); height: clamp(34px, 8.4vw, 52px); border-radius: 50%; background: linear-gradient(180deg, #ffffff, #d8efff); border: 3px solid #fff; box-shadow: 0 5px 0 rgba(8, 38, 88, 0.7), 0 9px 18px rgba(4, 22, 54, 0.45); font-size: clamp(17px, 4.2vw, 26px); transition: transform 0.15s ease; }
+.bhr-art { line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+.bhwm-region.open .bhr-pin { background: linear-gradient(180deg, #fff8d6, #ffd35a); }
+.bhwm-region.done .bhr-pin { background: linear-gradient(180deg, #ddfff6, #5fe2c0); }
+.bhwm-region.locked .bhr-pin { background: linear-gradient(180deg, #e8eef8, #a8bcd8); }
+.bhr-lock { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: #0b2c5e; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; }
+.bhr-lock .ico { width: 11px; height: 11px; color: #ffd35a; }
+.bhr-card { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 8px 4px; border-radius: 10px; background: rgba(7, 32, 74, 0.82); border: 1.5px solid rgba(255, 255, 255, 0.35); box-shadow: 0 3px 8px rgba(4, 22, 54, 0.4); }
+.bhr-name { font-size: clamp(10px, 2.1vw, 13px); font-weight: 900; color: #fff; line-height: 1.1; white-space: nowrap; }
+.bhr-sub { display: none; font-size: 9px; color: #bfe4ff; line-height: 1.2; white-space: nowrap; }
+.bhwm-region.locked .bhr-name { color: #c8d8ee; }
+.bhr-meta { display: flex; align-items: center; gap: 3px; font-size: 9px; font-weight: 800; color: #ffe286; }
+.bhr-meta .ico { width: 9px; height: 9px; }
+.bhr-dot { width: 2px; height: 2px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); }
+@media (min-width: 560px) { .bhr-sub { display: block; } }
+.bhwm-gate { position: relative; z-index: 2; flex: none; padding: 8px 12px calc(10px + var(--safe-bottom)); background: linear-gradient(180deg, rgba(6, 28, 64, 0.2), rgba(4, 20, 48, 0.82)); }
+.bhwm-gate-head { display: flex; align-items: baseline; gap: 8px; padding: 0 2px 6px; color: #fff; }
+.bhwm-gate-head b { font-size: 12px; letter-spacing: 0.02em; }
+.bhwm-gate-head small { font-size: 10px; color: #9fd4ff; opacity: 0.9; }
+.bhwm-gate-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.bhwm-gate-row::-webkit-scrollbar { display: none; }
+.bhwm-chip { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 12px; border-radius: 13px; border: 2px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.13); color: #fff; cursor: pointer; }
+.bhwm-chip.open { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.6); }
+.bhwm-chip.done { background: rgba(63, 201, 171, 0.28); border-color: #6ff0d0; }
+.bhwm-chip.locked { opacity: 0.62; }
+.bhwm-chip.fresh { animation: bhwm-fresh 1.1s ease-in-out infinite; }
+@keyframes bhwm-fresh { 50% { box-shadow: 0 0 0 4px rgba(255, 226, 134, 0.55); } }
+.bhwm-chip.sponsor { background: rgba(255, 226, 134, 0.22); border-color: #ffe286; }
+.bhwm-chip-name { font-size: 12px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+.bhwm-chip-meta { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 800; color: #ffe286; white-space: nowrap; }
+.bhwm-chip-meta .ico { width: 9px; height: 9px; }

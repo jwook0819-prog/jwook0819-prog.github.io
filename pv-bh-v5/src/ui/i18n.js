@@ -1,11 +1,11 @@
 // 화면 문자열 표 (한국어 기본, English 는 주요 버튼·제목만). t('key', {값}) 로 가져온다.
 // 영어 표에 없는 키는 한국어로 대신 보여 준다. 언어는 저장(settings.lang)에 들어 있다.
-import * as store from '../storage.js?v=10'
-import ES from './locales/es.js?v=10'
-import JA from './locales/ja.js?v=10'
-import TW from './locales/zh-tw.js?v=10'
-import AR from './locales/ar.js?v=10'
-import PT from './locales/pt.js?v=10'
+import * as store from '../storage.js?v=11'
+import ES from './locales/es.js?v=11'
+import JA from './locales/ja.js?v=11'
+import TW from './locales/zh-tw.js?v=11'
+import AR from './locales/ar.js?v=11'
+import PT from './locales/pt.js?v=11'
 
 const KO = {
   tagline: '인형뽑기',
@@ -336,6 +336,10 @@ const KO = {
   worldNew: '해금!',
   worldLockTag: '잠김',
   worldSoonTag: '곧 열려요',
+  // 붐힐마을 가상 세계지도 (2026-12)
+  bhwmGateTitle: '다른 세계',
+  bhwmUnlocked: '새로운 세계가 열렸어요!',
+  bhRegionLocked: '{name}을(를) 클리어하면 이 구역이 열려요.',
   // ---- 나라 클리어 ----
   ccTitle: '{c} 클리어!',
   ccStamp: 'CLEARED',
@@ -389,7 +393,7 @@ const KO = {
   homeDress: '꾸미기',
   homeChar: '내 캐릭터',
   // 캐릭터 만들기 (screens/avatarmake.js, 기획서 §5-1·§5-2·§9-2)
-  mkStepOf: '{n}단계 / 4단계',
+  mkStepOf: '{n}단계 / 5단계',
   mkWelcome: '캐릭터 만들기',
   mkOfferMake: '만들기',
   mkOfferLater: '나중에',
@@ -399,6 +403,14 @@ const KO = {
   mkSkin: '피부색 선택',
   mkSkinN: '피부 색 {n}번',
   mkHair: '헤어 선택',
+  mkCharTitle: '붐힐마을 캐릭터',
+  mkCharPick: '어떤 캐릭터로 시작할까요?',
+  mkCharHint: '캐릭터를 고르면 후드·옷 색을 그 자리에서 바꿀 수 있어요. 옷은 나중에 옷장에서 입어요.',
+  mkCharCustom: '직접 만들기',
+  mkCharCustomSub: '머리 모양·색을 고르기',
+  mkLook: '후드 색',
+  mkHoodColor: '후드 색',
+  mkBodyColor: '옷 색',
   mkHairStyle: '머리 모양',
   mkHairColor: '머리 색',
   mkName: '이름 입력',
@@ -987,6 +999,9 @@ const EN = {
   worldNew: 'Unlocked!',
   worldLockTag: 'Locked',
   worldSoonTag: 'Coming soon',
+  bhwmGateTitle: 'Other worlds',
+  bhwmUnlocked: 'A new world has opened!',
+  bhRegionLocked: 'Clear {name} to open this area.',
   ccTitle: '{c} cleared!',
   ccReward: 'Country clear reward',
   ccNext: '{c} is now open!',
@@ -1035,7 +1050,7 @@ const EN = {
   cpLookSaved: 'Saved instantly',
   homeDress: 'Dress up',
   homeChar: 'My character',
-  mkStepOf: 'Step {n} of 4',
+  mkStepOf: 'Step {n} of 5',
   mkWelcome: 'Create Character',
   mkOfferMake: 'Create',
   mkOfferLater: 'Later',
@@ -1045,6 +1060,14 @@ const EN = {
   mkSkin: 'Skin Tone',
   mkSkinN: 'Skin color {n}',
   mkHair: 'Hair',
+  mkCharTitle: 'Boomhill Character',
+  mkCharPick: 'Who will you start as?',
+  mkCharHint: 'Pick a character, then change the hood and suit colors right here. Outfits go on later in the wardrobe.',
+  mkCharCustom: 'Create my own',
+  mkCharCustomSub: 'Choose hair style & color',
+  mkLook: 'Hood color',
+  mkHoodColor: 'Hood color',
+  mkBodyColor: 'Suit color',
   mkHairStyle: 'Hairstyle',
   mkHairColor: 'Hair color',
   mkName: 'Enter Name',

@@ -1,16 +1,18 @@
 // 캐릭터 만들기 화면(screens/avatarmake.js)의 단계 로직. 순수 파일(DOM·three 없음) → node 에서 그대로 시험. 기획서 §5-1·§9-2
-import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=10'
-import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES } from './avatarData.js?v=10'
+import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=11'
+import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=11'
 
-// 1 이름 · 2 성별 · 3 피부색 · 4 헤어(머리형+머리색). 환영·완성(선물) 화면 없음: 마지막 단계의 [완료]가 저장한다
-export const STEPS = ['name', 'gender', 'skin', 'hair']
+// 1 이름 · 2 성별 · 3 붐힐 캐릭터(다오·배찌…) · 4 피부색 · 5 헤어(머리형+머리색). 환영·완성(선물) 화면 없음: 마지막 단계의 [완료]가 저장한다
+// 2026-12: 붐힐마을 캐릭터 스타일을 기본으로 고를 수 있게 'char' 단계를 넣었다(직접 만들기 = look 없음).
+export const STEPS = ['name', 'gender', 'char', 'skin', 'hair']
 export const STEP_COUNT = STEPS.length
 export const STEP_NAME = 0
-export const STEP_LAST = 3
+export const STEP_CHAR = 2
+export const STEP_LAST = 4
 export const NAME_INPUT_MAX = 20 // 입력칸에서 받는 글자 수(너무 길면 "길어요"라고 알려 주기 위해 검증 한도보다 넉넉히)
 
 // 기본값이 미리 골라져 있다 → [다음]만 눌러도 끝까지 간다 (건너뛰기 버튼 없음)
-export const newMake = () => ({ step: 0, body: 'm', skin: SKIN_DEFAULT, hair: 0, hairColor: HAIR_COLOR_DEFAULT, name: '' })
+export const newMake = () => ({ step: 0, body: 'm', skin: SKIN_DEFAULT, hair: 0, hairColor: HAIR_COLOR_DEFAULT, look: '', bodyColor: BODY_COLOR_DEFAULT, name: '' })
 
 // ---------- 이름 실시간 안내 ----------
 // 입력 중 호출: { ok, name, reason(chars|long|bad|private|null), empty, count, max, msg('ok'|'empty'|'chars'|'long'|'bad') }
@@ -65,6 +67,23 @@ export function setHairColor(m, id) {
   m.hairColor = id
   return true
 }
+// 붐힐마을 캐릭터 고르기: 후드 색·옷 색·피부색을 그 캐릭터 기본값으로 맞춘다. '' = 직접 만들기(머리)
+export function setLook(m, id) {
+  if (id !== '' && !BOOMHILL_LOOK_IDS.includes(id)) return false
+  m.look = id
+  const c = BOOMHILL_CHARS.find((x) => x.id === id)
+  if (c) {
+    m.hairColor = c.hood
+    m.bodyColor = c.suit
+    m.skin = c.skin
+  }
+  return true
+}
+export function setBodyColor(m, id) {
+  if (!BODY_COLOR_IDS.includes(id)) return false
+  m.bodyColor = id
+  return true
+}
 export function setName(m, raw) {
   m.name = typeof raw === 'string' ? raw.slice(0, NAME_INPUT_MAX) : ''
 }
@@ -72,12 +91,12 @@ export function setName(m, raw) {
 // ---------- 그림 / 확정 ----------
 // 미리보기 상태(buildFromState 입력). 기본 아이템은 장착하지 않으므로 처음부터 끝까지 속옷 차림 몸(착용 없음)
 const naked = () => ({ hat: '', top: '', bottom: '', shoes: '', acc: '' })
-export const previewState = (m) => ({ body: m.body, skin: m.skin, hair: m.hair, hairColor: m.hairColor, equip: naked() })
+export const previewState = (m) => ({ body: m.body, skin: m.skin, hair: m.hair, hairColor: m.hairColor, look: m.look, bodyColor: m.bodyColor, equip: naked() })
 // 성별 단계용 남/여 한 쌍 그림 상태 (피부·머리는 기본값)
 export const pairState = (body) => previewState({ ...newMake(), body })
 
 // avatar.js finishMake 에 넘길 선택값
-export const toChoice = (m) => ({ body: m.body, skin: m.skin, hair: m.hair, hairColor: m.hairColor, name: nameStatus(m.name).name })
+export const toChoice = (m) => ({ body: m.body, skin: m.skin, hair: m.hair, hairColor: m.hairColor, look: m.look, bodyColor: m.bodyColor, name: nameStatus(m.name).name })
 export const giftIds = () => STARTER_IDS.slice()
 
 // 완료 로딩 시간(ms): 깜빡임 방지 최소 표시 / 홈 그림 만들기를 기다리는 최대

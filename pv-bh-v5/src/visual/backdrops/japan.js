@@ -1,6 +1,6 @@
 // 일본: 벚꽃이 한창인 낮의 정원 — 가레산스이 자갈 물결 + 디딤돌 + 꽃잎, 벚나무·도리이·석등롱, 멀리 후지산·오중탑
 import * as THREE from 'three'
-import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, rock, box, polar, FLOOR_Y, canvasTex, makeCanvas } from './draw.js?v=10'
+import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, rock, box, polar, FLOOR_Y, canvasTex, makeCanvas } from './draw.js?v=11'
 
 const Y0 = FLOOR_Y
 const PINK = ['#ffb7cf', '#ffcfdf', '#ff9fc0', '#ffd9e6']

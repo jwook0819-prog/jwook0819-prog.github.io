@@ -4,18 +4,18 @@
 //  위: 코인 칩 + [+] / 출석 달력 + 설정   ·   아래: [게임 시작]
 //  오른쪽 세로 = 필수 메뉴(어느 장소에서나 같은 자리): 공유 · 퀘스트 · 도감 · 상점 (위에서부터)
 //  왼쪽 세로 = 장소별 메뉴: 마을·집·컬렉션 룸으로 갈 때마다 그 장소에 맞는 버튼으로 바뀐다 (setLeft)
-import { h, icon } from '../ui/dom.js?v=10'
-import { t } from '../ui/i18n.js?v=10'
-import { createCurrencyBar } from '../ui/currency.js?v=10'
-import { hasClaimable } from '../quests.js?v=10'
-import { hasNew, hasTierClaim, canClaimSet } from '../collection.js?v=10'
-import { COUNTRIES } from '../world.js?v=10'
-import { canClaimAttendance, attendanceView } from '../attendance.js?v=10'
-import { hasNews } from '../mailbox.js?v=10'
-import { xmasAlways } from '../xmasOn.js?v=10'
-import * as store from '../storage.js?v=10'
-import { coinAdsLeft } from '../ads.js?v=10'
-import { hasCharacter, canRewardToday, SHARE_REWARD } from '../share.js?v=10'
+import { h, icon } from '../ui/dom.js?v=11'
+import { t } from '../ui/i18n.js?v=11'
+import { createCurrencyBar } from '../ui/currency.js?v=11'
+import { hasClaimable } from '../quests.js?v=11'
+import { hasNew, hasTierClaim, canClaimSet } from '../collection.js?v=11'
+import { COUNTRIES } from '../world.js?v=11'
+import { canClaimAttendance, attendanceView } from '../attendance.js?v=11'
+import { hasNews } from '../mailbox.js?v=11'
+import { xmasAlways } from '../xmasOn.js?v=11'
+import * as store from '../storage.js?v=11'
+import { coinAdsLeft } from '../ads.js?v=11'
+import { hasCharacter, canRewardToday, SHARE_REWARD } from '../share.js?v=11'
 
 export const MENU_ICONS = {
   plane: '<svg viewBox="0 0 32 32"><path d="M3.5 16.5l10.5-1.5 7-9.5a2 2 0 0 1 3.2 2L21 14.5l5.5.5a2 2 0 0 1 0 4L21 19.5l3.2 7a2 2 0 0 1-3.2 2L14 19l-10.5-1.5z" fill="#8fe3ff" stroke="#2B1E4A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9" cy="16.5" r="1.2" fill="#2B1E4A"/></svg>',

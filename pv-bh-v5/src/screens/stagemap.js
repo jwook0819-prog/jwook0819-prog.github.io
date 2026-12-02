@@ -1,13 +1,13 @@
 // 스테이지 길: 노드(나라별 스테이지 수 = 데이터 길이, 최대 20)가 지그재그 길로 이어진 세로 스크롤 화면. 없는 번호는 노드를 그리지 않는다.
 // 노드 상태: 잠김(자물쇠) / 열림(금색, 통통) / 클리어(민트 + 별 0~3). 특별(special)·보스(마지막 번호)는 크게. 열림 규칙 = 이전 스테이지 클리어(별 1개 이상)
-import * as store from '../storage.js?v=10'
-import { h, icon, starsRow } from '../ui/dom.js?v=10'
-import { t, pick } from '../ui/i18n.js?v=10'
-import { createCurrencyBar } from '../ui/currency.js?v=10'
-import { isUnlimited } from '../testMode.js?v=10'
-import { stageCount, countryName } from '../stage.js?v=10'
-import { isUnlocked, currentCountry } from '../world.js?v=10'
-import { spaceGateProgress } from '../spaceGate.js?v=10'
+import * as store from '../storage.js?v=11'
+import { h, icon, starsRow } from '../ui/dom.js?v=11'
+import { t, pick } from '../ui/i18n.js?v=11'
+import { createCurrencyBar } from '../ui/currency.js?v=11'
+import { isUnlimited } from '../testMode.js?v=11'
+import { stageCount, countryName } from '../stage.js?v=11'
+import { isUnlocked, currentCountry } from '../world.js?v=11'
+import { spaceGateProgress } from '../spaceGate.js?v=11'
 
 // 노드 가로 위치(폭 비율). 앞 9개는 기존 배치 그대로, 10~20번은 같은 지그재그를 이어 간다. 마지막 노드(보스)는 항상 중앙
 const XS = [0.3, 0.7, 0.32, 0.68, 0.5, 0.27, 0.7, 0.36, 0.5, 0.7, 0.3, 0.68, 0.34, 0.5, 0.27, 0.7, 0.32, 0.66, 0.5, 0.5]
@@ -15,6 +15,22 @@ const xRatio = (i, n) => (i === n - 1 && n > 1 ? 0.5 : XS[Math.min(i, XS.length 
 const STEP = 126 // 노드 세로 간격(px)
 const PAD_TOP = 70
 const PAD_BOTTOM = 90
+
+// 붐힐마을 세로 맵(assets/boomhill/ui/stagemap-bg.png, 1024x1792) 위에 1~10 노드를 길을 따라 앉힌다.
+// 길: 광장(위) → 놀이공원 → 리본 가게 → 간식집 → 부둣 → 해적선(아래). 값은 그림 기준 비율(left, top)
+const BH_ASPECT = 1792 / 1024
+const BH_POS = [
+  [0.500, 0.113], // 1 붐힐 광장 분수
+  [0.443, 0.199], // 2 광장 아래 길
+  [0.400, 0.281], // 3 길 돌바닥
+  [0.655, 0.331], // 4 놀이공원 아치
+  [0.300, 0.399], // 5 리본 가게 앞
+  [0.415, 0.462], // 6 길 가운데
+  [0.560, 0.526], // 7 간식집(버거)
+  [0.628, 0.606], // 8 나무 부둣
+  [0.478, 0.700], // 9 해적선 갑판
+  [0.444, 0.790], // 10 해골 동굴 (보스)
+]
 
 export function stageMapScreen(ctx) {
   // 데이터 초기화·해금권 환불 뒤에는 보고 있던 나라가 다시 잠겼을 수 있다 → 지금 열려 있는 나라로 바꾼다
@@ -38,29 +54,41 @@ export function stageMapScreen(ctx) {
     const head = h('div', { class: 'sm-head' }, back, title, rightCluster)
     const road = h('div', { class: 'sm-road' })
     const scroll = h('div', { class: 'sm-scroll' }, road)
-    const root = h('div', { class: 'smap', 'data-country': ctx.country }, h('div', { class: 'sm-sky' }), head, h('div', { class: 'sm-coin' }, cbar.el), scroll)
+    const bh = ctx.country === 'boomhill'
+    const root = h('div', { class: `smap${bh ? ' bh-map' : ''}`, 'data-country': ctx.country }, h('div', { class: 'sm-sky' }), head, h('div', { class: 'sm-coin' }, cbar.el), scroll)
     let N = stageCount(ctx.country) // 이 나라 스테이지 수 (데이터 길이). 길 높이·노드 수가 여기서 정해진다
     let H = 0
-    const setSize = () => {
+    let RW = 0 // 길 폭 (붐힐맵에서는 높이 = 폭 x 그림 비율)
+    const setSize = (W) => {
       N = stageCount(ctx.country)
-      H = PAD_TOP + (N - 1) * STEP + PAD_BOTTOM
+      if (W) RW = W
+      if (bh) {
+        H = Math.round((RW || road.clientWidth || scroll.clientWidth || 390) * BH_ASPECT)
+      } else {
+        H = PAD_TOP + (N - 1) * STEP + PAD_BOTTOM
+      }
       road.style.height = `${H}px`
     }
     setSize()
+    // 배경 그림은 문서 기준 상대 경로로 넣는다 (개발 서버·정적 프리뷰 둘 다 같은 경로)
+    if (bh) road.style.backgroundImage = "url('./assets/boomhill/ui/stagemap-bg.png')"
 
     let nodes = []
-    const pos = (i, W) => ({ x: Math.round(xRatio(i, N) * W), y: H - PAD_BOTTOM - i * STEP })
+    const pos = (i, W) => (bh
+      ? { x: Math.round((BH_POS[Math.min(i, BH_POS.length - 1)][0]) * W), y: Math.round((BH_POS[Math.min(i, BH_POS.length - 1)][1]) * H) }
+      : { x: Math.round(xRatio(i, N) * W), y: H - PAD_BOTTOM - i * STEP })
 
     function render(unlockingNo = 0) {
-      setSize()
-      const W = road.clientWidth || scroll.clientWidth || 390
+      const W0 = road.clientWidth || scroll.clientWidth || 390
+      setSize(W0)
+      const W = W0
       const stars = store.get().progress[ctx.country].stars
       const open = (i) => isUnlimited() || i === 0 || stars[i - 1] > 0 // 테스트 빌드: 전 스테이지 열림
       road.replaceChildren()
 
-      // 배경 장식: 달과 구름 (나라 테마 색은 아래에서 하늘에 입힌다)
+      // 배경 장식: 달과 구름 (붐힐맵은 그림이 배경이라 장식을 뺀다)
       root.dataset.country = ctx.country
-      road.append(h('div', { class: 'deco moon' }), h('div', { class: 'deco cloud c1' }), h('div', { class: 'deco cloud c2' }), h('div', { class: 'deco cloud c3' }), h('div', { class: 'deco hill h1' }), h('div', { class: 'deco hill h2' }))
+      if (!bh) road.append(h('div', { class: 'deco moon' }), h('div', { class: 'deco cloud c1' }), h('div', { class: 'deco cloud c2' }), h('div', { class: 'deco cloud c3' }), h('div', { class: 'deco hill h1' }), h('div', { class: 'deco hill h2' }))
 
       // 길: 먼저 바깥 테두리 전부, 그 위에 안쪽 색 (이음새가 깔끔하게)
       const NS = 'http://www.w3.org/2000/svg'

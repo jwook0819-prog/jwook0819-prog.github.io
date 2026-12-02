@@ -2,9 +2,9 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { PRODUCT_TYPES } from '../products.js?v=10'
-import { createDollGroup, getDollModel } from '../visual/productVisual.js?v=10'
-import { GRID, MAX_H, MAX_BLOCKS, BLOCKS, key, parseKey, placeBlock, placeDoll, removeAt, rotateDoll, nextFreeY } from './studioModel.js?v=10'
+import { PRODUCT_TYPES } from '../products.js?v=11'
+import { createDollGroup, getDollModel } from '../visual/productVisual.js?v=11'
+import { GRID, MAX_H, MAX_BLOCKS, BLOCKS, key, parseKey, placeBlock, placeDoll, removeAt, rotateDoll, nextFreeY } from './studioModel.js?v=11'
 
 const HALF = GRID / 2
 const cellPos = (x, y, z) => new THREE.Vector3(x - HALF + 0.5, y, z - HALF + 0.5) // 칸 아래면 중심(바닥 기준)

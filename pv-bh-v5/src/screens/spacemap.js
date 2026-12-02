@@ -2,13 +2,13 @@
 // 2026-11-15 대대적 개편: 기존 월드맵(world.js) 의 디자인 밀도(섬별 상징 SVG·대표 인형 배지·별무리 배경)를 참고해
 // 전 행성이 똑같은 노란 점이던 초안을 걷어내고, 행성마다 다른 SVG 외형 + 대표 인형 미니 배지를 그린다.
 // 각도(angleDeg, stages/space.js)로 실제 궤도 위 위치를 잡아 방사형으로 퍼지게 한다(세로로만 쌓이던 문제 해소).
-import { h, icon } from '../ui/dom.js?v=10'
-import { t, pick } from '../ui/i18n.js?v=10'
-import { pageHead } from '../ui/page.js?v=10'
-import { SPACE_PLANETS, SPACE_PLANET_IDS, spaceIsCleared } from '../stages/space.js?v=10'
-import * as store from '../storage.js?v=10'
-import { SPACE_ROUTES } from '../spaceRoutes.js?v=10'
-import { routePoints, segCtrl, routeCtrls, bez3 as bez, bez3Tan as bezTan, curveLen, easeInOut } from '../spaceRouteMath.js?v=10'
+import { h, icon } from '../ui/dom.js?v=11'
+import { t, pick } from '../ui/i18n.js?v=11'
+import { pageHead } from '../ui/page.js?v=11'
+import { SPACE_PLANETS, SPACE_PLANET_IDS, spaceIsCleared } from '../stages/space.js?v=11'
+import * as store from '../storage.js?v=11'
+import { SPACE_ROUTES } from '../spaceRoutes.js?v=11'
+import { routePoints, segCtrl, routeCtrls, bez3 as bez, bez3Tan as bezTan, curveLen, easeInOut } from '../spaceRouteMath.js?v=11'
 
 // 잠긴 행성(천왕성 등): 이번 범위 밖, 자리만 보여 "앞으로 갈 곳이 더 있다"는 기대를 준다
 // 2026-11-15: 목성이 정식 행성으로 편입되면서 다음 잠긴 자리를 천왕성으로 교체했다.

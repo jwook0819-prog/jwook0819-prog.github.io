@@ -355,7 +355,7 @@ export default {
   homeDress: '打扮',
   homeChar: '我的角色',
   // 캐릭터 만들기
-  mkStepOf: '第 {n} 步 / 4',
+  mkStepOf: '第 {n} 步 / 5',
   mkWelcome: '建立角色',
   mkOfferMake: '建立',
   mkOfferLater: '稍後',

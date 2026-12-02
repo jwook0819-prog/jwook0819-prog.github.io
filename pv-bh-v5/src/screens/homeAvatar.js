@@ -1,12 +1,12 @@
 // 홈의 내 캐릭터 (AVATAR_ON 이고 만들기를 끝냈을 때만 보인다. 만들기 전엔 [캐릭터 만들기] 버튼만). 기획서 §5-3.
 // 그림은 visual/avatarSnap.js 가 유휴 시간에 찍는다(홈은 추가 GPU 0). 그림이 없거나 컨텍스트가 끊기면 이모지 얼굴로 대신한다.
-import { h } from '../ui/dom.js?v=10'
-import { t, getLang } from '../ui/i18n.js?v=10'
-import * as store from '../storage.js?v=10'
-import { AVATAR_ON } from '../config.js?v=10'
-import { displayName } from '../avatar/avatar.js?v=10'
-import { lookKey } from '../avatar/avatarLook.js?v=10'
-import { sfx } from '../audio.js?v=10'
+import { h } from '../ui/dom.js?v=11'
+import { t, getLang } from '../ui/i18n.js?v=11'
+import * as store from '../storage.js?v=11'
+import { AVATAR_ON } from '../config.js?v=11'
+import { displayName } from '../avatar/avatar.js?v=11'
+import { lookKey } from '../avatar/avatarLook.js?v=11'
+import { sfx } from '../audio.js?v=11'
 
 // 귀여운 곰돌이 인형 실루엣 폴백 (유령 같은 백색 마네킹을 걷어내고 귀여운 곰돌이 인형 형태로 안전 대체)
 const HC_PH_SVG = `<svg viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="hcPhG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE4C4"/><stop offset="100%" stop-color="#F4A460"/></linearGradient></defs><ellipse cx="32" cy="76" rx="16" ry="3.4" fill="rgba(43,30,74,.14)"/><circle cx="19" cy="18" r="7" fill="#F4A460" stroke="#4A3B69" stroke-width="2"/><circle cx="45" cy="18" r="7" fill="#F4A460" stroke="#4A3B69" stroke-width="2"/><circle cx="19" cy="18" r="3.5" fill="#FFE4C4"/><circle cx="45" cy="18" r="3.5" fill="#FFE4C4"/><circle cx="32" cy="29" r="16" fill="url(#hcPhG)" stroke="#4A3B69" stroke-width="2"/><path d="M16 74c0-14 6-23 16-23s16 9 16 23z" fill="url(#hcPhG)" stroke="#4A3B69" stroke-width="2"/><circle cx="26" cy="27" r="2.2" fill="#4A3B69"/><circle cx="38" cy="27" r="2.2" fill="#4A3B69"/><ellipse cx="32" cy="33" rx="4.5" ry="3" fill="#FFE4C4"/><ellipse cx="32" cy="32" rx="2" ry="1.2" fill="#4A3B69"/><path d="M30 34q2 1.5 4 0" fill="none" stroke="#4A3B69" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="31" r="2.5" fill="#FF8DA1" opacity=".6"/><circle cx="43" cy="31" r="2.5" fill="#FF8DA1" opacity=".6"/></svg>`
@@ -94,7 +94,7 @@ export function createHomeAvatar(ctx, stage) {
       if (key === curKey && (frames || img.hidden === false)) return
       curKey = key
       const snapshot = JSON.parse(JSON.stringify(a))
-      import('../visual/avatarSnap.js?v=10')
+      import('../visual/avatarSnap.js?v=11')
         .then(({ sharedSnap }) => {
           if (dead) return
           const snap = sharedSnap(() => ctx.avatarView())

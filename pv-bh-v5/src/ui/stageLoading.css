@@ -35,9 +35,15 @@
 @media (prefers-reduced-motion: reduce) { .sl-claw, .sl-claw i, .sl-claw b, .sl-doll, .sl-cloud, .sl-bar i { animation: none; } }
 
 /* 나라별 그림 모드: 그림이 화면을 채우고(위쪽 로고 보이게 아래에서 잘림), 제목·막대·팁은 맨 아래에 모은다 */
-.sl.art { justify-content: flex-end; gap: 10px; padding-bottom: calc(34px + env(safe-area-inset-bottom)); background: #2b1e4a var(--sl-art) center center / cover no-repeat; }
+.sl.art { justify-content: flex-end; gap: 10px; padding: 0 20px calc(34px + env(safe-area-inset-bottom)); background: #2b1e4a var(--sl-art) center center / cover no-repeat; }
 @media (min-aspect-ratio: 1/1) { .sl.art { background-size: auto 100%; } } /* 가로 화면: 세로로 꽉 채우고 양옆은 남색 */
-.sl.art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(33,20,72,0) 52%, rgba(33,20,72,.55) 78%, rgba(33,20,72,.9) 100%); }
+.sl.art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,34,86,0) 46%, rgba(6,34,86,.42) 72%, rgba(6,34,86,.82) 100%); }
 .sl.art .sl-cloud, .sl.art .sl-machine { display: none; }
-.sl.art .sl-bar { border-color: #2b1e4a; background: rgba(43,30,74,.6); }
-.sl.art .sl-sub { color: #fff; background: rgba(43,30,74,.55); }
+.sl.art .sl-bar { border-color: rgba(255,255,255,.9); background: rgba(9,40,96,.45); height: 12px; }
+.sl.art .sl-sub { color: #eaf6ff; background: rgba(10,42,98,.5); border: 1px solid rgba(255,255,255,.35); }
+/* 붐힐마을 로고: 그림 위쪽 하늘에 앉는다 (제목·막대와 겹치지 않게 absolute) */
+.sl-brand { position: absolute; top: calc(24px + env(safe-area-inset-top, 0px)); left: 0; right: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.sl-brand-en { font-size: 10px; font-weight: 900; letter-spacing: .4em; text-indent: .4em; color: #bfeaff; text-shadow: 0 2px 8px rgba(6,34,84,.75); }
+.sl-brand-tag { padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.9); color: #1b56b8; font-size: 11px; font-weight: 900; box-shadow: 0 3px 0 rgba(14,62,140,.32); }
+.sl.art .sl-title { font-size: 26px; color: #fff; text-shadow: 0 3px 0 #1b56b8, 0 6px 16px rgba(4,26,66,.6); letter-spacing: .02em; }
+.sl.art .sl-bar i { background: linear-gradient(90deg, #57e6ff, #7bb6ff 60%, #fff); box-shadow: 0 0 12px rgba(110,220,255,.9); }
