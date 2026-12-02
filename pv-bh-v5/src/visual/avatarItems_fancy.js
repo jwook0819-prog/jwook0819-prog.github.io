@@ -6,8 +6,8 @@
 //   - 금속/발광(왕관·단추·별·보석)은 가벼운 공용 재질 2개(GOLD, GEM) — 추가 광원·텍스처·셰이더 없음.
 import * as THREE from 'three'
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
-import { avatarMaterials } from './avatarBody.js?v=5'
-import { itemKit, SHAPES, ellZ, triCount } from './avatarItemKit.js?v=5'
+import { avatarMaterials } from './avatarBody.js?v=6'
+import { itemKit, SHAPES, ellZ, triCount } from './avatarItemKit.js?v=6'
 
 // ---------- 공용 (basic 과 같은 방식) ----------
 const SIDES = [[1, 'L'], [-1, 'R']]

@@ -1,19 +1,19 @@
 // 설정 팝업: 그래픽(높음/낮음) · 언어(한국어/English) · 진동 · 데이터 초기화(확인) · 버전
-import * as store from '../storage.js?v=5'
-import { h, vibrate } from '../ui/dom.js?v=5'
-import { t, getLang, setLang, LANGS } from '../ui/i18n.js?v=5'
-import { refresh as refreshAudio, sfx, setAudioMode, audioDebugLine } from '../audio.js?v=5'
-import { isIOSDevice, getAudioMode, nextAudioMode, AUDIO_MODES } from '../audioPlan.js?v=5' // 시험용
-import { popupShell } from '../ui/popup.js?v=5'
-import { requestReplay } from '../tutorial.js?v=5'
-import { isAdult, personalizedOn, setPersonalized } from '../age.js?v=5'
-import { refreshAdPersonalization } from '../ads.js?v=5'
-import { NOTICE_URL, SUPPORT_URL, HOME_URL } from '../supportConfig.js?v=5'
-import { registerContactScreens } from './contact.js?v=5'
-import { registerRefundScreens } from './refund.js?v=5'
-import { SERVER_ON } from '../server/config.js?v=5'
-import { IS_TESTING } from '../adConfig.js?v=5'
-import { getUid } from '../server/auth.js?v=5'
+import * as store from '../storage.js?v=6'
+import { h, vibrate } from '../ui/dom.js?v=6'
+import { t, getLang, setLang, LANGS } from '../ui/i18n.js?v=6'
+import { refresh as refreshAudio, sfx, setAudioMode, audioDebugLine } from '../audio.js?v=6'
+import { isIOSDevice, getAudioMode, nextAudioMode, AUDIO_MODES } from '../audioPlan.js?v=6' // 시험용
+import { popupShell } from '../ui/popup.js?v=6'
+import { requestReplay } from '../tutorial.js?v=6'
+import { isAdult, personalizedOn, setPersonalized } from '../age.js?v=6'
+import { refreshAdPersonalization } from '../ads.js?v=6'
+import { NOTICE_URL, SUPPORT_URL, HOME_URL } from '../supportConfig.js?v=6'
+import { registerContactScreens } from './contact.js?v=6'
+import { registerRefundScreens } from './refund.js?v=6'
+import { SERVER_ON } from '../server/config.js?v=6'
+import { IS_TESTING } from '../adConfig.js?v=6'
+import { getUid } from '../server/auth.js?v=6'
 
 export function settingsPopup(ctx) {
   registerContactScreens(ctx) // 문의하기 안쪽 화면(문의·회사 정보·오픈소스 라이선스) 등록 (한 번만)

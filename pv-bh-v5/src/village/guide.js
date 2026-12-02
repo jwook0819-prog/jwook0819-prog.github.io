@@ -1,9 +1,9 @@
 // 처음 가는 곳마다 한 번 뜨는 차근차근 안내(튜토리얼). 위쪽 카드 한 장 + [다음] / [건너뛰기].
 // 단계마다: 3D 화살표 [나] · 목적지 불빛(beacon) · 화면 요소 반짝임(glow 선택자)을 같이 켤 수 있다.
 // 본 것은 저장해 다시 안 뜬다. [?] 버튼으로 언제든 다시 볼 수 있다(force).
-import { h } from '../ui/dom.js?v=5'
-import * as store from '../storage.js?v=5'
-import { GUIDES } from './guideData.js?v=5'
+import { h } from '../ui/dom.js?v=6'
+import * as store from '../storage.js?v=6'
+import { GUIDES } from './guideData.js?v=6'
 
 const KEY = 'guideSeen'
 const seenMap = () => { const v = store.loadValue(KEY, {}); return v && typeof v === 'object' ? v : {} }

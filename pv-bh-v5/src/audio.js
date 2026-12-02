@@ -3,8 +3,8 @@
 //  - 효과음: 버튼 탭 · 코인 투입 · 집게 이동(작은 모터음, 움직이는 동안만) · 하강 · 닫힘 · 상승 · 획득 · 클리어
 //  - iOS Safari 는 첫 터치 뒤에야 소리를 낼 수 있어서, 첫 사용자 입력 때 AudioContext 를 만들고 resume 한다
 //  - 설정(settings.music / settings.sfx)은 저장에 있고, 바꾼 뒤 refresh() 를 부른다
-import * as store from './storage.js?v=5'
-import { planAudioSession, getAudioMode, saveAudioMode } from './audioPlan.js?v=5'
+import * as store from './storage.js?v=6'
+import { planAudioSession, getAudioMode, saveAudioMode } from './audioPlan.js?v=6'
 
 let ctx = null
 let master = null

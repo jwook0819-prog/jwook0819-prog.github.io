@@ -1,8 +1,8 @@
 // 상점 캐릭터 탭의 목록·카드 상태·미리보기·구매 로직 (순수 파일: DOM·three 없음 → node 에서 그대로 시험). 기획서 §5-4
 //  - 목록은 부위(slot)·등급(grade) 필터로 거른다. 카드는 보유/착용/구매 가능 상태만 있다.
 //  - 팝업의 3D 미리보기는 '그 아이템을 입은 내 캐릭터' 임시 복사본(previewWith)이며 저장하지 않는다.
-import { SLOTS, GRADES, CATALOG, itemOf } from './avatarData.js?v=5'
-import { equipItem, buyItem, planBuyItem, ensure, defaultAvatar } from './avatar.js?v=5'
+import { SLOTS, GRADES, CATALOG, itemOf } from './avatarData.js?v=6'
+import { equipItem, buyItem, planBuyItem, ensure, defaultAvatar } from './avatar.js?v=6'
 
 // 화면에 그릴 캐릭터: 만들기 전(또는 저장에 없음)이면 기본 몸(m)·속옷 차림. 저장은 건드리지 않는다
 export function viewAvatar(a) {

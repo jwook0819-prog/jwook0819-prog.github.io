@@ -3,19 +3,19 @@
 //  - 외형: 머리 모양·머리 색·피부색(무료, 바로 저장)
 //  - 집게: 가진 단계 중 골라 쓰기(s.clawUse), 전설을 쓰면 3발/4발(s.clawFingers). 못 가진 단계는 잠김 + [상점에서 업그레이드]
 // 캐릭터를 아직 안 만들었으면 아이템·외형 탭에는 [캐릭터 만들기] 안내만 보인다(만들기는 여기와 홈에서만). 그림은 visual/avatarSnap.js 의 공용 렌더러 API(sharedSnap)를 그대로 쓴다.
-import { h, icon } from '../ui/dom.js?v=5'
-import { t, pick } from '../ui/i18n.js?v=5'
-import { pageHead } from '../ui/page.js?v=5'
-import * as store from '../storage.js?v=5'
-import { clawArt } from '../ui/clawArt.js?v=5'
-import { displayName, changeLook } from '../avatar/avatar.js?v=5'
-import { SLOTS, GRADE_NAME, HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, STARTER_SET, NAME_DEFAULT } from '../avatar/avatarData.js?v=5'
-import { lookKey } from '../avatar/avatarLook.js?v=5'
-import { CLAW_TIERS, tierOf, useTier, setUse, canChooseFingers, clampFingers, fingersOf } from '../clawUpgrade.js?v=5'
-import { getLang } from '../ui/i18n.js?v=5'
-import { itemsFor, toggleWear } from '../avatar/charpageLogic.js?v=5'
-import * as F from '../avatar/makeFlow.js?v=5'
-import { popupShell } from '../ui/popup.js?v=5'
+import { h, icon } from '../ui/dom.js?v=6'
+import { t, pick } from '../ui/i18n.js?v=6'
+import { pageHead } from '../ui/page.js?v=6'
+import * as store from '../storage.js?v=6'
+import { clawArt } from '../ui/clawArt.js?v=6'
+import { displayName, changeLook } from '../avatar/avatar.js?v=6'
+import { SLOTS, GRADE_NAME, HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, STARTER_SET, NAME_DEFAULT } from '../avatar/avatarData.js?v=6'
+import { lookKey } from '../avatar/avatarLook.js?v=6'
+import { CLAW_TIERS, tierOf, useTier, setUse, canChooseFingers, clampFingers, fingersOf } from '../clawUpgrade.js?v=6'
+import { getLang } from '../ui/i18n.js?v=6'
+import { itemsFor, toggleWear } from '../avatar/charpageLogic.js?v=6'
+import * as F from '../avatar/makeFlow.js?v=6'
+import { popupShell } from '../ui/popup.js?v=6'
 
 const SLOT_EMOJI = { hat: '🧢', top: '👕', bottom: '👖', shoes: '👟', acc: '🎒' }
 const HERO = 300 // 큰 그림 가로 px

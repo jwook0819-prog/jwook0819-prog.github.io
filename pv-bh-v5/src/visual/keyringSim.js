@@ -6,7 +6,7 @@
 //  · 비용: 정지한 인형(앵커 안 움직이고 체인도 멈춤)은 시뮬레이션을 건너뛴다. 구슬·줄·링은 종류별 InstancedMesh 4개
 //  · 정적 렌더(썸네일·도감)는 makeStaticKeyring 이 모델의 정지(늘어진) 자세 그대로 그린다
 import * as THREE from 'three'
-import { BIN, EXIT_SIZE } from '../config.js?v=5'
+import { BIN, EXIT_SIZE } from '../config.js?v=6'
 
 const GRAV = 12 // 월드 단위/s² (인형 키 ≈ 0.7~1 에 맞춰 약간 가볍게 → 달랑달랑 주기 ≈ 0.8초)
 const DAMP_PER_SEC = 0.2 // 1초 뒤 속도 20% 만 남는다 (≈ 1~2초 흔들리다 멈춤)

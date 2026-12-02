@@ -3,29 +3,29 @@
 //    퀘스트·출석·공유·설정·코인 진입점을 이 화면이 맡는다.
 //  - 건물에 들어가면 기존 화면(도감·시작·상점)을 열고, 내 집은 집 안으로 들어간다(옷장→캐릭터 화면, 문→마을). 전시 공방은 신규 화면.
 // 결제·지갑·광고 모듈은 쓰지 않는다(코인 칩은 읽기 전용 표시).
-import { h } from '../ui/dom.js?v=5'
-import { pageHead } from '../ui/page.js?v=5'
-import { getLang } from '../ui/i18n.js?v=5'
-import * as store from '../storage.js?v=5'
-import { xmasOn, xmasAlways } from '../xmasOn.js?v=5'
-import { hasNews } from '../mailbox.js?v=5'
-import { runWithStageLoading, setLoadingCountry } from '../ui/stageLoading.js?v=5'
-import { setFileBgm } from '../audio.js?v=5'
-import { XMAS_BGM } from '../village/theme.js?v=5'
-import { MENU_ICONS } from './homeChrome.js?v=5'
-import { createHomeChrome } from './homeChrome.js?v=5'
-import { BUILDINGS, tr } from '../village/layout.js?v=5'
-import * as C from '../collection.js?v=5'
-import { COUNTRIES } from '../world.js?v=5'
-import { SPACE_PLANETS, SPACE_PLANET_IDS } from '../stages/space.js?v=5'
-import { getSupport } from '../iap.js?v=5'
-import { PRODUCT_TYPES } from '../products.js?v=5'
-import { pick } from '../ui/i18n.js?v=5'
-import { sanitizeYard, toggleYard } from '../village/yardModel.js?v=5'
-import { createVillage } from '../village/village3d.js?v=5'
-import { createMinimap } from '../village/minimap.js?v=5'
-import { createGuide, guideSeen } from '../village/guide.js?v=5'
-import { runHomeDuties, watchHomeSync, needsCharacterFirst } from './home.js?v=5'
+import { h } from '../ui/dom.js?v=6'
+import { pageHead } from '../ui/page.js?v=6'
+import { getLang } from '../ui/i18n.js?v=6'
+import * as store from '../storage.js?v=6'
+import { xmasOn, xmasAlways } from '../xmasOn.js?v=6'
+import { hasNews } from '../mailbox.js?v=6'
+import { runWithStageLoading, setLoadingCountry } from '../ui/stageLoading.js?v=6'
+import { setFileBgm } from '../audio.js?v=6'
+import { XMAS_BGM } from '../village/theme.js?v=6'
+import { MENU_ICONS } from './homeChrome.js?v=6'
+import { createHomeChrome } from './homeChrome.js?v=6'
+import { BUILDINGS, tr } from '../village/layout.js?v=6'
+import * as C from '../collection.js?v=6'
+import { COUNTRIES } from '../world.js?v=6'
+import { SPACE_PLANETS, SPACE_PLANET_IDS } from '../stages/space.js?v=6'
+import { getSupport } from '../iap.js?v=6'
+import { PRODUCT_TYPES } from '../products.js?v=6'
+import { pick } from '../ui/i18n.js?v=6'
+import { sanitizeYard, toggleYard } from '../village/yardModel.js?v=6'
+import { createVillage } from '../village/village3d.js?v=6'
+import { createMinimap } from '../village/minimap.js?v=6'
+import { createGuide, guideSeen } from '../village/guide.js?v=6'
+import { runHomeDuties, watchHomeSync, needsCharacterFirst } from './home.js?v=6'
 
 const L = {
   ko: { title: '마을', enter: '들어가기', hintVillage: '화면을 탭하면 이동 · 문에 다가가면 바로 입장 · 분수에서 인형 소환 ⛲', hintHouse: '옷장에서 옷 꾸미기 · 집게 보관함에서 집게 고르기 · 문으로 나가면 마을', hintCollection: '부스 앞(통로 가장자리)에서 도감·보상 · 같은 인형을 모을수록 더 빛나요', demo: '데모', map: '마을 지도', help: '도움말',
@@ -38,7 +38,7 @@ const L = {
 const T = (k) => (L[getLang()] || L.ko)[k] || L.ko[k]
 
 // 컬렉션 룸에 보여 줄 전시대 목록: 나라 전부 + (우주 히든을 열었다면) 행성. 칸마다 모은 개수, 받을 보상이 있는지
-const FLAG = { korea: '🇰🇷', japan: '🇯🇵', france: '🇫🇷', usa: '🇺🇸', brazil: '🇧🇷', australia: '🇦🇺', newzealand: '🇳🇿', canada: '🇨🇦', moon: '🌙', mars: '🔴', jupiter: '🟠', saturn: '🪐' }
+const FLAG = { boomhill: '🫧', korea: '🇰🇷', japan: '🇯🇵', france: '🇫🇷', usa: '🇺🇸', brazil: '🇧🇷', australia: '🇦🇺', newzealand: '🇳🇿', canada: '🇨🇦', moon: '🌙', mars: '🔴', jupiter: '🟠', saturn: '🪐' }
 const PLANET_THEME = { moon: ['#e6e9f2', '#8d93ab'], mars: ['#ffd2c0', '#d9653b'], jupiter: ['#ffe3b8', '#d9983f'], saturn: ['#f6e7b8', '#c9a24a'] }
 export function collectionView() {
   const stand = (id, name, theme, space) => {

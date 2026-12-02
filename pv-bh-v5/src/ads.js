@@ -1,20 +1,20 @@
 // 광고(AdMob) 연결: 초기화(UMP 동의 포함) · 보상형(코인 받기) · 전면(스테이지 종료 N회마다) · 선택적 배너.
 // 광고 ID·정책 수치는 adConfig.js. 네이티브 앱이 아니면(PC·아이폰 Safari 테스트) 가짜 팝업으로 모킹해서 흐름이 깨지지 않게 한다.
 // 규칙: 보상은 광고를 끝까지 봤을 때만. 로드/표시 실패 시 보상 없음. 하루 상한은 기기 현지 날짜 기준 (docs/MONETIZATION.md).
-import * as store from './storage.js?v=5'
-import { gameDay } from './clock.js?v=5'
-import { onEvent as weeklyEvent } from './weekly.js?v=5'
-import { AD_IDS, AD_POLICY, IS_TESTING, TEST_DEVICES } from './adConfig.js?v=5'
-import { hasRemoveAds } from './iap.js?v=5'
-import { countClear, interDue } from './adRules.js?v=5'
-import { ageReady, npaNow } from './age.js?v=5'
-import { SERVER_ON } from './server/config.js?v=5'
-import * as api from './server/api.js?v=5'
-import { srv } from './server/state.js?v=5'
-import { initServer, applyClaim } from './server/sync.js?v=5'
-import { applyWalletExtras, srvAdsLeft } from './server/entitlements.js?v=5'
-import { getUid, getIdToken } from './server/auth.js?v=5'
-import { noteAdSkipped } from './usageStore.js?v=5'
+import * as store from './storage.js?v=6'
+import { gameDay } from './clock.js?v=6'
+import { onEvent as weeklyEvent } from './weekly.js?v=6'
+import { AD_IDS, AD_POLICY, IS_TESTING, TEST_DEVICES } from './adConfig.js?v=6'
+import { hasRemoveAds } from './iap.js?v=6'
+import { countClear, interDue } from './adRules.js?v=6'
+import { ageReady, npaNow } from './age.js?v=6'
+import { SERVER_ON } from './server/config.js?v=6'
+import * as api from './server/api.js?v=6'
+import { srv } from './server/state.js?v=6'
+import { initServer, applyClaim } from './server/sync.js?v=6'
+import { applyWalletExtras, srvAdsLeft } from './server/entitlements.js?v=6'
+import { getUid, getIdToken } from './server/auth.js?v=6'
+import { noteAdSkipped } from './usageStore.js?v=6'
 
 // 서버 모드(SERVER_ON): 코인 받기 광고의 지급·일일 상한은 서버가 정한다.
 //  - 보상형 광고 요청에 ssv:{userId:uid, customData:'coin'} 를 실어 AdMob 이 서버(admobSsv)에 서명된 콜백을 보내게 한다. 서버가 검증 후 코인을 지급한다.
