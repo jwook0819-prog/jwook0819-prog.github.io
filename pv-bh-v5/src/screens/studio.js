@@ -8,6 +8,7 @@ import { createStudio } from '../village/studio3d.js?v=8'
 import { BLOCKS, load, save, createEmpty, score, blockCount, dollCount, GRID, MAX_H } from '../village/studioModel.js?v=8'
 import { effectiveOwned, demoAll } from '../village/demoOwn.js?v=8'
 
+
 const L = {
   ko: { title: '전시 공방', build: '🧱 쌓기', doll: '🧸 인형', erase: '🧹 지우기', rotate: '🔄 돌리기', photo: '📷', reset: '🗑', resetSure: '정말?', score: '전시 점수', blocks: '블록', dolls: '인형',
     empty: '아직 인형이 없어요. 인형뽑기방에서 인형을 모아 오세요!', eraseHint: '지울 블록이나 인형을 눌러요 (위에 쌓인 것도 함께 무너져요)', rotateHint: '인형을 눌러 90°씩 돌려요', hint: '끌어서 돌리고 · 모아서 확대 · 눌러서 놓기', saved: '사진을 저장했어요', demoAll: '데모: 모든 인형 3개씩' },

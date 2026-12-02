@@ -27,6 +27,7 @@ import { createMinimap } from '../village/minimap.js?v=8'
 import { createGuide, guideSeen } from '../village/guide.js?v=8'
 import { runHomeDuties, watchHomeSync, needsCharacterFirst } from './home.js?v=8'
 
+
 const L = {
   ko: { title: '마을', enter: '들어가기', hintVillage: '화면을 탭하면 이동 · 문에 다가가면 바로 입장 · 분수에서 인형 소환 ⛲', hintHouse: '옷장에서 옷 꾸미기 · 집게 보관함에서 집게 고르기 · 문으로 나가면 마을', hintCollection: '부스 앞(통로 가장자리)에서 도감·보상 · 같은 인형을 모을수록 더 빛나요', demo: '데모', map: '마을 지도', help: '도움말',
     mArcade: '인형뽑기', mColl: '컬렉션', mAtelier: '공방', mHome: '내 집', mSummon: '소환', mGo: '이동', mIsle: '비밀의 섬', mWardrobe: '옷장', mClaw: '집게', mExit: '나가기', mReward: '보상',
