@@ -6,10 +6,15 @@
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
-    "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/+esm"
+    "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/+esm",
+    "@capacitor/app": "data:text/javascript,export const App = { addListener: () => ({ remove: () => {} }) };",
+    "@capacitor/core": "data:text/javascript,export const Capacitor = { isNativePlatform: () => false }; export const CapacitorHttp = { get: () => Promise.reject() };",
+    "@revenuecat/purchases-capacitor": "data:text/javascript,export const Purchases = {};",
+    "@capacitor-community/admob": "data:text/javascript,export const AdMob = {};"
   }
 }
 </script>
+
 
 <link rel="stylesheet" href="./src/style.css">
 <link rel="stylesheet" href="./src/app.css">
