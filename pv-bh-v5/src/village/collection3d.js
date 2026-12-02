@@ -2,12 +2,12 @@
 // 방 구조(좌표·충돌)는 layout.js 의 COLLECTION, 빛 단계는 collectionGlow.js. 이 파일은 그리기만 한다.
 // view = [{ id, name:{ko,en}, theme:[밝은색, 진한색], items:[{ id, count }], claim(받을 보상 있음), space }], anyClaim 은 호출 쪽이 넘긴다.
 import * as THREE from 'three'
-import { createDollGroup, getDollModel } from '../visual/productVisual.js?v=25'
-import { PRODUCT_TYPES, productDiameter } from '../products.js?v=25'
-import { COLLECTION, BOOTH_W as STAND_W, BOOTH_D as STAND_D, AISLE } from './layout.js?v=25'
-import { buildDoorway } from './buildings3d.js?v=25'
-import { glowLook, glowLevel } from './collectionGlow.js?v=25'
-import { makeLabelSprite, makeSignTexture, SIGN_FONT, fontsReady } from './labels.js?v=25'
+import { createDollGroup, getDollModel } from '../visual/productVisual.js?v=26'
+import { PRODUCT_TYPES, productDiameter } from '../products.js?v=26'
+import { COLLECTION, BOOTH_W as STAND_W, BOOTH_D as STAND_D, AISLE } from './layout.js?v=26'
+import { buildDoorway } from './buildings3d.js?v=26'
+import { glowLook, glowLevel } from './collectionGlow.js?v=26'
+import { makeLabelSprite, makeSignTexture, SIGN_FONT, fontsReady } from './labels.js?v=26'
 
 const FUR_DOLL_BUDGET = 10 // 털 겹까지 그리는 인형 수(많이 모은 것부터). 나머지는 몸·외곽선만 — 폰에서 그리기 부담을 줄인다
 const SLOT_X = [-1.2, 0, 1.2]

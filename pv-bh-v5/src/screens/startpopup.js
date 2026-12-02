@@ -1,10 +1,10 @@
 // 스테이지 시작 팝업: 이름 · 퀘스트 · 1판 가격 · 별 기준 · 내 별 · [입장](무료). 입장하면 플레이 화면에서 [코인 넣기]로 시작한다.
-import * as store from '../storage.js?v=25'
-import { h, icon, starsRow } from '../ui/dom.js?v=25'
-import { t, pick, getLang } from '../ui/i18n.js?v=25'
-import { popupShell } from '../ui/popup.js?v=25'
-import { ruleLine, INTRO } from '../fxIntro.js?v=25'
-import { questText, questIcons, questProgress, starPlaysText, anyIconIds } from '../stage.js?v=25'
+import * as store from '../storage.js?v=26'
+import { h, icon, starsRow } from '../ui/dom.js?v=26'
+import { t, pick, getLang } from '../ui/i18n.js?v=26'
+import { popupShell } from '../ui/popup.js?v=26'
+import { ruleLine, INTRO } from '../fxIntro.js?v=26'
+import { questText, questIcons, questProgress, starPlaysText, anyIconIds } from '../stage.js?v=26'
 
 export function startPopup(ctx) {
   return ({ no }) => {

@@ -1,6 +1,6 @@
 // 1초 타이머 하나를 여럿이 나눠 쓴다 (코인 시간 충전 계산 + 화면의 남은 시간 표시 갱신)
-import { applyRefill } from '../economy.js?v=25'
-import { pollClockSync } from '../clockSync.js?v=25'
+import { applyRefill } from '../economy.js?v=26'
+import { pollClockSync } from '../clockSync.js?v=26'
 
 const fns = new Set()
 let id = 0

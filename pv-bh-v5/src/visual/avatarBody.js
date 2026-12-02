@@ -8,7 +8,7 @@
 //   setPartVisible(avatar, name, visible) / applyCovers(avatar, covers[]) / setExpression / setBlink / poseWave / poseBreath / disposeAvatar / countTriangles
 //   데이터: SKIN_TONES, HAIR_STYLES, HAIR_COLORS, BODY
 import * as THREE from 'three'
-import { makeParts, pt } from './partsKit.js?v=25'
+import { makeParts, pt } from './partsKit.js?v=26'
 
 // ---------- 데이터 ----------
 // 피부톤 6색 (기획서 2-4). 화면에는 색 동그라미만 보이고 번호 외 이름은 붙이지 않는다.
@@ -217,11 +217,11 @@ const hoodBase = (extra = null) => ({
     P.ell([0, 1.375, 0.175], [0.295, 0.07, 0.15], C) // 이마 덮개(앞머리 라인)
     P.ell([0, 0.99, -0.01], [0.285, 0.095, 0.265], C) // 목 둘레 깃
     // 얼굴 둘레 패딩(퀼팅) 고리: 작은 타원 알갱이를 둘레에 박아 둥글고 말랑한 후드 느낌을 준다
-    for (let i = 0; i < 13; i++) {
-      const a = Math.PI * (0.04 + (i / 12) * 1.92) // 위쪽 반원(턱 아래는 비운다)
-      const x = Math.cos(a) * 0.285
-      const y = 1.205 + Math.sin(a) * 0.275
-      P.ell([x, y, 0.2], [0.048, 0.048, 0.042], C, { seg: [6, 5] })
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI * (0.14 + (i / 8) * 0.72) // 얼굴 위쪽 둘레만(턱·볼은 비워 얼굴이 크게 보이게)
+      const x = Math.cos(a) * 0.3
+      const y = 1.21 + Math.sin(a) * 0.29
+      P.ell([x, y, 0.185], [0.038, 0.038, 0.034], C, { seg: [6, 5] })
     }
   },
   back: (P, C) => P.ell([0, 1.16, -0.17], [0.318, 0.255, 0.19], C),

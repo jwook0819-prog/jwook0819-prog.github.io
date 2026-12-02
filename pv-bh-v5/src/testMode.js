@@ -1,8 +1,8 @@
 // 테스트 빌드(vite build --mode testmode) 전용 스위치. 모든 스테이지 열림 · 코인 무제한 · 'TEST' 배지.
 // 빌드 모드 상수 비교만으로 켜진다 (런타임 설정·저장값으로는 켜지지 않음). 출시 빌드(production)에서는 false 로 굳어
 // `if (TEST_MODE) {...}` 분기와 아래 함수들이 번들에서 빠진다.
-import { SERVER_ON } from './server/config.js?v=25'
-import { srv } from './server/state.js?v=25'
+import { SERVER_ON } from './server/config.js?v=26'
+import { srv } from './server/state.js?v=26'
 
 export const TEST_MODE = false
 

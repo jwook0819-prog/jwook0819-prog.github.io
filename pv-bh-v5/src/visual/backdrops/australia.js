@@ -2,7 +2,7 @@
 // 유칼립투스 숲·노란 와틀 덤불, 알록달록 해변 오두막, 파라솔·서핑보드·모래 양동이, 날아다니는 갈매기
 // (그리지 않는 것: 오페라하우스·울루루·하버 브리지·원주민 점묘 무늬·부메랑)
 import * as THREE from 'three'
-import { TAU, rng, poly, disc, ell, hazeOver, glow, wrapDraw, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, flowerPatch } from './draw.js?v=25'
+import { TAU, rng, poly, disc, ell, hazeOver, glow, wrapDraw, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, flowerPatch } from './draw.js?v=26'
 
 const Y0 = FLOOR_Y
 
