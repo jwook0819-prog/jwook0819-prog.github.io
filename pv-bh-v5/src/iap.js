@@ -46,8 +46,8 @@ const byTxId = (id) => byId(id) || byStoreId(id) || byId(baseId(id)) || byStoreI
 const MAX_TX = 200
 const isIOS = () => typeof window !== 'undefined' && !!(window.Capacitor && typeof window.Capacitor.getPlatform === 'function' && window.Capacitor.getPlatform() === 'ios')
 // RevenueCat 공개 SDK 키(비밀 아님). env 가 없어도 빌드가 결제를 잃지 않게 기본값을 둔다 (iOS appl_, Android goog_)
-const RC_ANDROID_KEY = import.meta.env.VITE_RC_ANDROID_KEY || 'goog_OYnenhiWRmaeURdOwlKAfTaViFW'
-const RC_IOS_KEY = import.meta.env.VITE_RC_IOS_KEY || 'appl_SFbGDyuilhgvwCmdRQpqrNxuBJh'
+const RC_ANDROID_KEY = ({}).VITE_RC_ANDROID_KEY || 'goog_OYnenhiWRmaeURdOwlKAfTaViFW'
+const RC_IOS_KEY = ({}).VITE_RC_IOS_KEY || 'appl_SFbGDyuilhgvwCmdRQpqrNxuBJh'
 const getRcKey = () => (isIOS() ? RC_IOS_KEY : RC_ANDROID_KEY)
 // RevenueCat 대시보드의 entitlement 이름: 'remove_ads'(광고 제거) · 'attendance_plus'(출석 보상 2배). 프리미엄 패스는 둘 다에 연결한다.
 const INTENT_TTL = 3 * 24 * 3600 * 1000 // 결제 보류가 승인될 때까지 기다려 주는 기간
