@@ -1,7 +1,7 @@
 // 후원자의 섬(비밀의 섬) 3D 공간 환경 및 조이스틱 컨트롤러
 // Three.js 기반 실시간 3D 열대 섬 렌더링, 4대 초호화 입체 트로피, 고대 신전 & 차원 포탈, 내 커스텀 캐릭터, 터치 오빗&핀치 줌
 import * as THREE from 'three'
-import { buildFromState } from '../visual/avatarVisual.js?v=27'
+import { buildFromStateAsync } from '../visual/avatarVisual.js?v=29'
 
 // 4대 트로피 전시대 3D 좌표 및 설정 — 제단 가는 길 오른쪽에 5.5m 간격 일렬 (동→은→금→다이아, 길 폭 ±5.25 밖)
 // 언덕 구간(z<-2)은 슬로프 높이에서 0.15 낮춰 아랫쪽 받침대가 뜨지 않게 한다
@@ -544,33 +544,9 @@ export function createIsle3D(container, { getSupport, getSpaceGate, getUserName,
   let builtAvatar = null
   let avatarDisposer = null
 
-  if (getAvatarState) {
-    try {
-      const st = getAvatarState()
-      const built = buildFromState(st)
-      builtAvatar = built.av
-      avatarDisposer = built.dispose
-    } catch (err) {
-      console.warn('[isle3d] buildFromState error:', err)
-    }
-  }
-
-  const avMesh = builtAvatar && (builtAvatar.isObject3D ? builtAvatar : builtAvatar.root)
-
-  if (avMesh) {
-    // 사용자가 직접 꾸민 실제 3D 캐릭터 부착
-    avMesh.scale.set(1.4, 1.4, 1.4)
-    avMesh.position.y = 0
-    avMesh.traverse((node) => {
-      if (node.isMesh) {
-        node.castShadow = true
-        node.receiveShadow = true
-      }
-    })
-    charBody.add(avMesh)
-  } else {
-    // 비상 대체용 귀여운 툰 사람 모델 (쥐 모양 절대 아님)
-    const fallbackGuy = new THREE.Group()
+  // 비상 대체용 귀여운 툰 사람 모델 — GLB 를 읽는 동안 먼저 세워 둔다 (2026-12-03: 몸이 공식 3D GLB 로 바뀌어 비동기)
+  const fallbackGuy = new THREE.Group()
+  {
     const fHead = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfbe5d6, roughness: 0.5 }))
     fHead.position.y = 1.35
     const fHair = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12, 0, Math.PI * 2, 0, Math.PI / 1.8), new THREE.MeshStandardMaterial({ color: 0x4a3226, roughness: 0.8 }))
@@ -582,6 +558,28 @@ export function createIsle3D(container, { getSupport, getSpaceGate, getUserName,
     fallbackGuy.add(fHead, fHair, fBody, fPants)
     fallbackGuy.scale.set(1.2, 1.2, 1.2)
     charBody.add(fallbackGuy)
+  }
+  if (getAvatarState) {
+    const st = getAvatarState()
+    Promise.resolve()
+      .then(() => buildFromStateAsync(JSON.parse(JSON.stringify(st))))
+      .then((built) => {
+        const avMesh = built.av && (built.av.isObject3D ? built.av : built.av.root)
+        if (!avMesh) return
+        builtAvatar = avMesh
+        avatarDisposer = built.dispose
+        avMesh.scale.set(1.4, 1.4, 1.4)
+        avMesh.position.y = 0
+        avMesh.traverse((node) => {
+          if (node.isMesh) {
+            node.castShadow = true
+            node.receiveShadow = true
+          }
+        })
+        charBody.remove(fallbackGuy)
+        charBody.add(avMesh)
+      })
+      .catch((err) => console.warn('[isle3d] avatar build error:', err))
   }
 
   // 발밑 부드러운 원형 그림자

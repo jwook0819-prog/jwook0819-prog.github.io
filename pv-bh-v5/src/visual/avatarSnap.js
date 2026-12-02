@@ -3,9 +3,9 @@
 // 홈용 2프레임(기본 / 손 흔들기, 192x256) · 만들기·그리드용 정면 1프레임. 큐·캐시·실패 대체는 avatarSnapCore.js.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildFromState } from './avatarVisual.js?v=27'
-import { setExpression, poseWave } from './avatarBody.js?v=27'
-import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=27'
+import { buildFromState, buildFromStateAsync } from './avatarVisual.js?v=29'
+import { setExpression, poseWave } from './avatarBody.js?v=29'
+import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=29'
 
 export { HOME_W, HOME_H }
 
@@ -154,13 +154,19 @@ export function createWebglEngine({ makeRenderer } = {}) {
   }
 
   // 상태 → 그림. kind: 'home'(2프레임) | 'item:<슬롯>:<곳>' | 정면
-  function shootState(state, kind, size) {
-    const b = buildFromState(state)
+  //  2026-12-03: 몸을 공식 3D GLB 로 그리므로 비동기로 만든다(큐가 결과를 기다린다).
+  async function shootState(state, kind, size) {
+    const b = await buildFromStateAsync(state)
     try {
       if (kind === 'home') {
         const a = shoot(b.av, HOME_W, HOME_H)
-        setExpression(b.av, 'wave')
-        poseWave(b.av, 0.6)
+        // 두 번째 그림: 손 흔들기. GLB 는 팔 뼈를 들어 올리고, 예전 몸은 표정·팔 포즈로
+        if (b.wave) b.wave(1)
+        else {
+          setExpression(b.av, 'wave')
+          poseWave(b.av, 0.6)
+        }
+        if (b.update) b.update(0.016, false)
         const w = shoot(b.av, HOME_W, HOME_H)
         return a && w ? { a, b: w } : null
       }

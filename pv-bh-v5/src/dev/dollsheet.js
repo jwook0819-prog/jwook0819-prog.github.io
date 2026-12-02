@@ -1,7 +1,7 @@
 // 개발 전용 인형 시트 (dollsheet.html). 도감 상세와 같은 뷰어(createProductViewer)로 인형마다 여러 각도를 그려 한 장에 모은다.
 // 파라미터: ids=쉼표 목록(기본 전체 신규 나라), yaws=각도(도) 목록, cell=칸 한 변 px, pitch=위아래 기울기 보정(뷰어 카메라는 고정이라 무시됨)
-import { createProductViewer } from '../visual/productVisual.js?v=27'
-import { PRODUCT_TYPES } from '../products.js?v=27'
+import { createProductViewer } from '../visual/productVisual.js?v=29'
+import { PRODUCT_TYPES } from '../products.js?v=29'
 
 const q = new URLSearchParams(location.search)
 const ids = (q.get('ids') || Object.keys(PRODUCT_TYPES).join(',')).split(',').filter((id) => PRODUCT_TYPES[id])

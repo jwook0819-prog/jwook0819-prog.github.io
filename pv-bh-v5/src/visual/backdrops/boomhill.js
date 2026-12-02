@@ -3,7 +3,7 @@
 //    크아 컬러 블록 담장, 야자수·가로등, 떠다니는 반투명 물풍선, 하늘 구름·열기구.
 //  · 원경/중경은 빌보드 아틀라스(그림 1장), 가까운 소품은 정점 색 Batch(그리기 1번), 움직이는 것만 따로 메시.
 import * as THREE from 'three'
-import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y, lampPost } from './draw.js?v=27'
+import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y, lampPost } from './draw.js?v=29'
 
 const Y0 = FLOOR_Y
 
@@ -445,10 +445,9 @@ function scene(K) {
   const { atlas: A, near: B, low, root, own } = K
   const r = rng(888)
 
-  // ---------- 원경: 관람차 · 상점 거리 · 아케이드 아치 ----------
-  const wheel = A.sprite(460, 380, ferrisSprite)
-  A.put(wheel, 52, 34, 17)
-  A.put(wheel, 236, 40, 14, { flip: true })
+  // ---------- 원경: 상점 거리 · 아케이드 아치 ----------
+  // 2026-12-03: 배경판에 그려 둔 관람차를 걷어냈다 — 3D 관람차(ferrisWheel)와 나란히 두 번 보이던 문제.
+  //  관람차는 3D 랜드마크 하나만 남긴다.
   const shops = A.sprite(520, 230, shopRowSprite)
   for (const [deg, d, h] of [[-118, 30, 8.4], [-84, 29, 8.0], [-152, 31, 8.2], [104, 30, 8.0], [140, 31, 8.4]]) A.put(shops, deg, d, h)
   const arch = A.sprite(300, 260, archSprite)

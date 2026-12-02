@@ -1,6 +1,6 @@
 // 그림 찍기 큐·캐시·실패 대체 (three 없음 → node 에서 시험). 엔진(avatarSnap.js 의 createWebglEngine)을 받아 쓴다.
 // 요청은 한 줄 큐로 하나씩 처리한다. 실패하면 엔진을 새로 만들어 1회 재시도하고, 그래도 안 되면 실루엣을 돌려준다(이모지 대체 없음).
-import { lookKey, createLru } from '../avatar/avatarLook.js?v=27'
+import { lookKey, createLru } from '../avatar/avatarLook.js?v=29'
 
 export const HOME_W = 192
 export const HOME_H = 256
@@ -17,7 +17,8 @@ export function createAvatarSnap(_getView, { max = 8, engine, silhouette = () =>
 
   // 동기로 찍는다(캐시 있으면 그대로). 실패하면 엔진을 새로 만들어 1회 재시도, 그래도 안 되면 null
   // 아이템 그림('item:<슬롯>:<붙는곳>')의 캐시는 부르는 쪽이 맡는다(홈 그림 캐시를 밀어내지 않게 여기선 저장 안 함)
-  function make(state, kind, size) {
+  // 2026-12-03: 몸을 공식 3D GLB 로 그리면서 shootState 가 Promise 를 돌려준다 → await 로 받는다
+  async function make(state, kind, size) {
     const isItem = kind.startsWith('item:')
     const key = cacheKey(state, kindKey(kind, size))
     const hit = isItem ? null : cache.get(key)
@@ -25,7 +26,7 @@ export function createAvatarSnap(_getView, { max = 8, engine, silhouette = () =>
     let res = null
     for (let n = 0; n < 2 && !res; n++) {
       try {
-        res = engine.shootState(state, kind, size)
+        res = await engine.shootState(state, kind, size)
       } catch (e) {
         console.warn('avatar snap error', e)
         res = null
@@ -54,18 +55,20 @@ export function createAvatarSnap(_getView, { max = 8, engine, silhouette = () =>
       const job = queue.shift()
       if (!job) return
       busy = true // 한 번에 하나만 (동시 렌더 금지)
-      let res = null
-      try {
-        res = make(job.state, job.kind, job.size)
-      } catch (e) {
-        console.warn('avatar snap error', e)
-      }
-      if (!res) res = fallback(job.kind, job.size)
-      busy = false
-      try {
-        job.cb(res)
-      } catch {}
-      pump()
+      Promise.resolve()
+        .then(() => make(job.state, job.kind, job.size))
+        .catch((e) => {
+          console.warn('avatar snap error', e)
+          return null
+        })
+        .then((r) => {
+          const res = r || fallback(job.kind, job.size)
+          busy = false
+          try {
+            job.cb(res)
+          } catch {}
+          pump()
+        })
     }
     timer = sched(run)
   }

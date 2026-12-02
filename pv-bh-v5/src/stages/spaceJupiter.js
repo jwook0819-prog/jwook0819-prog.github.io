@@ -10,8 +10,8 @@
 //   europajelly  (grade3, top0.78) — 작은/중간   (korea: bokju)
 //   astrobear    (미국 나라 인형, 전 행성 공통)   — 포인트 역할 (korea: magpie)
 //   jupiterking  (보스, grade4, top1.5)           — 보스 역할   (korea: tiger)
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope } from './layout.js?v=27'
-import { finishStages } from './finish.js?v=27'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope } from './layout.js?v=29'
+import { finishStages } from './finish.js?v=29'
 
 const Y0 = 0.03 // 바닥층 인형 원점 높이
 const EXZ = 0.6 // 출구 칸막이 둘레: 이 값 이상인 칸(x, z 모두)은 비운다

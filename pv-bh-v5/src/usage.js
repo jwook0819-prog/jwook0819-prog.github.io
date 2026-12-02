@@ -3,7 +3,7 @@
 //   출석 플러스(업그레이드 포함)는 사용 개시 개념이 없다(7일 안 환불, 받은 코인 회수 안 함).
 // 저장 모양(storage.js usage): { enter: { 나라id: { first, last } }, adSkip: { first, last } }  (ms, 0 = 기록 없음)
 //   first = 처음, last = 가장 최근. 환불 뒤 다시 산 경우를 위해 last 도 둔다(구매 시각 이후 기록인지는 first→last 순으로 본다).
-import { UNLOCK_COUNTRIES, ENT_UNLOCK, UNLOCK_ALL_ID, LEGACY_UNLOCK_ALL_ENTS, REMOVE_ADS_ID, PREMIUM_PASS_ID } from './iapConfig.js?v=27'
+import { UNLOCK_COUNTRIES, ENT_UNLOCK, UNLOCK_ALL_ID, LEGACY_UNLOCK_ALL_ENTS, REMOVE_ADS_ID, PREMIUM_PASS_ID } from './iapConfig.js?v=29'
 
 const num = (v) => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0)
 const stamp = (rec, now) => {

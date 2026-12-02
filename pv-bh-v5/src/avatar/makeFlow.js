@@ -1,14 +1,15 @@
 // 캐릭터 만들기 화면(screens/avatarmake.js)의 단계 로직. 순수 파일(DOM·three 없음) → node 에서 그대로 시험. 기획서 §5-1·§9-2
-import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=27'
-import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=27'
+import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=29'
+import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=29'
 
-// 1 이름 · 2 성별 · 3 붐힐 캐릭터(다오·배찌…) · 4 피부색 · 5 헤어(머리형+머리색). 환영·완성(선물) 화면 없음: 마지막 단계의 [완료]가 저장한다
-// 2026-12: 붐힐마을 캐릭터 스타일을 기본으로 고를 수 있게 'char' 단계를 넣었다(직접 만들기 = look 없음).
-export const STEPS = ['name', 'gender', 'char', 'skin', 'hair']
+// 1 이름 · 2 붐힐 캐릭터(다오·배찌·디지니·마리드·케피·우니). 마지막 단계의 [완료]가 저장한다.
+// 2026-12-03: 유저 캐릭터를 넥슨 공식 3D GLB 몸으로 그리게 되어 '직접 만들기'(코드로 그린 동글 몸)·성별·피부·머리 단계를 걷어냈다.
+//  공식 6종 중 하나를 고르는 두 단계로 짧고 분명하게.
+export const STEPS = ['name', 'char']
 export const STEP_COUNT = STEPS.length
 export const STEP_NAME = 0
-export const STEP_CHAR = 2
-export const STEP_LAST = 4
+export const STEP_CHAR = 1
+export const STEP_LAST = 1
 export const NAME_INPUT_MAX = 20 // 입력칸에서 받는 글자 수(너무 길면 "길어요"라고 알려 주기 위해 검증 한도보다 넉넉히)
 
 // 기본값이 미리 골라져 있다 → [다음]만 눌러도 끝까지 간다 (건너뛰기 버튼 없음)
@@ -33,7 +34,7 @@ export function nameStatus(raw) {
 export const canNext = (m) => (m.step === STEP_NAME ? nameStatus(m.name).ok : true)
 // 붐힐 캐릭터를 고른 경우: 피부·머리는 그 캐릭터의 얼굴·후드를 쓰므로 '캐릭터' 단계가 마지막이다
 export const isCharLook = (m) => !!m.look
-export const isLast = (m) => m.step === STEP_LAST || (isCharLook(m) && m.step >= STEP_CHAR)
+export const isLast = (m) => m.step >= STEP_LAST
 export function next(m) {
   if (isLast(m) || !canNext(m)) return false
   m.step++

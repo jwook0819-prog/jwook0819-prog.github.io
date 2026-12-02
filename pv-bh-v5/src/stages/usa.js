@@ -5,8 +5,8 @@
 // 턱 바로 앞(x 1.05)에 처음부터 인형 몇 개를 두어 '굴러 내려와 모인' 상태도 집게가 닿는지 check_stages 가 검사하게 한다 ③ 경사 끝 바깥 바닥에는 인형을 두지 않는다.
 // 정착(settle) 중에는 감쇠가 커서 상품이 거의 안 굴러간다 → 정착 뒤 재워 두고, 집게가 건드려 깨우면 경사를 따라 턱까지 굴러간다.
 // 쉬운 스테이지(구조물 없음·16개 이하·간격 1.2 이상·크기 변형 없음)는 1번 하나뿐. 키 큰 우주비행사 곰은 주로 방해 인형.
-import { bossPile, gridLayer, ringLayer, assign, pinned, bigAt, exitZone, withScale, makeSlope } from './layout.js?v=27'
-import { finishStages } from './finish.js?v=27'
+import { bossPile, gridLayer, ringLayer, assign, pinned, bigAt, exitZone, withScale, makeSlope } from './layout.js?v=29'
+import { finishStages } from './finish.js?v=29'
 
 export const USA_NAME = { ko: '미국', en: 'USA' }
 

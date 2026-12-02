@@ -4,17 +4,17 @@
 // 캐릭터 그림은 visual/avatarSnap.js 가 메인 렌더러를 빌려 찍는다(선택이 바뀔 때만 다시 찍고, 이미 찍은 것은 캐시). 안 되면 이모지 얼굴.
 // 안드로이드 백 버튼: 첫 단계는 무시, 그 외는 이전 단계(만들기를 우회해 나갈 수 없다). 단 기존 이용자가 팝업의 [만들기]로 들어왔으면 첫 단계에서 닫을 수 있다. 로딩 중에는 무시. 중간에 앱을 끄면 저장 안 함.
 
-import { h, icon } from '../ui/dom.js?v=27'
-import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=27'
-import * as store from '../storage.js?v=27'
-import { finishMake } from '../avatar/avatar.js?v=27'
-import { HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=27'
-import * as F from '../avatar/makeFlow.js?v=27'
-import { openCharPurchase } from './charBuy.js?v=27'
+import { h, icon } from '../ui/dom.js?v=29'
+import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=29'
+import * as store from '../storage.js?v=29'
+import { finishMake } from '../avatar/avatar.js?v=29'
+import { HAIR_COLORS, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=29'
+import * as F from '../avatar/makeFlow.js?v=29'
+import { openCharPurchase } from './charBuy.js?v=29'
 
 const SIZE = 240 // 그림 크기(가로 px, 세로는 4:3 비율로 더 큼). 한 크기만 써서 캐시를 아낀다
 let snapLib = null
-const loadSnap = () => (snapLib ||= import('../visual/avatarSnap.js?v=27'))
+const loadSnap = () => (snapLib ||= import('../visual/avatarSnap.js?v=29'))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const afterPaint = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))) // 로딩 표시가 실제로 그려진 뒤에 무거운 일을 시작
 
@@ -137,8 +137,6 @@ export function avatarMakeScreen(ctx) {
     const head = h('div', { class: 'mk-head' }, closeBtn, dots, h('span', { class: 'mk-head-spacer', 'aria-hidden': 'true' }))
     const title = h('h2', { class: 'mk-title' })
     const solo = mkImg('mk-solo')
-    const pairM = mkImg('mk-pair')
-    const pairF = mkImg('mk-pair')
     const stage = h('div', { class: 'mk-stage' })
     const panel = h('div', { class: 'mk-panel' })
     const prevBtn = h('button', { type: 'button', class: 'btn btn-sub mk-prev', onclick: () => go(-1) })
@@ -147,18 +145,6 @@ export function avatarMakeScreen(ctx) {
     let loadEl = null
 
     // ---------- 단계 그리기 ----------
-    const chip = (label, on, onclick, cls = '') => h('button', { type: 'button', class: `mk-chip ${cls}${on ? ' on' : ''}`.trim(), 'aria-pressed': on ? 'true' : 'false', onclick }, label)
-
-    function genderCard(body, img) {
-      const on = m.body === body
-      const card = h('button', { type: 'button', class: `mk-gcard${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => { F.setBody(m, body); render() } }, h('div', { class: 'mk-gpic' }, img, fb()), h('span', { class: 'mk-glabel' }, body === 'm' ? t('mkMale') : t('mkFemale')))
-      return card
-    }
-
-    function swatches(items, current, label, onPick) {
-      return h('div', { class: 'mk-sw', role: 'group', 'aria-label': label }, items.map((c, i) => h('button', { type: 'button', class: `mk-dot${current === i ? ' on' : ''}`, style: `--c:${c.color}`, 'aria-label': c.label, 'aria-pressed': current === i ? 'true' : 'false', onclick: () => onPick(i) }, h('i', { class: 'mk-tick' }))))
-    }
-
     function buildPanel() {
       panel.replaceChildren()
       const s = m.step
@@ -181,8 +167,8 @@ export function avatarMakeScreen(ctx) {
         input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (F.canNext(m)) { input.blur(); go(1) } } })
         panel.append(h('div', { class: 'mk-namebox' }, input, count), msg)
         update()
-      } else if (s === 2) {
-        // 붐힐마을 캐릭터 고르기 (직접 만들기 = 머리 모양 단계에서 고른다). 다오·배찌만 무료, 나머지는 코인으로 연다
+      } else if (s === 1) {
+        // 붐힐마을 공식 3D 캐릭터 고르기 (2026-12-03: 직접 만들기 카드는 걷어냈다). 다오·배찌만 무료, 나머지는 코인으로 연다
         const card = (id, name, sub, svg, on, locked, price) => h(
           'button',
           { type: 'button', class: `mk-bhcard${on ? ' on' : ''}${locked ? ' locked' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => (locked ? buyChar(id) : pickLook(() => F.setLook(m, id))) },
@@ -199,52 +185,28 @@ export function avatarMakeScreen(ctx) {
           const locked = !store.get().avatar.chars?.includes(c.id) && c.price > 0
           grid.append(card(c.id, pick(c.name), pick(c.tag), bhFace(hc, sc, c.id), m.look === c.id, locked, c.price))
         }
-        const hcU = (HAIR_COLORS.find((x) => x.id === m.hairColor) || HAIR_COLORS[0]).color
-        grid.append(card('', t('mkCharCustom'), t('mkCharCustomSub'), `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#EFE6FF" stroke="#2B1E4A" stroke-width="2.5"/><ellipse cx="32" cy="37" rx="15" ry="14" fill="#FBE5D6"/><circle cx="26" cy="35" r="2.6" fill="#2B1E4A"/><circle cx="38" cy="35" r="2.6" fill="#2B1E4A"/><path d="M28 42q4 3.6 8 0" fill="none" stroke="#4A1826" stroke-width="2" stroke-linecap="round"/><path d="M18 22q14-12 28 0" fill="none" stroke="${hcU}" stroke-width="6" stroke-linecap="round"/></svg>`, m.look === '', false, 0))
         panel.append(h('div', { class: 'mk-lab' }, t('mkCharPick')), grid, h('p', { class: 'mk-hint' }, t('mkCharHint')))
-      } else if (s === 3) {
-        panel.append(swatches(SKIN_COLORS.map((color, i) => ({ color, label: t('mkSkinN', { n: i + 1 }) })), m.skin, t('mkSkin'), (i) => pickLook(() => F.setSkin(m, i))))
-        if (m.look) panel.append(h('div', { class: 'mk-lab' }, t('mkBodyColor')), swatches(BODY_COLORS.map((c) => ({ color: c.color, label: pick(c.name) })), BODY_COLORS.findIndex((c) => c.id === m.bodyColor), t('mkBodyColor'), (i) => pickLook(() => F.setBodyColor(m, BODY_COLORS[i].id))))
-      } else if (s === 4) {
-        if (m.look) {
-          // 후드를 쓴 캐릭터: 머리 모양 대신 후드 색만 바꾼다
-          panel.append(
-            h('div', { class: 'mk-lab' }, t('mkHoodColor')),
-            swatches(HAIR_COLORS.map((c) => ({ color: c.color, label: pick(c.name) })), HAIR_COLORS.findIndex((c) => c.id === m.hairColor), t('mkHoodColor'), (i) => pickLook(() => F.setHairColor(m, HAIR_COLORS[i].id))),
-          )
-        } else {
-          const styles = HAIR_IDS[m.body]
-          panel.append(
-            h('div', { class: 'mk-lab' }, t('mkHairStyle')),
-            h('div', { class: 'mk-chips', role: 'group', 'aria-label': t('mkHairStyle') }, styles.map((id, i) => chip(pick(HAIR_NAMES[id]), m.hair === i, () => pickLook(() => F.setHair(m, i))))),
-            h('div', { class: 'mk-lab' }, t('mkHairColor')),
-            swatches(HAIR_COLORS.map((c) => ({ color: c.color, label: pick(c.name) })), HAIR_COLORS.findIndex((c) => c.id === m.hairColor), t('mkHairColor'), (i) => pickLook(() => F.setHairColor(m, HAIR_COLORS[i].id))),
-          )
-        }
       }
     }
 
     function render() {
       const s = m.step
       root.dataset.step = String(s)
-      ;[...dots.children].forEach((d, i) => { d.hidden = F.isCharLook(m) && i > F.STEP_CHAR; d.classList.toggle('on', i === s) })
+      ;[...dots.children].forEach((d, i) => d.classList.toggle('on', i === s))
       dots.setAttribute('aria-label', t('mkStepOf', { n: s + 1 }))
-      title.textContent = [t('mkName'), t('mkGender'), t('mkCharTitle'), t('mkSkin'), m.look ? t('mkLook') : t('mkHair')][s]
-      // 그림 자리: 성별=카드 안에 한 쌍, 그 외=한 명(속옷 차림 몸)
-      stage.replaceChildren()
-      if (s !== 1) stage.append(solo, fb('solo'))
-      stage.hidden = s === 1
+      title.textContent = [t('mkName'), t('mkCharTitle')][s]
+      // 그림 자리: 내 캐릭터 한 명
+      stage.replaceChildren(solo, fb('solo'))
+      stage.hidden = false
       buildPanel()
-      if (s === 1) panel.append(h('div', { class: 'mk-gender' }, genderCard('f', pairF), genderCard('m', pairM)))
-      root.querySelectorAll('.mk-img').forEach((im) => { const f = im.nextElementSibling; if (f && f.classList.contains('mk-fb')) f.hidden = !im.hidden }) // 이미 찍힌 그림이면 이모지 자리표시는 숨김
+      root.querySelectorAll('.mk-img').forEach((im) => { const f = im.nextElementSibling; if (f && f.classList.contains('mk-fb')) f.hidden = !im.hidden }) // 이미 찍힌 그림이면 자리표시는 숨김
       prevBtn.textContent = t('mkPrev')
       prevBtn.hidden = s === 0
       closeBtn.hidden = !(optional && s === 0)
       nextBtn.textContent = F.isLast(m) ? t('mkFinish') : t('mkNext')
       nextBtn.disabled = loading || !F.canNext(m)
       // 그림 찍기(바뀔 때만; 캐시에 있으면 바로)
-      if (s === 1) { paint(pairM, F.pairState('m')); paint(pairF, F.pairState('f')) }
-      else paint(solo, F.previewState(m), { solo: true })
+      paint(solo, F.previewState(m), { solo: true })
     }
 
     function pickLook(fn) {

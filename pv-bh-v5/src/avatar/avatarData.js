@@ -4,6 +4,9 @@
 //  - 등급(grade)은 집게와 같은 이름(common 일반 · uncommon 고급 · rare 희귀 · epic 영웅 · legend 전설). 분류(cat)와는 별개이고 가격 순서에 맞춘 매핑은 GRADE_OF_CAT 한 곳.
 
 export const SLOTS = ['hat', 'top', 'bottom', 'shoes', 'acc']
+// 2026-12-03: 유저 캐릭터가 넥슨 공식 3D GLB 몸으로 바뀌어, 체형이 맞지 않는 의류(상의·하의·신발)는 캐릭터에 입히지 않는다.
+//  모자·머리장식·안경·가방 같은 부착형 소품만 보여 준다(가진 아이템은 그대로 보관).
+export const WEARABLE_SLOTS = ['hat', 'acc']
 export const REQUIRED_SLOTS = [] // 빈칸이 될 수 없는 칸. 지금은 없음: 모든 칸이 비어 있어도 되고 자유롭게 벗고 입는다(처음엔 기본 속옷 차림 몸). 호환용으로 이름만 남김
 export const GRADES = ['common', 'uncommon', 'rare', 'epic', 'legend']
 export const GRADE_NAME = {

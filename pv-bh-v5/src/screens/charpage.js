@@ -5,20 +5,20 @@
 // 캐릭터를 아직 안 만들었으면 아이템·외형 탭에는 [캐릭터 만들기] 안내만 보인다(만들기는 여기와 홈에서만). 그림은 visual/avatarSnap.js 의 공용 렌더러 API(sharedSnap)를 그대로 쓴다.
 
 
-import { h, icon } from '../ui/dom.js?v=27'
-import { t, pick } from '../ui/i18n.js?v=27'
-import { pageHead } from '../ui/page.js?v=27'
-import * as store from '../storage.js?v=27'
-import { clawArt } from '../ui/clawArt.js?v=27'
-import { displayName, changeLook } from '../avatar/avatar.js?v=27'
-import { SLOTS, GRADE_NAME, HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, STARTER_SET, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=27'
-import { lookKey } from '../avatar/avatarLook.js?v=27'
-import { CLAW_TIERS, tierOf, useTier, setUse, canChooseFingers, clampFingers, fingersOf } from '../clawUpgrade.js?v=27'
-import { getLang } from '../ui/i18n.js?v=27'
-import { itemsFor, toggleWear } from '../avatar/charpageLogic.js?v=27'
-import * as F from '../avatar/makeFlow.js?v=27'
-import { openCharPurchase } from './charBuy.js?v=27'
-import { popupShell } from '../ui/popup.js?v=27'
+import { h, icon } from '../ui/dom.js?v=29'
+import { t, pick } from '../ui/i18n.js?v=29'
+import { pageHead } from '../ui/page.js?v=29'
+import * as store from '../storage.js?v=29'
+import { clawArt } from '../ui/clawArt.js?v=29'
+import { displayName, changeLook } from '../avatar/avatar.js?v=29'
+import { SLOTS, WEARABLE_SLOTS, GRADE_NAME, HAIR_COLORS, STARTER_SET, NAME_DEFAULT, BOOMHILL_CHARS } from '../avatar/avatarData.js?v=29'
+import { lookKey } from '../avatar/avatarLook.js?v=29'
+import { CLAW_TIERS, tierOf, useTier, setUse, canChooseFingers, clampFingers, fingersOf } from '../clawUpgrade.js?v=29'
+import { getLang } from '../ui/i18n.js?v=29'
+import { itemsFor, toggleWear } from '../avatar/charpageLogic.js?v=29'
+import * as F from '../avatar/makeFlow.js?v=29'
+import { openCharPurchase } from './charBuy.js?v=29'
+import { popupShell } from '../ui/popup.js?v=29'
 
 const SLOT_EMOJI = { hat: '🧢', top: '👕', bottom: '👖', shoes: '👟', acc: '🎒' }
 const HERO = 300 // 큰 그림 가로 px
@@ -28,11 +28,11 @@ export function charPageScreen(ctx) {
   return (params) => {
     const head = pageHead(ctx, t('cpTitle'), { tone: 'pink' })
     let tab = params && [0, 1, 2].includes(params.tab) ? params.tab : 0 // 0 아이템 · 1 외형 · 2 집게
-    let slot = params && SLOTS.includes(params.slot) ? params.slot : 'top'
+    let slot = params && WEARABLE_SLOTS.includes(params.slot) ? params.slot : 'hat'
     let dead = false
     let snapP = null
     const thumbs = new Map()
-    const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=27').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
+    const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=29').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
 
     // 캐릭터 미생성 시 또는 스냅샷 로딩 시 대체용 고화질 파스텔 실루엣 & 선물상자 아이콘
     const HERO_PLACEHOLDER_SVG = `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="cpPhGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFEBF3"/><stop offset="50%" stop-color="#E8E0FA"/><stop offset="100%" stop-color="#DCE9FE"/></linearGradient></defs><ellipse cx="60" cy="142" rx="36" ry="6" fill="rgba(43,30,74,0.12)"/><circle cx="60" cy="65" r="46" fill="rgba(255,255,255,0.7)"/><path d="M42 66 C40 66 32 74 32 88 C32 104 42 118 60 118 C78 118 88 104 88 88 C88 74 80 66 78 66 C72 70 66 72 60 72 C54 72 48 70 42 66 Z" fill="url(#cpPhGrad)" stroke="#4A3B69" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="42" r="24" fill="url(#cpPhGrad)" stroke="#4A3B69" stroke-width="2.5"/><circle cx="51" cy="42" r="2.8" fill="#4A3B69"/><circle cx="69" cy="42" r="2.8" fill="#4A3B69"/><circle cx="50" cy="40.8" r="1" fill="#FFF"/><circle cx="68" cy="40.8" r="1" fill="#FFF"/><ellipse cx="44" cy="48" rx="4.5" ry="2.5" fill="#FFB6C1" opacity="0.8"/><ellipse cx="76" cy="48" rx="4.5" ry="2.5" fill="#FFB6C1" opacity="0.8"/><path d="M57 48 Q60 51 63 48" fill="none" stroke="#4A3B69" stroke-width="2" stroke-linecap="round"/><path d="M60 84 C58 81 53 81 53 85 C53 90 60 95 60 95 C60 95 67 90 67 85 C67 81 62 81 60 84 Z" fill="#FF7B94" stroke="#4A3B69" stroke-width="1.5"/><path d="M24 32 Q26 38 32 40 Q26 42 24 48 Q22 42 16 40 Q22 38 24 32 Z" fill="#FFD700"/><path d="M96 54 Q97 58 102 59 Q97 60 96 64 Q95 60 90 59 Q95 58 96 54 Z" fill="#FF85A2"/><circle cx="92" cy="28" r="3" fill="#A8E6CF"/><circle cx="28" cy="100" r="2.5" fill="#FFD3B6"/></svg>`
@@ -170,7 +170,8 @@ export function charPageScreen(ctx) {
       const s = store.get()
       const a = s.avatar
       const mine = itemsFor(s, slot)
-      const chips = h('div', { class: 'cp-chips', role: 'tablist' }, SLOTS.map((k) => h('button', { type: 'button', role: 'tab', class: `cp-chip${slot === k ? ' on' : ''}`, 'aria-selected': slot === k ? 'true' : 'false', onclick: () => { slot = k; renderItems() } }, h('span', { class: 'cp-chip-ico', 'aria-hidden': 'true' }, SLOT_EMOJI[k]), h('span', {}, t('scTab' + k)))))
+      // 2026-12-03: 공식 GLB 몸에는 모자·소품만 붙는다 → 부위 칩도 그 둘만 보여 준다
+      const chips = h('div', { class: 'cp-chips', role: 'tablist' }, WEARABLE_SLOTS.map((k) => h('button', { type: 'button', role: 'tab', class: `cp-chip${slot === k ? ' on' : ''}`, 'aria-selected': slot === k ? 'true' : 'false', onclick: () => { slot = k; renderItems() } }, h('span', { class: 'cp-chip-ico', 'aria-hidden': 'true' }, SLOT_EMOJI[k]), h('span', {}, t('scTab' + k)))))
       let content
       if (!mine.length) {
         content = h('div', { class: 'cp-empty' }, h('span', { class: 'cp-empty-ico', 'aria-hidden': 'true' }, SLOT_EMOJI[slot]), h('b', {}, t('cpEmpty')), h('small', {}, t('cpEmptySub')), h('button', { type: 'button', class: 'btn btn-primary cp-empty-btn', onclick: goShopChar }, t('cpGoShop')))
@@ -191,10 +192,8 @@ export function charPageScreen(ctx) {
     }
     function renderLook() {
       const a = store.get().avatar
-      const sw = (list, cur, label, onPick) => h('div', { class: 'cp-sw', role: 'group', 'aria-label': label }, list.map((c, i) => h('button', { type: 'button', class: `cp-dot${cur === i ? ' on' : ''}`, style: `--c:${c.color}`, 'aria-label': c.label, 'aria-pressed': cur === i ? 'true' : 'false', onclick: () => onPick(i) }, h('i', { class: 'cp-tick' }))))
-      const styles = HAIR_IDS[a.body] || HAIR_IDS.m
-      const hood = BOOMHILL_CHARS.some((c) => c.id === a.look)
-      // 붐힐마을 캐릭터 고르기 (다오·배찌 무료 / 나머지는 코인으로 잠금 해제)
+      // 2026-12-03: 몸이 넥슨 공식 3D GLB(다오·배찌·디지니·마리드·케피·우니)라 얼굴·후드·옷 색은 그 캐릭터의 것으로 정해져 있다.
+      //  그래서 외형 탭은 '어느 캐릭터로 지낼지'만 고른다(다오·배찌 무료 / 나머지는 코인으로 잠금 해제).
       const preset = h('div', { class: 'cp-bhrow' }, BOOMHILL_CHARS.map((c) => {
         const hc = (HAIR_COLORS.find((x) => x.id === c.hood) || HAIR_COLORS[0]).color
         const locked = c.price > 0 && !(a.chars || []).includes(c.id)
@@ -202,32 +201,13 @@ export function charPageScreen(ctx) {
           h('i', { class: 'cp-bhdot' }),
           h('span', {}, pick(c.name)),
           locked ? h('em', { class: 'cp-bhlock' }, icon('lock'), h('span', { class: 'num' }, c.price.toLocaleString('en-US'))) : null)
-      }),
-        h('button', { type: 'button', class: `cp-bhchip${!a.look ? ' on' : ''}`, 'aria-pressed': !a.look ? 'true' : 'false', style: '--hood:#EFE6FF', onclick: () => look({ look: '' }) },
-          h('i', { class: 'cp-bhdot' }),
-          h('span', {}, t('mkCharCustom'))),
-      )
+      }))
       body.replaceChildren(
         h(
           'div',
           { class: 'cp-scroll cp-look' },
           h('div', { class: 'cp-lab' }, t('mkCharPick')),
           preset,
-          hood
-            ? h('div', {},
-                h('div', { class: 'cp-lab' }, t('mkHoodColor')),
-                sw(HAIR_COLORS.map((c) => ({ color: c.color, label: pick(c.name) })), HAIR_COLORS.findIndex((c) => c.id === a.hairColor), t('mkHoodColor'), (i) => look({ hairColor: HAIR_COLORS[i].id })),
-                h('div', { class: 'cp-lab' }, t('mkBodyColor')),
-                sw(BODY_COLORS.map((c) => ({ color: c.color, label: pick(c.name) })), BODY_COLORS.findIndex((c) => c.id === a.bodyColor), t('mkBodyColor'), (i) => look({ bodyColor: BODY_COLORS[i].id })),
-              )
-            : h('div', {},
-                h('div', { class: 'cp-lab' }, t('mkHairStyle')),
-                h('div', { class: 'cp-hair' }, styles.map((id, i) => h('button', { type: 'button', class: `cp-chip cp-hairchip${a.hair === i ? ' on' : ''}`, 'aria-pressed': a.hair === i ? 'true' : 'false', onclick: () => look({ hair: i }) }, pick(HAIR_NAMES[id])))),
-                h('div', { class: 'cp-lab' }, t('mkHairColor')),
-                sw(HAIR_COLORS.map((c) => ({ color: c.color, label: pick(c.name) })), HAIR_COLORS.findIndex((c) => c.id === a.hairColor), t('mkHairColor'), (i) => look({ hairColor: HAIR_COLORS[i].id })),
-              ),
-          h('div', { class: 'cp-lab' }, t('mkSkin')),
-          sw(SKIN_COLORS.map((color, i) => ({ color, label: t('mkSkinN', { n: i + 1 }) })), a.skin, t('mkSkin'), (i) => look({ skin: i })),
           h('p', { class: 'cp-note' }, t('cpLookSaved')),
         ),
       )

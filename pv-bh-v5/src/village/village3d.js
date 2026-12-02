@@ -1,14 +1,14 @@
 // 마을 3D 장면: 걷기 · 추적 카메라 · 건물/간판 · 문 감지. 렌더러는 화면당 1개이고 destroy() 에서 모두 정리한다.
 import * as THREE from 'three'
-import { buildFromState } from '../visual/avatarVisual.js?v=27'
-import { setXmasProps, BUILDINGS, FOUNTAIN, PLAZA_R, TREES, TREE_R, START, HOUSE, COLLECTION, layoutCollection, spotsOf, splitNearId, fountainAt, FOUNTAIN_SPOT, WORLD_HALF, WORLD_ZMAX, PLAYER_R, blocked, doorAt, spotAt, doorFront, resolveMove, findPath, buildingById, tr } from './layout.js?v=27'
-import { createKit, buildBuilding, buildHouseInterior } from './buildings3d.js?v=27'
-import { createSnow, buildVillageProps, decorateBuilding, buildHouseXmas } from './xmas3d.js?v=27'
-import { makeLabelSprite, scaleLabels } from './labels.js?v=27'
-import { createCollectionRoom } from './collection3d.js?v=27'
-import { createYard } from './yard3d.js?v=27'
-import { buildBoomhillVillage, buildBoomhillHouse } from './boomhillDecor.js?v=27'
-import { NAME_DEFAULT } from '../avatar/avatarData.js?v=27'
+import { buildFromStateAsync } from '../visual/avatarVisual.js?v=29'
+import { setXmasProps, BUILDINGS, FOUNTAIN, PLAZA_R, TREES, TREE_R, START, HOUSE, COLLECTION, layoutCollection, spotsOf, splitNearId, fountainAt, FOUNTAIN_SPOT, WORLD_HALF, WORLD_ZMAX, PLAYER_R, blocked, doorAt, spotAt, doorFront, resolveMove, findPath, buildingById, tr } from './layout.js?v=29'
+import { createKit, buildBuilding, buildHouseInterior } from './buildings3d.js?v=29'
+import { createSnow, buildVillageProps, decorateBuilding, buildHouseXmas } from './xmas3d.js?v=29'
+import { makeLabelSprite, scaleLabels } from './labels.js?v=29'
+import { createCollectionRoom } from './collection3d.js?v=29'
+import { createYard } from './yard3d.js?v=29'
+import { buildBoomhillVillage, buildBoomhillHouse } from './boomhillDecor.js?v=29'
+import { NAME_DEFAULT } from '../avatar/avatarData.js?v=29'
 
 const SPEED = 7.6 // 2026-11-22: 5.2 → 7.6 (사용자: 이동속도 좀 빠르게). 걷기 발걸음 속도(walkClock)도 같이 올린다
 const BUILDING_LABEL = { arcade: ['#ff9ccf', '#2b2140'], collection: ['#8fcbff', '#2b2140'], atelier: ['#ffc65c', '#2b2140'], home: ['#a8f0c0', '#2b2140'], shop: ['#ffb38a', '#2b2140'], plane: ['#8fe3ff', '#2b2140'] } // 이름표 바탕·글자색
@@ -193,31 +193,43 @@ export function createVillage(container, { getAvatarState, getLang = () => 'ko',
   player.add(body)
   let disposeAvatar = null
   // 내 캐릭터를 (다시) 올린다. 만들기를 막 끝냈거나 옷장에서 옷을 바꾸고 돌아왔을 때도 같은 함수로 새로 고친다
+  //  2026-12-03: 몸이 넥슨 공식 3D GLB 라서 읽어 오는 동안(수백 ms) 귀여운 대체 인물을 세워 두고, 도착하면 갈아 끼운다.
+  let avTok = 0
+  let avUpdate = null
+  function fallbackBody() {
+    const g = new THREE.Group()
+    const head = new THREE.Mesh(track(new THREE.SphereGeometry(0.46, 16, 14)), mat(0xfbe5d6)); head.position.y = 1.45
+    const hair = new THREE.Mesh(track(new THREE.SphereGeometry(0.49, 16, 10, 0, Math.PI * 2, 0, Math.PI / 1.8)), mat(0x4a3224)); hair.position.y = 1.5
+    const torso = new THREE.Mesh(track(new THREE.CylinderGeometry(0.34, 0.4, 0.7, 14)), mat(0x5aa0ff)); torso.position.y = 0.85
+    const legs = new THREE.Mesh(track(new THREE.CylinderGeometry(0.36, 0.34, 0.5, 14)), mat(0x34406a)); legs.position.y = 0.3
+    for (const m of [head, hair, torso, legs]) m.castShadow = true
+    g.add(head, hair, torso, legs)
+    return g
+  }
   function mountAvatar() {
+    const tok = ++avTok
     try { disposeAvatar && disposeAvatar() } catch {}
     disposeAvatar = null
+    avUpdate = null
     for (const c of [...body.children]) body.remove(c)
-    let ok = false
-    try {
-      const st = getAvatarState && getAvatarState()
-      if (st) {
-        const built = buildFromState(st)
+    const placeholder = fallbackBody()
+    body.add(placeholder)
+    const st = getAvatarState && getAvatarState()
+    if (!st) return
+    Promise.resolve()
+      .then(() => buildFromStateAsync(JSON.parse(JSON.stringify(st))))
+      .then((built) => {
+        if (tok !== avTok) { try { built.dispose() } catch {} ; return }
         const av = built.av && (built.av.isObject3D ? built.av : built.av.root)
-        if (av) {
-          av.scale.set(1.4, 1.4, 1.4)
-          av.traverse((n) => { if (n.isMesh) { n.castShadow = true } })
-          body.add(av); disposeAvatar = built.dispose; ok = true
-        }
-      }
-    } catch (e) { console.warn('[village] avatar', e) }
-    if (!ok) { // 아바타가 없어도 마을은 돈다: 귀여운 대체 인물
-      const head = new THREE.Mesh(track(new THREE.SphereGeometry(0.46, 16, 14)), mat(0xfbe5d6)); head.position.y = 1.45
-      const hair = new THREE.Mesh(track(new THREE.SphereGeometry(0.49, 16, 10, 0, Math.PI * 2, 0, Math.PI / 1.8)), mat(0x4a3224)); hair.position.y = 1.5
-      const torso = new THREE.Mesh(track(new THREE.CylinderGeometry(0.34, 0.4, 0.7, 14)), mat(0x5aa0ff)); torso.position.y = 0.85
-      const legs = new THREE.Mesh(track(new THREE.CylinderGeometry(0.36, 0.34, 0.5, 14)), mat(0x34406a)); legs.position.y = 0.3
-      for (const m of [head, hair, torso, legs]) m.castShadow = true
-      body.add(head, hair, torso, legs)
-    }
+        if (!av) return
+        av.scale.set(1.4, 1.4, 1.4)
+        av.traverse((n) => { if (n.isMesh) { n.castShadow = true } })
+        body.remove(placeholder)
+        body.add(av)
+        disposeAvatar = built.dispose
+        avUpdate = built.update || null
+      })
+      .catch((e) => console.warn('[village] avatar', e))
   }
   mountAvatar()
   // 2026-11-21: 머리 위에 내 닉네임 표시(다른 손님 이름표와 같은 빌보드 방식)
@@ -499,6 +511,7 @@ export function createVillage(container, { getAvatarState, getLang = () => 'ko',
         body.position.y = Math.abs(Math.sin(walkClock)) * 0.14
         body.rotation.z = Math.sin(walkClock) * 0.05
       } else { body.position.y *= 0.8; body.rotation.z *= 0.8 }
+      if (avUpdate) avUpdate(dt, !!(mx || mz)) // GLB 걷기·서기 애니메이션
       player.rotation.y = faceYaw
     }
     // 문 감지

@@ -5,7 +5,7 @@
 //  · 유로파: 얼음 각질 아래 액체 바다가 있을 것으로 추정 → 갈라진 얼음 틈 무늬 + 바다 생명체 상상(해파리).
 //  · 보스는 로마 신화 "신들의 왕" 유피테르(주피터) — 독수리(유피테르의 상징 동물)·번개·소용돌이 왕관.
 // 우주비행사 곰(astrobear, 미국)은 기존 인형을 그대로 재사용한다(여기 새로 만들지 않음).
-import { makeParts, eyes, smile, blot, crown, hangLoop } from './partsKit.js?v=27'
+import { makeParts, eyes, smile, blot, crown, hangLoop } from './partsKit.js?v=29'
 
 // ---------- 목성 줄무늬 쿠션: 가로 벨트·존 줄무늬 + 대적점 패치가 있는 둥근 쿠션 ----------
 function buildJupiterbelt() {

@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=27'
+import { PRODUCT_TYPES } from '../products.js?v=29'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<{ scene, animations, normScale, yOffset, rot }> | null
@@ -52,7 +52,7 @@ function loadGlb(id) {
         animations: gltf.animations || [],
         normScale,
         yOffset,
-        rot: def.rot || [0, Math.PI, 0],
+        rot: def.rot || [0, 0, 0],
       }
     })
     .catch((err) => {

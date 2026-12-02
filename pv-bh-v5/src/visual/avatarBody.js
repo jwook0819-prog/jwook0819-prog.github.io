@@ -8,8 +8,8 @@
 //   setPartVisible(avatar, name, visible) / applyCovers(avatar, covers[]) / setExpression / setBlink / poseWave / poseBreath / disposeAvatar / countTriangles
 //   데이터: SKIN_TONES, HAIR_STYLES, HAIR_COLORS, BODY
 import * as THREE from 'three'
-import { makeParts, pt } from './partsKit.js?v=27'
-import { BOOMHILL_CHARS, BODY_COLORS, HAIR_COLORS as HOOD_COLORS } from '../avatar/avatarData.js?v=27'
+import { makeParts, pt } from './partsKit.js?v=29'
+import { BOOMHILL_CHARS, BODY_COLORS, HAIR_COLORS as HOOD_COLORS } from '../avatar/avatarData.js?v=29'
 
 // ---------- 데이터 ----------
 // 피부톤 6색 (기획서 2-4). 화면에는 색 동그라미만 보이고 번호 외 이름은 붙이지 않는다.
@@ -445,9 +445,10 @@ export function setExpression(avatar, expr) {
   const u = avatar.userData
   u.expression = expr
   const P = u.parts
-  P.mouthSmile.visible = expr === 'smile'
-  P.mouthHappy.visible = expr === 'happy'
-  P.mouthWave.visible = expr === 'wave'
+  // 2026-12-03: 공식 GLB 몸(얼굴은 텍스처)에는 코드 눈·입이 없다 → 있는 것만 바꾼다
+  if (P.mouthSmile) P.mouthSmile.visible = expr === 'smile'
+  if (P.mouthHappy) P.mouthHappy.visible = expr === 'happy'
+  if (P.mouthWave) P.mouthWave.visible = expr === 'wave'
   syncEyes(avatar)
 }
 export function setBlink(avatar, on) {
@@ -457,13 +458,14 @@ export function setBlink(avatar, on) {
 function syncEyes(avatar) {
   const u = avatar.userData
   const closed = u.expression === 'happy' || u.blink
-  u.parts.eyesOpen.visible = !closed
-  u.parts.eyesClosed.visible = closed
+  if (u.parts.eyesOpen) u.parts.eyesOpen.visible = !closed
+  if (u.parts.eyesClosed) u.parts.eyesClosed.visible = closed
 }
 
 // 손 흔들기: t 초 (0 = 팔 내림 → 0.3초에 올림 → 흔듦). 오른팔(-x)을 든다
 export function poseWave(avatar, t) {
   const arm = avatar.userData.parts.armR
+  if (!arm) return // GLB 몸: 팔 뼈 자세는 avatarGlb 의 wave() 가 맡는다
   if (t < 0) { arm.rotation.set(0, 0, 0); return }
   const up = Math.min(1, t / 0.3)
   const e = up * up * (3 - 2 * up)
@@ -474,6 +476,7 @@ export function poseWave(avatar, t) {
 export function poseBreath(avatar, phase) {
   const s = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2)
   const P = avatar.userData.parts
+  if (!P.torso) return // GLB 몸
   const sy = 1 + 0.03 * s
   P.torso.scale.set(1 - 0.01 * s, sy, 1 - 0.01 * s)
   P.torso.position.y = 0.3 * (1 - sy)
