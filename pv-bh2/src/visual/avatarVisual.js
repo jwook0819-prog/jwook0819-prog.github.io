@@ -5,7 +5,10 @@ import { buildWith, ITEM_HELPERS } from './avatarBuild.js'
 
 export { ITEM_HELPERS }
 // 파일이 없거나 늘어도 깨지지 않는다 (빌드 때 glob 이 모은다)
-const MODS = import.meta.glob('./avatarItems_*.js', { eager: true })
+import * as m1 from './avatarItems_basic.js'
+import * as m2 from './avatarItems_country.js'
+import * as m3 from './avatarItems_fancy.js'
+const MODS = { './avatarItems_basic.js': m1, './avatarItems_country.js': m2, './avatarItems_fancy.js': m3 }
 let REG = null
 export const itemRegistry = () => (REG ||= mergeItemModules(MODS))
 
