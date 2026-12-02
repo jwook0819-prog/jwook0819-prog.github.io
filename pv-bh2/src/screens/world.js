@@ -16,6 +16,7 @@ import { getSupport, markSupportSeen } from '../iap.js'
 
 // 섬 상징 (48x48, 외곽선 네이비 3D 토이 랜드마크)
 const SYM = {
+  boomhill: '<circle cx="24" cy="24" r="14" fill="#1d88e8" stroke="#2b1e4a" stroke-width="2"/><path d="M16 24 Q24 16 32 24" stroke="#fff" stroke-width="2" fill="none"/>',
   korea: '<path d="M4 25c10-8 30-8 40 0l-2 5c-8-4-28-4-36 0z" fill="#2b1e4a"/><path d="M8 23c8-5 24-5 32 0l-1.5 3.5c-6-3-22-3-29 0z" fill="#3fc9a8"/><rect x="12" y="27" width="4" height="12" rx="1" fill="#e05353" stroke="#2b1e4a" stroke-width="1.8"/><rect x="32" y="27" width="4" height="12" rx="1" fill="#e05353" stroke="#2b1e4a" stroke-width="1.8"/><rect x="19" y="30" width="10" height="9" rx="1" fill="#fff6e5" stroke="#2b1e4a" stroke-width="1.8"/><circle cx="34" cy="11" r="5" fill="#ffc93c" stroke="#2b1e4a" stroke-width="2"/>', // 경복궁 기와 한옥 마루 + 단청 기둥 + 보름달
   japan: '<path d="M12 36L24 16l12 20z" fill="#e8f3ff" stroke="#2b1e4a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 23l4-7 4 7-2 1-2-1.5-2 1.5z" fill="#ffffff"/><path d="M7 18h34M10 22h28M15 18v22M33 18v22" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="9" r="4.5" fill="#ff3b56"/>', // 후지산 설경 + 붉은 신사 도리이 (Torii Gate) + 붉은 해
   france: '<path d="M24 6l3.5 13h5L39 42h-6L24 29l-9 13H9l6.5-23h5z" fill="#ffe9c4" stroke="#2b1e4a" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 26h16M19 19h10M24 29v-5" stroke="#2b1e4a" stroke-width="2"/><circle cx="24" cy="6" r="2.2" fill="#ffc93c" stroke="#2b1e4a" stroke-width="1.5"/>', // 3단 입체 에펠탑
@@ -78,7 +79,7 @@ function planeSvg(special = false) {
 
 // 나라 i → i+1 항로 기하: 가로는 날짜변경선을 넘더라도 짧은 쪽(±MAP_W/2 이내)으로 이어지게 x2 를 보정한다. 제어점은 위로 볼록
 const PT = {}
-for (const c of COUNTRIES) PT[c.id] = project(...LATLON[c.id])
+for (const c of COUNTRIES) if (LATLON[c.id]) PT[c.id] = project(...LATLON[c.id])
 PT.sponsor = project(...SUPPORT_LATLON)
 function routeGeom(i) {
   return geomBetween(PT[COUNTRIES[i].id], PT[COUNTRIES[i + 1].id])
