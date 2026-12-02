@@ -3,9 +3,9 @@
 //    → 저장 구조가 늘지 않고, 이미 가진 사람에게 두 번 주지 않는다.
 //  - 우편은 열려 있는 기간(크리스마스 시즌 12/1~1/10, 테스트 빌드는 항상)에만 보이고 받을 수 있다. 받은 아이템은 시즌이 끝나도 그대로 가진다.
 //  - 코인·결제와 무관한 무료 선물이다(지갑·결제 코드를 건드리지 않는다).
-import { owns, ensure, equipItem } from './avatar/avatar.js?v=8'
-import { itemOf } from './avatar/avatarData.js?v=8'
-import { inXmasSeason, XMAS_GIFT_ID, XMAS_OUTFIT_IDS } from './village/theme.js?v=8'
+import { owns, ensure, equipItem } from './avatar/avatar.js?v=9'
+import { itemOf } from './avatar/avatarData.js?v=9'
+import { inXmasSeason, XMAS_GIFT_ID, XMAS_OUTFIT_IDS } from './village/theme.js?v=9'
 
 export const MAILS = [
   {

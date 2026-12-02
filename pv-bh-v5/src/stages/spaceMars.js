@@ -4,8 +4,8 @@
 //              ufo(작은/중간, korea bokju 역할) · astrobear(포인트, korea magpie 역할, 우주 공통 재사용) · marsking(보스, korea tiger 역할)
 // avgTries·목표 개수는 STAGE_RULES.md 3절 난이도 곡선 표를 그대로 따른다(1~20번). 20번만 boss:true.
 // 배치는 layout.js 의 결정적 함수로만 만든다(무작위 없음). 이 파일은 fx(모래 매몰)·gravity·theme 를 넣지 않는다(space.js 에서 통합).
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope, MAGPIE_YAW } from './layout.js?v=8'
-import { finishStages } from './finish.js?v=8'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope, MAGPIE_YAW } from './layout.js?v=9'
+import { finishStages } from './finish.js?v=9'
 
 const Y0 = 0.03 // 바닥층 인형 원점 높이
 const EXZ = 0.6 // 출구 칸막이 둘레: 이 값 이상인 칸(x, z 모두)은 비운다

@@ -1,7 +1,7 @@
 // 캐릭터 3D 조립 입구: 외형 설정 + 착용 아이템 → THREE.Group. 아이템 시각은 avatarItems_*.js 파일들이 맡는다(없어도 몸만 그려진다).
 // 계약: 각 avatarItems_*.js 는 `export const ITEM_VISUALS = { '<아이템id>': (av, helpers) => ({ covers: [...], dispose?: fn }) | void }`
-import { mergeItemModules } from './avatarRegistry.js?v=8'
-import { buildWith, ITEM_HELPERS } from './avatarBuild.js?v=8'
+import { mergeItemModules } from './avatarRegistry.js?v=9'
+import { buildWith, ITEM_HELPERS } from './avatarBuild.js?v=9'
 
 export { ITEM_HELPERS }
 // 파일이 없거나 늘어도 깨지지 않는다 (빌드 때 glob 이 모은다)
