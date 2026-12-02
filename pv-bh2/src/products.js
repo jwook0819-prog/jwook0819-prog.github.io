@@ -10,7 +10,7 @@ import { PRODUCT_TYPES_BRAZIL, PRODUCT_TUNING_BRAZIL } from './products_brazil.j
 import { PRODUCT_TYPES_AUSTRALIA, PRODUCT_TUNING_AUSTRALIA } from './products_australia.js'
 import { PRODUCT_TYPES_NEWZEALAND, PRODUCT_TUNING_NEWZEALAND } from './products_newzealand.js'
 import { PRODUCT_TYPES_CANADA, PRODUCT_TUNING_CANADA } from './products_canada.js'
-import { PRODUCTS_BOOMHILL, TUNING_BOOMHILL, BOOMHILL_ITEMS } from './products_boomhill.js'
+import { PRODUCTS_BOOMHILL, TUNING_BOOMHILL, BOOMHILL_ITEMS } from './products_boomhill.js?v=2'
 import { EXTRA_COLLIDERS } from './colliderPatches.js'
 
 // 원호 위에 작은 공 n 개를 붙인 고리 충돌체 (수평 고리: 집게 발이 구멍으로 들어가 걸 수 있다)

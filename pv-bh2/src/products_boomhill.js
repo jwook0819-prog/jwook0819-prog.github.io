@@ -99,9 +99,15 @@ export const PRODUCTS_BOOMHILL = {
   },
 }
 
+const BH_BASE_TUNE = { dens: 1.0, friction: 0.65, restitution: 0.15, angularDamping: 0.6 }
 export const TUNING_BOOMHILL = {
-  friction: 0.65, // 부드러운 봉제 피규어 마찰
-  restitution: 0.15, // 젤리 같은 미세 반발
+  dao: { ...BH_BASE_TUNE },
+  bazzi: { ...BH_BASE_TUNE },
+  dizni: { ...BH_BASE_TUNE },
+  marid: { ...BH_BASE_TUNE },
+  kephi: { ...BH_BASE_TUNE },
+  uni: { ...BH_BASE_TUNE },
+  lodumani: { ...BH_BASE_TUNE, dens: 1.35 },
 }
 
 export const DESC_BOOMHILL = {
