@@ -17,7 +17,7 @@ import { BUILDERS_BRAZIL } from './products_brazil_visual.js'
 import { BUILDERS_AUSTRALIA } from './products_australia_visual.js'
 import { BUILDERS_NEWZEALAND } from './products_newzealand_visual.js'
 import { BUILDERS_CANADA } from './products_canada_visual.js'
-import { BUILDERS_BOOMHILL } from './buildersBoomhill.js'
+import { BUILDERS_BOOMHILL } from './buildersBoomhill.js?v=2'
 import { createBoomhillGlbSystem, isBoomhillGlb } from './boomhillGlb.js'
 import { createKeyringSystem, makeStaticKeyring } from './keyringSim.js'
 
