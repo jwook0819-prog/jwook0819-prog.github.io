@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { buildAvatar, HAIR_STYLES, SKIN_TONES, HAIR_COLORS, applyCovers, countTriangles } from '../visual/avatarBody.js'
 import { CATALOG, CATALOG_BY_ID, STARTER_SET } from '../avatar/avatarData.js'
 
-const mods = import.meta.glob('../visual/avatarItems_*.js', { eager: true })
+const mods = {}.glob('../visual/avatarItems_*.js', { eager: true })
 const VIS = {}
 for (const m of Object.values(mods)) Object.assign(VIS, m.ITEM_VISUALS || {})
 
