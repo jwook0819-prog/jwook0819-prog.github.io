@@ -1,0 +1,365 @@
+/* 상점 > 커스텀 > 캐릭터 탭 (screens/shopChar.js) + 아이템 상세 팝업 (screens/shopItemPopup.js)
+   위계: 상위 탭(큰 알약 48px) > 하위 탭 [집게][캐릭터](44px) > 필터(보조 32px, 옅은 배경+얇은 테두리) > 아이템 카드(3열 작은 카드) */
+.pg-body.sc-on {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(8px + var(--safe-bottom));
+}
+.pg-body.sc-on .claw-subtab {
+  min-height: 44px;
+}
+.pg-body.sc-on > .claw-subtabs {
+  flex: 0 0 auto;
+}
+.sc {
+  flex: 1 0 300px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sc-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sc-main[hidden] {
+  display: none;
+}
+
+/* 필터: 한 줄에 보조 토글 두 개(높이 32px, 글자 12px). 누르면 버튼 바로 아래(.up 이면 위)로 선택지가 펼쳐진다 */
+.sc-filter {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  padding: 2px 4px 2px;
+}
+.sc-dd {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.sc-tog {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1.5px solid rgba(43, 30, 74, 0.38);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+/* 눈에 보이는 높이는 32px, 터치 영역은 위아래 투명 패딩으로 44px 를 채운다 */
+.sc-tog::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0; /* 테두리 안쪽 기준이라 32+16 = 48px ≥ 44px */
+}
+.sc-tog-t {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-tog-ar {
+  flex: none;
+  font-size: 10px;
+}
+.sc-tog.on {
+  border-color: var(--navy);
+  background: var(--gold);
+  font-weight: 800;
+}
+.sc-tog.open {
+  background: #fff;
+  border-color: var(--navy);
+}
+.sc-tog.open.on {
+  background: var(--gold);
+}
+.sc-tog.open .sc-tog-ar {
+  transform: rotate(180deg);
+}
+.sc-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border: 1.5px solid var(--navy);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(43, 30, 74, 0.5);
+}
+.sc-dd.up .sc-menu {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.sc-opt {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.sc-opt.on {
+  background: var(--gold);
+  font-weight: 800;
+}
+
+/* 그리드: 작은 카드 3열 */
+.sc-gridwrap {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 3px 4px 4px;
+}
+.sc-gridwrap::-webkit-scrollbar {
+  display: none;
+}
+/* 앱 전체 규칙(* { touch-action: none })이 카드·버튼까지 덮으므로 목록과 모든 자식에 세로 팬을 다시 허용 */
+.sc-gridwrap,
+.sc-gridwrap * {
+  touch-action: pan-y;
+}
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.sc-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+.sc-card {
+  --g: #a7b0bf;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-height: 96px;
+  padding: 4px 3px 5px;
+  box-sizing: border-box;
+  border: 2px solid var(--g);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--font-body);
+}
+/* --g: 테두리색, --gt: 등급 글자색(흰 바탕에서 대비 4.5:1 이상) */
+.sc-card { --gt: #565f70; }
+.sc-card.g-common { --g: #a7b0bf; --gt: #565f70; }
+.sc-card.g-uncommon { --g: #3fbf6a; --gt: #1c7a3b; }
+.sc-card.g-rare { --g: #3d9bff; --gt: #1d5fc0; }
+.sc-card.g-epic { --g: #9b5cff; --gt: #6a2fc9; }
+.sc-card.g-legend { --g: #ffb020; --gt: #8a5600; }
+.sc-card.equipped {
+  background: #eafaf0;
+}
+.sc-card:active {
+  transform: translateY(1px);
+}
+.sc-grade {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 13px;
+  color: var(--gt);
+}
+.sc-check {
+  position: absolute;
+  top: 1px;
+  right: 5px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 15px;
+  color: #1c9a50;
+}
+.sc-thumb {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+}
+.sc-img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+.sc-img[hidden],
+.sc-emoji[hidden] {
+  display: none;
+}
+.sc-emoji {
+  font-size: 26px;
+}
+.sc-name {
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+  /* 긴 이름(영어 등)은 두 줄까지 보여 준다 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.sc-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 15px;
+  opacity: 0.9;
+}
+.sc-coinico {
+  width: 14px;
+  height: 14px;
+}
+
+/* 만들기 전 한 줄 안내(아이템 목록은 그대로 보인다) */
+.sc-need {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(43, 30, 74, 0.08);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.sc-need[hidden] {
+  display: none;
+}
+
+/* ---- 상세 팝업 ---- */
+.sheet.sc-pop {
+  width: min(340px, 90vw);
+}
+.sc-pop .sc-stage {
+  position: relative;
+  height: clamp(170px, 30vh, 260px);
+  border: var(--line);
+  border-radius: 18px;
+  background: #fff6e5;
+  box-shadow: 0 3px 0 var(--navy);
+  overflow: hidden;
+}
+.sc-stage canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.sc-fb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sc-fb[hidden],
+.sc-fb-face[hidden] {
+  display: none;
+}
+.sc-fb-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+}
+.sc-pop-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 10px 0 12px;
+}
+.sc-pop-meta {
+  --g: #a7b0bf;
+}
+.sc-pop-meta.g-uncommon { --g: #3fbf6a; }
+.sc-pop-meta.g-rare { --g: #3d9bff; }
+.sc-pop-meta.g-epic { --g: #9b5cff; }
+.sc-pop-meta.g-legend { --g: #ffb020; }
+.sc-pop-grade {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 2px solid var(--g);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.sc-pop-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 22px;
+  font-weight: 900;
+}
+.sc-pop-price .sc-coinico {
+  width: 22px;
+  height: 22px;
+}
+.sc-pop-state {
+  font-size: 17px;
+}
+.sc-pop-state.done {
+  color: #1c9a50;
+}
+.sc-pop-note {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.8;
+  line-height: 1.35;
+}
+.sc-pop-btns {
+  display: flex;
+  gap: 10px;
+}
+.sc-pop-btns .pp-btn {
+  min-height: 48px;
+  font-size: 17px;
+  padding: 0 6px;
+}
+@media (max-height: 700px) {
+  .sc-pop .sc-stage {
+    height: clamp(140px, 28vh, 190px);
+  }
+  .sc-pop-info {
+    margin: 6px 0 8px;
+    gap: 2px;
+  }
+}
