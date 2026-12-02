@@ -1,4 +1,4 @@
-import { STAGES_BOOMHILL, BOOMHILL_NAME } from './stages/boomhill.js'
+import { STAGES_BOOMHILL, BOOMHILL_NAME } from './stages/boomhill.js?v=bust1'
 // 스테이지 데이터와 퀘스트·별 계산
 import { LANG } from './config.js'
 import { questProductName, PRODUCT_TYPES } from './products.js'
