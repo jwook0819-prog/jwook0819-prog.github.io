@@ -428,7 +428,7 @@
         padding: 5px 22px 5px 24px;
         border: 3px solid var(--ink);
         border-radius: 6px;
-        background: linear-gradient(#ff7a96, #e8325a);
+        background: linear-gradient(#ff6347, #e02438);
         box-shadow: 0 4px 0 var(--ink);
         font-family: var(--font-title, 'Jua', 'Malgun Gothic', sans-serif);
         font-size: clamp(14px, 4.4vw, 19px);
@@ -444,7 +444,7 @@
       /* --- 인형뽑기 기계: 분홍 캐비닛 = .ld-stage (크기 컨테이너). 위 전광판 / 가운데 유리 상자(.mc-glass, 또 하나의 크기 컨테이너) / 아래 조작부.
          집게 하강은 #loading 의 --ld-p(0~1)로, 잡기는 #loading.ld-grab 으로 움직인다 (transform 만) --- */
       .ld-dolls { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; padding: clamp(8px, 1.8dvh, 16px) 18px clamp(14px, 2dvh, 20px); display: flex; align-items: center; justify-content: center; }
-      .ld-stage { position: relative; width: 100%; max-width: 400px; height: 100%; max-height: 600px; box-sizing: border-box; container-type: size; display: flex; flex-direction: column; border: 4px solid var(--ink); border-radius: 22px 22px 14px 14px; background: linear-gradient(#ff9ccb, #ff69a8); box-shadow: 0 5px 0 var(--ink), inset 0 3px 0 rgba(255, 255, 255, 0.45); }
+      .ld-stage { position: relative; width: 100%; max-width: 400px; height: 100%; max-height: 600px; box-sizing: border-box; container-type: size; display: flex; flex-direction: column; border: 4px solid var(--ink); border-radius: 22px 22px 14px 14px; background: linear-gradient(#56ccf2, #1d88e8); box-shadow: 0 5px 0 var(--ink), inset 0 3px 0 rgba(255, 255, 255, 0.45); }
       .mc-head { flex: none; height: clamp(14px, 7cqh, 26px); display: flex; align-items: center; justify-content: center; gap: clamp(8px, 4cqw, 18px); }
       .mc-head i { width: clamp(6px, 2.6cqw, 10px); aspect-ratio: 1; border-radius: 50%; background: #fff3a0; box-shadow: 0 0 0 1.5px var(--ink); animation: ld-bulb 1.2s ease-in-out infinite alternate; }
       .mc-head i:nth-child(even) { animation-delay: 0.6s; }

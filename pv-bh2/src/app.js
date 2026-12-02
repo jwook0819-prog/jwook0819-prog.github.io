@@ -4,7 +4,7 @@
 
 
 import RAPIER from '@dimforge/rapier3d-compat'
-import pkg from '../package.json'
+const pkg = { version: '0.2.0' }
 import * as store from './storage.js'
 import { applyRefill, STAR_REWARD, refundInserted, stashInserted, restoreLeft, reconcileInserted } from './economy.js'
 import { initAudio, sfx } from './audio.js'
