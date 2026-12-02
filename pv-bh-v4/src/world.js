@@ -5,7 +5,7 @@ import { rw } from './rules.js'
 import { isUnlimited } from './testMode.js'
 import { SERVER_ON } from './server/config.js'
 import { claim } from './server/sync.js'
-import { stageCount, hasStage } from './stage.js'
+import { stageCount, hasStage } from './stage.js?v=bust2'
 import { hasCountryUnlock } from './iap.js'
 import { openedByProgress } from './shopRules.js'
 

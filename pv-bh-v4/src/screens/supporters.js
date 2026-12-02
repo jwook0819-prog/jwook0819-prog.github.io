@@ -5,7 +5,7 @@
 import * as store from '../storage.js'
 import { h } from '../ui/dom.js'
 import { t, pick, getLang } from '../ui/i18n.js'
-import { countryName } from '../stage.js'
+import { countryName } from '../stage.js?v=bust2'
 import { pageHead } from '../ui/page.js'
 import { popupShell } from '../ui/popup.js'
 import { getSupport } from '../iap.js'

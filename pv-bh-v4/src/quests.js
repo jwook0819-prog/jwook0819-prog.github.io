@@ -3,7 +3,7 @@
 import * as store from './storage.js'
 import { gameNow } from './clock.js'
 import { PRODUCT_TYPES } from './products.js'
-import { stageCount } from './stage.js'
+import { stageCount } from './stage.js?v=bust2'
 import { ownedKinds, COUNTRY_ITEMS } from './collection.js'
 import { clearedCount, COUNTRIES } from './world.js'
 import { spaceTotalStars, spaceClearedStageCount } from './stages/space.js'

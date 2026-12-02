@@ -5,7 +5,7 @@ import { h, icon, starsRow } from '../ui/dom.js'
 import { t, pick } from '../ui/i18n.js'
 import { createCurrencyBar } from '../ui/currency.js'
 import { isUnlimited } from '../testMode.js'
-import { stageCount, countryName } from '../stage.js'
+import { stageCount, countryName } from '../stage.js?v=bust2'
 import { isUnlocked, currentCountry } from '../world.js'
 import { spaceGateProgress } from '../spaceGate.js'
 

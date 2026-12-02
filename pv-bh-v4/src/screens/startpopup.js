@@ -4,7 +4,7 @@ import { h, icon, starsRow } from '../ui/dom.js'
 import { t, pick, getLang } from '../ui/i18n.js'
 import { popupShell } from '../ui/popup.js'
 import { ruleLine, INTRO } from '../fxIntro.js'
-import { questText, questIcons, questProgress, starPlaysText, anyIconIds } from '../stage.js'
+import { questText, questIcons, questProgress, starPlaysText, anyIconIds } from '../stage.js?v=bust2'
 
 export function startPopup(ctx) {
   return ({ no }) => {
