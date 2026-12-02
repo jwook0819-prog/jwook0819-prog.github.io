@@ -20,6 +20,7 @@ import { PRODUCT_DESC_SPACE_JUPITER } from './products_space_jupiter.js'
 
 // 나라별 상품 (나라마다 6종. 미국·브라질은 다음 업데이트)
 export const COUNTRY_ITEMS = {
+  boomhill: ['dao', 'bazzi', 'dizni', 'marid', 'kephi', 'uni', 'lodumani'],
   korea: ['mongle', 'songpyeon', 'rabbit', 'bokju', 'magpie', 'tiger'],
   japan: JAPAN_ITEMS,
   france: ['macaron', 'croissant', 'baguette', 'bulldog', 'rooster', 'macatower'],

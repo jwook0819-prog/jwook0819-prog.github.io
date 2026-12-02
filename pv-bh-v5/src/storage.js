@@ -34,7 +34,7 @@ export const SAVE_VERSION = 5
 // (칸이 모자라면 그 번호의 별이 저장되지 않고 별 코인이 NaN 이 되므로 상한은 항상 실제 스테이지 수 이상이어야 한다 — tools/check_stages.mjs 가 검사)
 export const STAGES_PER_COUNTRY = MAX_STAGES
 export const KOREA_STAGES = STAGES_PER_COUNTRY // 호환용 별칭. 새 코드는 STAGES_PER_COUNTRY 를 쓴다
-export const COUNTRY_IDS = ['korea', 'japan', 'france', 'usa', 'brazil', 'australia', 'newzealand', 'canada'] // world.js COUNTRIES 와 같은 순서 (world.js 가 이 파일을 불러와서 여기에 둔다)
+export const COUNTRY_IDS = ['boomhill', 'korea', 'japan', 'france', 'usa', 'brazil', 'australia', 'newzealand', 'canada'] // world.js COUNTRIES 와 같은 순서 (world.js 가 이 파일을 불러와서 여기에 둔다)
 const perCountry = (f) => Object.fromEntries(COUNTRY_IDS.map((c) => [c, f()]))
 // stages/space.js SPACE_PLANET_IDS 와 같은 목록. COUNTRY_IDS 와 같은 이유로 여기 따로 둔다(stages/space.js 가 이 파일을 불러와서 쓴다 — 순환 참조 방지)
 const SPACE_PLANET_IDS = ['moon', 'mars', 'jupiter', 'saturn']
