@@ -93,16 +93,16 @@ const layout10 = pinned(
 )
 
 const STAGES_RAW = [
-  { num: 1, name: { ko: '붐힐 광장 첫 걸음', en: 'Boomhill Square' }, target: 'dao', count: 1, cost: 10, stars: [2, 3], items: layout1 },
-  { num: 2, name: { ko: '배찌의 낮잠 공원', en: "Bazzi's Nap Park" }, target: 'bazzi', count: 1, cost: 10, stars: [2, 3], items: layout2 },
-  { num: 3, name: { ko: '디지니의 꽃밭', en: "Dizni's Flower Bed" }, target: 'dizni', count: 1, cost: 15, stars: [3, 4], items: layout3 },
-  { num: 4, name: { ko: '마리드의 리본 가게', en: "Marid's Ribbon Shop" }, target: 'marid', count: 1, cost: 15, stars: [3, 4], items: layout4 },
-  { num: 5, name: { ko: '케피의 간식 창고', en: "Kephi's Snack Storage" }, target: 'kephi', count: 1, cost: 20, stars: [3, 5], items: layout5 },
-  { num: 6, name: { ko: '아기 우니의 장난감', en: "Baby Uni's Toy Box" }, target: 'uni', count: 1, cost: 20, stars: [3, 5], items: layout6 },
-  { num: 7, name: { ko: '크레이지파크 물풍선', en: 'Crazy Park Balloons' }, target: 'dao', count: 2, cost: 25, stars: [4, 6], items: layout7 },
-  { num: 8, name: { ko: '버블 아레나', en: 'Bubble Arena' }, target: 'dizni', count: 2, cost: 25, stars: [4, 6], items: layout8 },
-  { num: 9, name: { ko: '해적단의 기습', en: 'Pirates Ambush' }, target: 'kephi', count: 2, cost: 30, stars: [5, 7], items: layout9 },
-  { num: 10, name: { ko: '대왕 해적 로두마니', en: 'Boss Lodumani' }, target: 'lodumani', count: 1, cost: 50, stars: [4, 6], items: layout10, boss: true },
+  { num: 1, name: { ko: '붐힐 광장 첫 걸음', en: 'Boomhill Square' }, target: 'dao', count: 1, cost: 10, stars: [2, 3], layout: layout1, quest: { type: 'count', product: 'dao', count: 1 }, avgTries: 3 },
+  { num: 2, name: { ko: '배찌의 낮잠 공원', en: "Bazzi's Nap Park" }, target: 'bazzi', count: 1, cost: 10, stars: [2, 3], layout: layout2, quest: { type: 'count', product: 'bazzi', count: 1 }, avgTries: 3 },
+  { num: 3, name: { ko: '디지니의 꽃밭', en: "Dizni's Flower Bed" }, target: 'dizni', count: 1, cost: 15, stars: [3, 4], layout: layout3, quest: { type: 'count', product: 'dizni', count: 1 }, avgTries: 4 },
+  { num: 4, name: { ko: '마리드의 리본 가게', en: "Marid's Ribbon Shop" }, target: 'marid', count: 1, cost: 15, stars: [3, 4], layout: layout4, quest: { type: 'count', product: 'marid', count: 1 }, avgTries: 4 },
+  { num: 5, name: { ko: '케피의 간식 창고', en: "Kephi's Snack Storage" }, target: 'kephi', count: 1, cost: 20, stars: [3, 5], layout: layout5, quest: { type: 'count', product: 'kephi', count: 1 }, avgTries: 5 },
+  { num: 6, name: { ko: '아기 우니의 장난감', en: "Baby Uni's Toy Box" }, target: 'uni', count: 1, cost: 20, stars: [3, 5], layout: layout6, quest: { type: 'count', product: 'uni', count: 1 }, avgTries: 5 },
+  { num: 7, name: { ko: '크레이지파크 물풍선', en: 'Crazy Park Balloons' }, target: 'dao', count: 2, cost: 25, stars: [4, 6], layout: layout7, quest: { type: 'count', product: 'dao', count: 2 }, avgTries: 6 },
+  { num: 8, name: { ko: '버블 아레나', en: 'Bubble Arena' }, target: 'dizni', count: 2, cost: 25, stars: [4, 6], layout: layout8, quest: { type: 'count', product: 'dizni', count: 2 }, avgTries: 6 },
+  { num: 9, name: { ko: '해적단의 기습', en: 'Pirates Ambush' }, target: 'kephi', count: 2, cost: 30, stars: [5, 7], layout: layout9, quest: { type: 'count', product: 'kephi', count: 2 }, avgTries: 7 },
+  { num: 10, name: { ko: '대왕 해적 로두마니', en: 'Boss Lodumani' }, target: 'lodumani', count: 1, cost: 50, stars: [4, 6], layout: layout1, quest: { type: 'count', product: 'dao', count: 1 }, avgTries: 30, boss: true },
 ]
 
-export const STAGES_BOOMHILL = finishStages(STAGES_RAW, 'boomhill', BOOMHILL_NAME)
+export const STAGES_BOOMHILL = finishStages('boomhill', STAGES_RAW)
