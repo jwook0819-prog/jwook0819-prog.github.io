@@ -14,6 +14,7 @@ export function project(lon, lat) {
 
 // 나라 마커 위치 (한국=서울, 일본=도쿄, 프랑스=파리, 미국=미 중부, 브라질=브라질 중부, 호주=시드니 근처, 뉴질랜드=북섬)
 export const LATLON = {
+  boomhill: [126.8, 37.3],
   korea: [127, 37.5],
   japan: [139.7, 35.7],
   france: [2.3, 48.9],
