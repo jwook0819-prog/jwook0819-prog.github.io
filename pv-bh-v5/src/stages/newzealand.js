@@ -3,8 +3,8 @@
 //   바람은 인형이 아니라 집게에만 작용한다(이동 단계, 16번부터는 하강 중 절반 = drop 0.5). 쥐기·상승·운반 중에는 없다. 3번은 출구 쪽 순풍(돕는 방향), 11번부터 출구 반대쪽(225°)이 섞인다.
 //   돌풍 간격은 4초 아래로 내리지 않는다(이동 제한 15초와 겹침). 기획서 15번 '두 방향 교대'는 엔진이 한 스테이지에 풍향 하나만 지원해 한 방향으로 대신했다.
 // 배치는 layout.js 의 결정적 함수만 쓴다(무작위 없음). 쉬운 스테이지는 1번 하나뿐.
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, makeSlope } from './layout.js?v=24'
-import { finishStages } from './finish.js?v=24'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, makeSlope } from './layout.js?v=25'
+import { finishStages } from './finish.js?v=25'
 
 export const NEWZEALAND_NAME = { ko: '뉴질랜드', en: 'New Zealand' }
 

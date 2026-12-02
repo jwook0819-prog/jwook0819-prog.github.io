@@ -1,12 +1,12 @@
 // 구매 내역 팝업: 상품 · 주문번호 · 구매일 목록 + [구매 복원]. 기록은 iap.js (omg.iap 의 log)
-import { h } from '../ui/dom.js?v=24'
-import { t } from '../ui/i18n.js?v=24'
-import { popupShell } from '../ui/popup.js?v=24'
-import { getPurchaseLog, restore, getPaidLots, getLostLots } from '../iap.js?v=24'
-import { lotView } from '../wallet.js?v=24'
-import { IAP_PRODUCTS, REMOVE_ADS_ID, PREMIUM_PASS_ID, ATTEND_PLUS_OWNER_ID, UNLOCK_COUNTRIES, ENT_UNLOCK, UNLOCK_ALL_ID } from '../iapConfig.js?v=24'
-import { COUNTRIES } from '../world.js?v=24'
-import { pick } from '../ui/i18n.js?v=24'
+import { h } from '../ui/dom.js?v=25'
+import { t } from '../ui/i18n.js?v=25'
+import { popupShell } from '../ui/popup.js?v=25'
+import { getPurchaseLog, restore, getPaidLots, getLostLots } from '../iap.js?v=25'
+import { lotView } from '../wallet.js?v=25'
+import { IAP_PRODUCTS, REMOVE_ADS_ID, PREMIUM_PASS_ID, ATTEND_PLUS_OWNER_ID, UNLOCK_COUNTRIES, ENT_UNLOCK, UNLOCK_ALL_ID } from '../iapConfig.js?v=25'
+import { COUNTRIES } from '../world.js?v=25'
+import { pick } from '../ui/i18n.js?v=25'
 
 const pad = (n) => String(n).padStart(2, '0')
 const fmtDate = (at) => {

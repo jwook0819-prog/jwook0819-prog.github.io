@@ -4,9 +4,9 @@
 //   얼음판은 출구 칸막이에서 1.2 이상 떨어뜨린다(조작 없이 얼음 때문에 출구로 흘러들지 않게, check_stages 가 검사). 16번부터는 1.5 이상(출구 앞은 얼음 없음 = 밀어 넣기가 쉬워지지 않게).
 //   얼음 위 인형은 판 두께만큼 올려 놓는다(onIceLift). 후반 빈 바닥 채우기(finish.js)로 늘어난 인형도 같은 규칙으로 올린다.
 // 배치는 layout.js 의 결정적 함수만 쓴다(무작위 없음). 쉬운 스테이지는 1번 하나뿐.
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, makeSlope } from './layout.js?v=24'
-import { finishStages } from './finish.js?v=24'
-import { iceProps, onIce, ICE_THICK } from '../fx.js?v=24'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, makeSlope } from './layout.js?v=25'
+import { finishStages } from './finish.js?v=25'
+import { iceProps, onIce, ICE_THICK } from '../fx.js?v=25'
 
 export const CANADA_NAME = { ko: '캐나다', en: 'Canada' }
 const Y0 = 0.03

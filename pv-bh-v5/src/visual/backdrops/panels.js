@@ -1,5 +1,5 @@
 // 기계 뒷판(유리 안쪽 맨 뒤) 나라별 풍경 일러스트 — 인형이 돋보이도록 채도·대비를 낮춘 중명도 그림 (512x576, 한 장)
-import { makeCanvas, canvasTex, rng, vgrad, poly, disc, ell, glow, puff, leaf, TAU } from './draw.js?v=24'
+import { makeCanvas, canvasTex, rng, vgrad, poly, disc, ell, glow, puff, leaf, TAU } from './draw.js?v=25'
 
 const W = 512
 const H = 576

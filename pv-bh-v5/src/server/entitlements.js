@@ -1,8 +1,8 @@
 // 서버가 알려 준 '광고 제거 소유'·'오늘 남은 보상형 광고 횟수'·'광고 지급 누계(adSeq)' 의 기기 캐시.
 // 서버 모드에서 iap.js hasRemoveAds() 와 ads.js 남은 횟수 표시가 이 값을 쓴다 (정본은 서버, 판정·상한 강제도 서버).
 // 저장: 게임 저장과 별개 키 'iapSrv'. 갱신: bootstrap 의 wallet, verifyPurchase·restorePurchases·adRewardStatus·claimAdFreeReward 응답 (모두 같은 모양 {removeAds, adSeq, ads})
-import * as store from '../storage.js?v=24'
-import { AD_POLICY } from '../adConfig.js?v=24'
+import * as store from '../storage.js?v=25'
+import { AD_POLICY } from '../adConfig.js?v=25'
 
 const KEY = 'iapSrv'
 const load = () => store.loadValue(KEY, null) || {}

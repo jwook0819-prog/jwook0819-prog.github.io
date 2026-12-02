@@ -4,17 +4,17 @@
 // 캐릭터 그림은 visual/avatarSnap.js 가 메인 렌더러를 빌려 찍는다(선택이 바뀔 때만 다시 찍고, 이미 찍은 것은 캐시). 안 되면 이모지 얼굴.
 // 안드로이드 백 버튼: 첫 단계는 무시, 그 외는 이전 단계(만들기를 우회해 나갈 수 없다). 단 기존 이용자가 팝업의 [만들기]로 들어왔으면 첫 단계에서 닫을 수 있다. 로딩 중에는 무시. 중간에 앱을 끄면 저장 안 함.
 
-import { h, icon } from '../ui/dom.js?v=24'
-import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=24'
-import * as store from '../storage.js?v=24'
-import { finishMake } from '../avatar/avatar.js?v=24'
-import { HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=24'
-import * as F from '../avatar/makeFlow.js?v=24'
-import { openCharPurchase } from './charBuy.js?v=24'
+import { h, icon } from '../ui/dom.js?v=25'
+import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=25'
+import * as store from '../storage.js?v=25'
+import { finishMake } from '../avatar/avatar.js?v=25'
+import { HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, NAME_DEFAULT, BOOMHILL_CHARS, BODY_COLORS } from '../avatar/avatarData.js?v=25'
+import * as F from '../avatar/makeFlow.js?v=25'
+import { openCharPurchase } from './charBuy.js?v=25'
 
 const SIZE = 240 // 그림 크기(가로 px, 세로는 4:3 비율로 더 큼). 한 크기만 써서 캐시를 아낀다
 let snapLib = null
-const loadSnap = () => (snapLib ||= import('../visual/avatarSnap.js?v=24'))
+const loadSnap = () => (snapLib ||= import('../visual/avatarSnap.js?v=25'))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const afterPaint = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))) // 로딩 표시가 실제로 그려진 뒤에 무거운 일을 시작
 
@@ -227,7 +227,7 @@ export function avatarMakeScreen(ctx) {
     function render() {
       const s = m.step
       root.dataset.step = String(s)
-      ;[...dots.children].forEach((d, i) => d.classList.toggle('on', i === s))
+      ;[...dots.children].forEach((d, i) => { d.hidden = F.isCharLook(m) && i > F.STEP_CHAR; d.classList.toggle('on', i === s) })
       dots.setAttribute('aria-label', t('mkStepOf', { n: s + 1 }))
       title.textContent = [t('mkName'), t('mkGender'), t('mkCharTitle'), t('mkSkin'), m.look ? t('mkLook') : t('mkHair')][s]
       // 그림 자리: 성별=카드 안에 한 쌍, 그 외=한 명(속옷 차림 몸)

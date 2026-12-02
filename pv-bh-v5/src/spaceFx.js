@@ -8,7 +8,7 @@
 // 상태는 product 객체에 새 필드(_floatBaseY·_floatPhase·buried·buryTimer·buryContacts·buryCooldown·debrisLoad)를
 // 직접 얹어 쓴다 — products.js 의 { typeId, body, scale, acquired, home } 를 건드리지 않고 덧붙이는 것이라
 // 이 필드를 쓰지 않는 다른 나라 스테이지에는 영향이 없다.
-import { STEP } from './config.js?v=24'
+import { STEP } from './config.js?v=25'
 
 // ---------- 우주맵 전체 공통 — 출구 근처 흡입(2026-11-16 사용자 지시: "이런 인형들이 출구에서 안 들어가, 우주맵은
 // 출구근처에 빨아들이는 기능 넣어야 할듯" — 집게가 출구 쪽으로 데려가도 모서리에 걸리거나 튕겨서 구멍 밖으로 빠지는
