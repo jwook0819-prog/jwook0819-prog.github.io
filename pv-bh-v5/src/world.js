@@ -1,13 +1,13 @@
 // 나라 목록과 해금·클리어 규칙 (docs/WORLD_TOUR.md, MONETIZATION.md 4-1). 무작위 없음.
 // 해금 = 앞 나라 클리어만. 한국·일본·프랑스·미국·브라질이 모두 열려 있다(available). 아직 안 만든 나라는 해금돼도 "곧 열려요".
-import * as store from './storage.js?v=14'
-import { rw } from './rules.js?v=14'
-import { isUnlimited } from './testMode.js?v=14'
-import { SERVER_ON } from './server/config.js?v=14'
-import { claim } from './server/sync.js?v=14'
-import { stageCount, hasStage } from './stage.js?v=14'
-import { hasCountryUnlock } from './iap.js?v=14'
-import { openedByProgress } from './shopRules.js?v=14'
+import * as store from './storage.js?v=15'
+import { rw } from './rules.js?v=15'
+import { isUnlimited } from './testMode.js?v=15'
+import { SERVER_ON } from './server/config.js?v=15'
+import { claim } from './server/sync.js?v=15'
+import { stageCount, hasStage } from './stage.js?v=15'
+import { hasCountryUnlock } from './iap.js?v=15'
+import { openedByProgress } from './shopRules.js?v=15'
 
 // clearReward: 나라 클리어 보상(1회) · setReward: 나라 도감 6종 완성 보상(1회). 수치는 옛 값에 rules.js 의 rw()(절반)를 적용
 export const COUNTRIES = [

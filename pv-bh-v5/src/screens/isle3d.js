@@ -1,7 +1,7 @@
 // 후원자의 섬(비밀의 섬) 3D 공간 환경 및 조이스틱 컨트롤러
 // Three.js 기반 실시간 3D 열대 섬 렌더링, 4대 초호화 입체 트로피, 고대 신전 & 차원 포탈, 내 커스텀 캐릭터, 터치 오빗&핀치 줌
 import * as THREE from 'three'
-import { buildFromState } from '../visual/avatarVisual.js?v=14'
+import { buildFromState } from '../visual/avatarVisual.js?v=15'
 
 // 4대 트로피 전시대 3D 좌표 및 설정 — 제단 가는 길 오른쪽에 5.5m 간격 일렬 (동→은→금→다이아, 길 폭 ±5.25 밖)
 // 언덕 구간(z<-2)은 슬로프 높이에서 0.15 낮춰 아랫쪽 받침대가 뜨지 않게 한다

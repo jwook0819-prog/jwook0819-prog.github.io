@@ -2,8 +2,8 @@
 // 배치는 layout.js 의 결정적 함수로만 만든다(무작위 없음). 난이도 = 목표 개수·종류(goals)·배치·인형 크기(scale)·gripScale.
 // 프랑스 특징: 진열 선반·서랍 계단·칸막이 담장·피라미드 탑(층층 쌓임). 목표는 마카롱·크루아상·불독·바게트 위주, 키 큰 수탉은 방해 인형(7·9번 목표 제외).
 // 쉬운 스테이지(구조물 없음·16개 이하·간격 1.2 이상·크기 변형 없음)는 1번 하나뿐.
-import { bossPile, gridLayer, ringLayer, assign, pinned, bigAt, exitZone, withScale, makeSlope } from './layout.js?v=14'
-import { finishStages } from './finish.js?v=14'
+import { bossPile, gridLayer, ringLayer, assign, pinned, bigAt, exitZone, withScale, makeSlope } from './layout.js?v=15'
+import { finishStages } from './finish.js?v=15'
 
 export const FRANCE_NAME = { ko: '프랑스', en: 'France' }
 

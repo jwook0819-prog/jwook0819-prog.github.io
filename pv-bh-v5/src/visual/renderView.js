@@ -8,10 +8,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
-import { createBackdrop } from './countryBackdrop.js?v=14'
-import { LAYOUT } from './cabinet.js?v=14'
-import { setProductFx } from './productVisual.js?v=14'
-import { pickPixelRatio } from '../perf.js?v=14'
+import { createBackdrop } from './countryBackdrop.js?v=15'
+import { LAYOUT } from './cabinet.js?v=15'
+import { setProductFx } from './productVisual.js?v=15'
+import { pickPixelRatio } from '../perf.js?v=15'
 
 export const QUALITY = {
   // exposure: 노출(낮음 0.8 유지, 높음은 후처리·광택으로 늘어난 밝기를 상쇄). sheenScale/coatScale: 높음에서 원래 값에 곱하는 비율

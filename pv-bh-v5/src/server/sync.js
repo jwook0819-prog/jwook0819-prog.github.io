@@ -1,13 +1,13 @@
 // 서버 응답 → 기기 캐시(storage.js) 반영 + 정산 재시도 큐 + 앱 시작 연결(initServer).
 // 서버 모드에서 코인·별·나라 클리어·유지 개수·이어 센 판 수는 서버 값이 정본이고, 기기 저장은 '마지막으로 본 값'을 보여 주는 캐시다.
-import * as store from '../storage.js?v=14'
-import { COUNTRY_IDS, STAGES_PER_COUNTRY } from '../storage.js?v=14'
-import { isUnlimited } from '../testMode.js?v=14'
-import { FB_PROJECT_ID } from './config.js?v=14'
-import * as api from './api.js?v=14'
-import { srv } from './state.js?v=14'
-import { applyWalletExtras } from './entitlements.js?v=14'
-import { ServerError } from './http.js?v=14'
+import * as store from '../storage.js?v=15'
+import { COUNTRY_IDS, STAGES_PER_COUNTRY } from '../storage.js?v=15'
+import { isUnlimited } from '../testMode.js?v=15'
+import { FB_PROJECT_ID } from './config.js?v=15'
+import * as api from './api.js?v=15'
+import { srv } from './state.js?v=15'
+import { applyWalletExtras } from './entitlements.js?v=15'
+import { ServerError } from './http.js?v=15'
 
 const clone = (o) => JSON.parse(JSON.stringify(o))
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v)

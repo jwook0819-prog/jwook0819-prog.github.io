@@ -1,7 +1,7 @@
 // 원격 공지 팝업: 제목·본문은 textContent 로만 넣는다(HTML 주입 없음). 닫으면 onClose 로 본 공지를 기록한다
-import { h } from '../ui/dom.js?v=14'
-import { t } from '../ui/i18n.js?v=14'
-import { popupShell } from '../ui/popup.js?v=14'
+import { h } from '../ui/dom.js?v=15'
+import { t } from '../ui/i18n.js?v=15'
+import { popupShell } from '../ui/popup.js?v=15'
 
 export function noticePopup(ctx) {
   return ({ title, body, onClose }) => {

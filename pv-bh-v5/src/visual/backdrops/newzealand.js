@@ -2,7 +2,7 @@
 // 키 큰 나무고사리(잎은 펼친 모양만), 풍향 자루·바람개비·나무 울타리·풀밭 위 양, 바람에 날리는 나뭇잎
 // (그리지 않는 것: 원뿔 모양 단독 화산·지열 증기·간헐천·호비튼풍 둥근 문·스카이타워·마오리 조각/문양·말린 고사리 새순 소용돌이·은고사리 로고·지진/갈라진 땅)
 import * as THREE from 'three'
-import { TAU, rng, poly, disc, ell, hazeOver, wrapDraw, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, flowerPatch } from './draw.js?v=14'
+import { TAU, rng, poly, disc, ell, hazeOver, wrapDraw, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, flowerPatch } from './draw.js?v=15'
 
 const Y0 = FLOOR_Y
 

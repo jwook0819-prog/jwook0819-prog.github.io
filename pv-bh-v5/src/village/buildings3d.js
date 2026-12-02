@@ -1,8 +1,8 @@
 // 마을 건물 5채 + 집 안 모습. 건물마다 모양이 다르다. 모두 기본 도형(상자·원통·원뿔·구)으로 만들고 재질은 공용으로 쓴다.
 // 로컬 좌표: 건물 중심이 (0,0,0), 폭 w 는 x, 깊이 d 는 z, 앞면(문)은 +z. 호출하는 쪽이 facing 에 맞춰 돌린다.
 import * as THREE from 'three'
-import { HOUSE } from './layout.js?v=14'
-import { makeSignTexture, makeLabelSprite } from './labels.js?v=14'
+import { HOUSE } from './layout.js?v=15'
+import { makeSignTexture, makeLabelSprite } from './labels.js?v=15'
 
 export function createKit({ track, labels = [] }) {
   const mats = new Map()
