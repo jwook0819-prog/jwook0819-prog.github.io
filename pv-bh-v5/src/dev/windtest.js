@@ -1,6 +1,6 @@
 // 개발 전용 (windtest.html): 돌풍 세기를 고정해 windFx 를 몇 초 돌린 뒤 멈춘다. 캡처 도구가 window.__windDone 을 기다린다.
 // 파라미터: gust(0~1, 기본 1), ang(라디안, 기본 0.3 = 오른쪽 살짝 아래), secs(기본 1.6)
-import { createWindFx } from './../visual/windFx.js?v=22'
+import { createWindFx } from './../visual/windFx.js?v=23'
 
 const q = new URLSearchParams(location.search)
 const gust = Number(q.get('gust') ?? 1)

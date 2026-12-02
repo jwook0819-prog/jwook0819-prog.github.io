@@ -1,7 +1,7 @@
 // 코드로 그리는 텍스처 모음 (캔버스 → Three.js 텍스처). 외부 이미지 파일 없음.
 // 모두 작게(최대 1024×512) 만들어 모바일 메모리를 아낀다.
 import * as THREE from 'three'
-import { PALETTE } from './palette.js?v=22'
+import { PALETTE } from './palette.js?v=23'
 
 function canvas(w, h) {
   const c = document.createElement('canvas')

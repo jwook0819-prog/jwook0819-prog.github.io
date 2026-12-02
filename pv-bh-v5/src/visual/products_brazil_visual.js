@@ -1,7 +1,7 @@
 // 브라질 상품 6종 모델 (productVisual.js 의 BUILDERS 에 합쳐 쓴다). 타원체·막대·원뿔·고리를 정점 색으로 칠해 하나로 합친 지오메트리.
 // 부품 치수는 products_brazil.js 의 충돌체 바깥선에 맞췄다 (충돌체보다 0.03 넘게 굵게 그리지 않는다).
 // 모든 부품은 본체와 맞닿거나 살짝 파묻히게 만든다 — tools/check_visual_parts.mjs 로 '떨어진 부품 0' 을 확인한다. 공용 도구는 partsKit.js.
-import { makeParts, eyes, smile, crown, addKeyring, blot } from './partsKit.js?v=22'
+import { makeParts, eyes, smile, crown, addKeyring, blot } from './partsKit.js?v=23'
 
 const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 

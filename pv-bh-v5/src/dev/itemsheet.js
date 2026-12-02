@@ -1,10 +1,10 @@
 // 개발 전용 아이템 시트 (itemsheet.html). avatarItems_*.js 의 ITEM_VISUALS 를 전부 모아 여러 각도·머리형·피부톤·조합으로 한 장에 찍는다.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildAvatar, HAIR_STYLES, SKIN_TONES, HAIR_COLORS, applyCovers, countTriangles } from '../visual/avatarBody.js?v=22'
-import { CATALOG, CATALOG_BY_ID, STARTER_SET } from '../avatar/avatarData.js?v=22'
+import { buildAvatar, HAIR_STYLES, SKIN_TONES, HAIR_COLORS, applyCovers, countTriangles } from '../visual/avatarBody.js?v=23'
+import { CATALOG, CATALOG_BY_ID, STARTER_SET } from '../avatar/avatarData.js?v=23'
 
-const mods = { '../visual/avatarItems_basic.js': await import('../visual/avatarItems_basic.js?v=22'), '../visual/avatarItems_boomhill.js': await import('../visual/avatarItems_boomhill.js?v=22'), '../visual/avatarItems_country.js': await import('../visual/avatarItems_country.js?v=22'), '../visual/avatarItems_fancy.js': await import('../visual/avatarItems_fancy.js?v=22'), '../visual/avatarItems_fun.js': await import('../visual/avatarItems_fun.js?v=22') }
+const mods = { '../visual/avatarItems_basic.js': await import('../visual/avatarItems_basic.js?v=23'), '../visual/avatarItems_boomhill.js': await import('../visual/avatarItems_boomhill.js?v=23'), '../visual/avatarItems_country.js': await import('../visual/avatarItems_country.js?v=23'), '../visual/avatarItems_fancy.js': await import('../visual/avatarItems_fancy.js?v=23'), '../visual/avatarItems_fun.js': await import('../visual/avatarItems_fun.js?v=23') }
 const VIS = {}
 for (const m of Object.values(mods)) Object.assign(VIS, m.ITEM_VISUALS || {})
 

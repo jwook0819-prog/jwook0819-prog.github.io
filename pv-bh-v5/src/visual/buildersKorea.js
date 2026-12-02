@@ -1,6 +1,6 @@
 // 한국 상품 6종 모델 (partsKit 조립 도구). productVisual.js 가 BUILDERS 에 합친다.
 // 원칙: 모든 부품은 본체와 맞닿거나 살짝 파묻힌다(tools/check_visual_parts.mjs korea 로 '떨어진 부품 0' 확인). 충돌체(products.js)는 그대로.
-import { makeParts, eyes, smile, hangLoop, addKeyring } from './partsKit.js?v=22'
+import { makeParts, eyes, smile, hangLoop, addKeyring } from './partsKit.js?v=23'
 
 const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 

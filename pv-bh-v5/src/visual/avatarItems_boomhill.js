@@ -1,6 +1,6 @@
 // 붐힐마을 코스튬 7종 (2026-12): 다오 헬멧 · 배찌 후드 · 물풍선 머리핀 · 붐힐 아케이드 점퍼 · 루찌 코인 목걸이 · 크아 블록 가방 · 물풍선 다발.
 // 계약은 avatarItems_basic.js 와 같다: ITEM_VISUALS[id] = (av) => ({ covers, dispose, update? }). 텍스처 0장, 도형 조합만 쓴다.
-import { itemKit } from './avatarItemKit.js?v=22'
+import { itemKit } from './avatarItemKit.js?v=23'
 
 const SIDES = [[1, 'L'], [-1, 'R']]
 const TORSO = { c: [0, 0.62, 0], r: [0.265, 0.3, 0.245] }
