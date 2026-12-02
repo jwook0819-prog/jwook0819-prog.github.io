@@ -3,7 +3,7 @@
 // 모든 부품은 본체와 맞닿거나 살짝 파묻히게 만든다 — tools/check_visual_parts.mjs canada 로 '떨어진 부품 0' 을 확인한다. 공용 도구는 partsKit.js.
 // 2026-10-29 재설계: 실물 사진(자료/인형_참고사진 ca_*.jpg)의 시그니처를 반영 (기준서 docs/art/인형_디자인기준_2026-10-29.md)
 // 금지: 국기형 단풍잎(시럽 병 라벨은 물방울 무늬만), 리그·팀 로고, 상표 컵·실제 시럽 브랜드 병, 의류 브랜드 비버 로고, 음료 광고 곰(빨간 스카프·병), 원주민 상징
-import { makeParts, eyes, smile, blot } from './partsKit.js?v=11'
+import { makeParts, eyes, smile, blot } from './partsKit.js?v=14'
 
 // 박새(북미박새): 크림색 둥근 몸(r 0.32) + 회색 등·날개 + 황갈색 옆구리 + 검은 모자·턱받이에 하얀 볼의 머리(r 0.21) + 짧은 검은 부리 + 뒤로 뻗은 꼬리깃(충돌 상자 z -0.4) + 가는 발
 function buildChickadee() {

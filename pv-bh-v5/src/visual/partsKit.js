@@ -3,7 +3,7 @@
 // globalThis.__PARTS_HOOK 는 tools/check_visual_parts.mjs 가 부품 목록을 받아 가려고 쓰는 검사용 훅이다 (평소엔 undefined).
 import * as THREE from 'three'
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
-import { applyBaked } from './partPatches.js?v=11'
+import { applyBaked } from './partPatches.js?v=14'
 
 const Z = new THREE.Vector3(0, 0, 1)
 const Y = new THREE.Vector3(0, 1, 0)

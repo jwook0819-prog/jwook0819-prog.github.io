@@ -1,7 +1,7 @@
 // 편집기(partedit.html)에서 손으로 맞춘 부품 값 — 코드로 구워 넣은 것 (2026-11-20).
 // 부품 번호 = 그림 함수에서 P.ell/limb/... 가 불린 순서. 종류가 다르면(코드 구조가 바뀜) 그 항목은 무시한다.
 // 값은 원래 인수 위에 덮어쓰는 방식(mergeOverride): 함수(paint)·Quaternion 은 원본을 유지한다.
-import { mergeOverride } from '../dev/parteditCore.js?v=11'
+import { mergeOverride } from '../dev/parteditCore.js?v=14'
 
 export const PART_PATCHES = {
   mongle: {

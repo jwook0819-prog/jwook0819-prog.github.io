@@ -1,6 +1,6 @@
 // 캐릭터 만들기 화면(screens/avatarmake.js)의 단계 로직. 순수 파일(DOM·three 없음) → node 에서 그대로 시험. 기획서 §5-1·§9-2
-import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=11'
-import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=11'
+import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=14'
+import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=14'
 
 // 1 이름 · 2 성별 · 3 붐힐 캐릭터(다오·배찌…) · 4 피부색 · 5 헤어(머리형+머리색). 환영·완성(선물) 화면 없음: 마지막 단계의 [완료]가 저장한다
 // 2026-12: 붐힐마을 캐릭터 스타일을 기본으로 고를 수 있게 'char' 단계를 넣었다(직접 만들기 = look 없음).

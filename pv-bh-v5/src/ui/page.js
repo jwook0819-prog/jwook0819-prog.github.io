@@ -1,7 +1,7 @@
 // 전체 화면 페이지 공통 머리글: [뒤로] · 제목 칩 · 재화 바 줄 (퀘스트·도감·세계 지도·상점)
-import { h, icon } from './dom.js?v=11'
-import { t } from './i18n.js?v=11'
-import { createCurrencyBar } from './currency.js?v=11'
+import { h, icon } from './dom.js?v=14'
+import { t } from './i18n.js?v=14'
+import { createCurrencyBar } from './currency.js?v=14'
 
 export function pageHead(ctx, title, { tone = 'gold', right = null, coinRight = false } = {}) {
   const cbar = createCurrencyBar({ inline: true })

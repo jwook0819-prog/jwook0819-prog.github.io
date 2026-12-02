@@ -35,7 +35,7 @@
 @media (prefers-reduced-motion: reduce) { .sl-claw, .sl-claw i, .sl-claw b, .sl-doll, .sl-cloud, .sl-bar i { animation: none; } }
 
 /* 나라별 그림 모드: 그림이 화면을 채우고(위쪽 로고 보이게 아래에서 잘림), 제목·막대·팁은 맨 아래에 모은다 */
-.sl.art { justify-content: flex-end; gap: 10px; padding: 0 20px calc(34px + env(safe-area-inset-bottom)); background: #2b1e4a var(--sl-art) center center / cover no-repeat; }
+.sl.art { justify-content: flex-end; gap: 10px; padding: 0 20px calc(34px + env(safe-area-inset-bottom)); background-color: #2b1e4a; background-position: center center; background-size: cover; background-repeat: no-repeat; }
 @media (min-aspect-ratio: 1/1) { .sl.art { background-size: auto 100%; } } /* 가로 화면: 세로로 꽉 채우고 양옆은 남색 */
 .sl.art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,34,86,0) 46%, rgba(6,34,86,.42) 72%, rgba(6,34,86,.82) 100%); }
 .sl.art .sl-cloud, .sl.art .sl-machine { display: none; }

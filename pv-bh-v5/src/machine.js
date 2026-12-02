@@ -10,7 +10,7 @@ import {
   OUT_MARGIN,
   PGS_ITERATIONS,
   CONTACT_FREQ,
-} from './config.js?v=11'
+} from './config.js?v=14'
 
 // 출구 구멍의 안쪽 경계 (x, z 모두 이 값 ~ BIN 사이가 출구)
 export const EXIT_INNER = BIN - EXIT_SIZE

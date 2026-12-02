@@ -2,8 +2,8 @@
 // 배치는 layout.js 의 결정적 함수로만 만든다(무작위 없음). 난이도 = 목표 개수·종류(goals)·배치·인형 크기(scale)·gripScale.
 // avgTries: 중앙 실력 평균 판 수 → par 는 finishStages 가 계산. 나라 합계 292판(한국은 첫 나라라 쉬운 편).
 // 쉬운 스테이지(구조물 없음·16개 이하·간격 1.2 이상·크기 변형 없음)는 1번 하나뿐.
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope, MAGPIE_YAW } from './layout.js?v=11'
-import { finishStages } from './finish.js?v=11'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope, MAGPIE_YAW } from './layout.js?v=14'
+import { finishStages } from './finish.js?v=14'
 
 export const KOREA_NAME = { ko: '한국', en: 'Korea' }
 

@@ -3,14 +3,14 @@
 //  카드를 누르면 상세 팝업('shopitem', screens/shopItemPopup.js)에서 3D 미리보기와 구매/장착을 한다. 이 탭에는 캐릭터 미리보기가 없다.
 //  만들기를 끝내지 않았어도 목록은 그대로 보이고(속옷 차림 몸 미리보기) 위에 '캐릭터를 만든 뒤 구매할 수 있어요' 한 줄만 보인다. 여기서 캐릭터를 만들지 않는다(만들기는 첫 접속 팝업·홈·캐릭터 페이지에서만).
 
-import { h, icon } from '../ui/dom.js?v=11'
-import { t, pick } from '../ui/i18n.js?v=11'
-import * as store from '../storage.js?v=11'
-import { AVATAR_ALL } from '../config.js?v=11'
-import { SERVER_ON } from '../server/config.js?v=11'
-import { SLOTS, GRADE_NAME, STARTER_SET } from '../avatar/avatarData.js?v=11'
-import { lookKey } from '../avatar/avatarLook.js?v=11'
-import { cardState, listItems, gradesWithItems, viewAvatar } from '../avatar/tryon.js?v=11'
+import { h, icon } from '../ui/dom.js?v=14'
+import { t, pick } from '../ui/i18n.js?v=14'
+import * as store from '../storage.js?v=14'
+import { AVATAR_ALL } from '../config.js?v=14'
+import { SERVER_ON } from '../server/config.js?v=14'
+import { SLOTS, GRADE_NAME, STARTER_SET } from '../avatar/avatarData.js?v=14'
+import { lookKey } from '../avatar/avatarLook.js?v=14'
+import { cardState, listItems, gradesWithItems, viewAvatar } from '../avatar/tryon.js?v=14'
 
 const SLOT_EMOJI = { hat: '🧢', top: '👕', bottom: '👖', shoes: '👟', acc: '🎒' }
 const n = (v) => v.toLocaleString('en-US')
@@ -33,7 +33,7 @@ export function createShopChar(ctx, { goCoins }) {
   const main = h('div', { class: 'sc-main' }, need, filterBar, gridWrap)
   const el = h('div', { class: 'sc' }, main)
 
-  const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=11').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
+  const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=14').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
 
   // ---------- 아이템 그림 (아이템을 입은 내 캐릭터의 얼굴·상반신 확대 등 기존 그림 찍기) ----------
   function thumbState(a, item) {

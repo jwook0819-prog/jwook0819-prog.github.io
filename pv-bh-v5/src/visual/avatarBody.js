@@ -8,7 +8,7 @@
 //   setPartVisible(avatar, name, visible) / applyCovers(avatar, covers[]) / setExpression / setBlink / poseWave / poseBreath / disposeAvatar / countTriangles
 //   데이터: SKIN_TONES, HAIR_STYLES, HAIR_COLORS, BODY
 import * as THREE from 'three'
-import { makeParts, pt } from './partsKit.js?v=11'
+import { makeParts, pt } from './partsKit.js?v=14'
 
 // ---------- 데이터 ----------
 // 피부톤 6색 (기획서 2-4). 화면에는 색 동그라미만 보이고 번호 외 이름은 붙이지 않는다.
@@ -383,9 +383,10 @@ export function buildAvatar(opts = {}) {
 
   if (look) {
     // 후드: 얼굴 앞을 비운 덮개(정수리·옆·뒤) + 얼굴 피부 패치 + 색색 귀 장식
-    reg('hairCrown', part('hairCrown', (P) => hood.crown(P, hc), { hair: true }), head)
+    // 모자 아이템이 'hairCrown'을 가리므로, 후드 본체(덮개·뒤)는 hairBack 에 둬서 모자를 써도 후드가 남는다.
+    reg('hairCrown', part('hairCrown', (P) => hood.rim(P, hc), { hair: true }), head)
     reg('hairFringe', part('hairFringe', (P) => hood.rim(P, hc), { hair: true }), head)
-    reg('hairBack', part('hairBack', (P) => hood.back(P, hc), { hair: true }), head)
+    reg('hairBack', part('hairBack', (P) => { hood.crown(P, hc); hood.back(P, hc) }, { hair: true }), head)
     reg('hairTails', part('hairTails', (P) => hood.ears(P, hc), { hair: true }), head)
     reg('facePatch', part('facePatch', (P) => hood.face(P, S, SH), { }), head)
   } else {

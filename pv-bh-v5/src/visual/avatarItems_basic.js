@@ -4,7 +4,7 @@
 //   머리형(av.userData.hair)에 따라 가릴 머리카락을 달리한다(모자가 양갈래·똥머리·곱슬·뾰족 머리를 뚫지 않도록).
 // 도구: avatarItemKit.js (타원체·모자 껍데기·띠·무늬). 재질은 몸과 같은 공용 재질.
 import * as THREE from 'three'
-import { itemKit, SHAPES, ellZ, triCount } from './avatarItemKit.js?v=11'
+import { itemKit, SHAPES, ellZ, triCount } from './avatarItemKit.js?v=14'
 
 // ---------- 공용 ----------
 const SIDES = [[1, 'L'], [-1, 'R']] // [x 부호, 왼/오른]
