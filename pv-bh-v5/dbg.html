@@ -3,7 +3,7 @@
   <head>
 <script>
 window.__bootErr=[];
-window.addEventListener('error',function(e){var m=(e&&e.message)||e.type;window.__bootErr.push(m+' @ '+(e.filename||'')+':'+(e.lineno||''));try{document.title='ERR: '+m+' | '+(e.filename||'')+':'+(e.lineno||'')+':'+(e.colno||'')}catch(x){}},true);
+window.addEventListener('error',function(e){var t=e&&e.target;var src=(t&&(t.src||t.href))||'';var m=(e&&e.message)||e.type;var line=src?('RES '+t.tagName+' '+src):(m+' @ '+(e.filename||'')+':'+(e.lineno||'')+':'+(e.colno||''));window.__bootErr.push(line);try{document.title=window.__bootErr.join(' ;; ').slice(0,400)}catch(x){}},true);
 window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;var m=(r&&(r.stack||r.message))||String(r);window.__bootErr.push('REJ '+m);try{document.title='REJ: '+m}catch(x){}});
 </script>
 
