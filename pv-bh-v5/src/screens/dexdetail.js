@@ -1,16 +1,16 @@
 // 도감 상세 시트: 3D 인형을 한 손가락 드래그로 돌려 보기(가만히 두면 천천히 자동 회전). 3D 는 전용 렌더러의 캔버스를 시트에 붙여 쓰고, 안 되면 썸네일 그림이 보인다. 이름·등급·한 줄 설명·획득 수·조각 티어(받기 버튼)·나오는 스테이지
-import * as store from '../storage.js?v=23'
-import { h } from '../ui/dom.js?v=23'
-import { t, pick } from '../ui/i18n.js?v=23'
-import { popupShell } from '../ui/popup.js?v=23'
-import { PRODUCT_TYPES } from '../products.js?v=23'
-import { stageCount } from '../stage.js?v=23'
-import * as C from '../collection.js?v=23'
-import { COUNTRY_ITEMS, SPACE_ITEMS } from '../collection.js?v=23'
-import { COUNTRIES } from '../world.js?v=23'
-import { SPACE_PLANET_IDS, spaceStageCount } from '../stages/space.js?v=23'
-import { PRODUCT_DESC } from '../collection.js?v=23'
-import { gradeTag, TIER_LETTER } from './dex.js?v=23'
+import * as store from '../storage.js?v=24'
+import { h } from '../ui/dom.js?v=24'
+import { t, pick } from '../ui/i18n.js?v=24'
+import { popupShell } from '../ui/popup.js?v=24'
+import { PRODUCT_TYPES } from '../products.js?v=24'
+import { stageCount } from '../stage.js?v=24'
+import * as C from '../collection.js?v=24'
+import { COUNTRY_ITEMS, SPACE_ITEMS } from '../collection.js?v=24'
+import { COUNTRIES } from '../world.js?v=24'
+import { SPACE_PLANET_IDS, spaceStageCount } from '../stages/space.js?v=24'
+import { PRODUCT_DESC } from '../collection.js?v=24'
+import { gradeTag, TIER_LETTER } from './dex.js?v=24'
 
 // 3D 창 한 변 (CSS px). 작은 화면에서는 줄여 처음 열 때 아래 줄이 [닫기]에 가리지 않게 한다 (pages.css .dd-stage 의 --dd-size 와 같은 식)
 const viewSize = () => Math.max(140, Math.min(250, Math.round((window.innerHeight || 640) - 420)))

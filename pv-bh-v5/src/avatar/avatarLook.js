@@ -1,5 +1,5 @@
 // 캐릭터 외형 → 그리기 입력 변환과 그림 캐시 (순수 파일: three·DOM 없음 → node 에서 그대로 시험). 기획서 §7-3
-import { HAIR_IDS, SLOTS, BODIES, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS } from './avatarData.js?v=23'
+import { HAIR_IDS, SLOTS, BODIES, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS } from './avatarData.js?v=24'
 
 // 저장값 hairColor(hc_*) → avatarBody.js 의 머리색 id
 export const HAIR_COLOR_TO_BODY = { hc_brown: 'brown', hc_black: 'black', hc_chestnut: 'chestnut', hc_blonde: 'blond', hc_pink: 'pink', hc_blue: 'blue', hc_red: 'red', hc_mint: 'mint', hc_sky: 'sky', hc_yellow: 'yellow', hc_purple: 'purple' }

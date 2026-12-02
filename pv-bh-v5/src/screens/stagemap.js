@@ -1,13 +1,13 @@
 // 스테이지 길: 노드(나라별 스테이지 수 = 데이터 길이, 최대 20)가 지그재그 길로 이어진 세로 스크롤 화면. 없는 번호는 노드를 그리지 않는다.
 // 노드 상태: 잠김(자물쇠) / 열림(금색, 통통) / 클리어(민트 + 별 0~3). 특별(special)·보스(마지막 번호)는 크게. 열림 규칙 = 이전 스테이지 클리어(별 1개 이상)
-import * as store from '../storage.js?v=23'
-import { h, icon, starsRow } from '../ui/dom.js?v=23'
-import { t, pick } from '../ui/i18n.js?v=23'
-import { createCurrencyBar } from '../ui/currency.js?v=23'
-import { isUnlimited } from '../testMode.js?v=23'
-import { stageCount, countryName } from '../stage.js?v=23'
-import { isUnlocked, currentCountry } from '../world.js?v=23'
-import { spaceGateProgress } from '../spaceGate.js?v=23'
+import * as store from '../storage.js?v=24'
+import { h, icon, starsRow } from '../ui/dom.js?v=24'
+import { t, pick } from '../ui/i18n.js?v=24'
+import { createCurrencyBar } from '../ui/currency.js?v=24'
+import { isUnlimited } from '../testMode.js?v=24'
+import { stageCount, countryName } from '../stage.js?v=24'
+import { isUnlocked, currentCountry } from '../world.js?v=24'
+import { spaceGateProgress } from '../spaceGate.js?v=24'
 
 // 노드 가로 위치(폭 비율). 앞 9개는 기존 배치 그대로, 10~20번은 같은 지그재그를 이어 간다. 마지막 노드(보스)는 항상 중앙
 const XS = [0.3, 0.7, 0.32, 0.68, 0.5, 0.27, 0.7, 0.36, 0.5, 0.7, 0.3, 0.68, 0.34, 0.5, 0.27, 0.7, 0.32, 0.66, 0.5, 0.5]
@@ -92,7 +92,7 @@ export function stageMapScreen(ctx) {
       setSize(W0)
       const W = W0
       const stars = store.get().progress[ctx.country].stars
-      const open = (i) => true // QA_TEMP_UNLOCK // 테스트 빌드: 전 스테이지 열림
+      const open = (i) => isUnlimited() || i === 0 || stars[i - 1] > 0 // 테스트 빌드: 전 스테이지 열림
       road.replaceChildren()
 
       // 배경 장식: 달과 구름 (붐힐맵은 그림이 배경이라 장식을 뺀다)
