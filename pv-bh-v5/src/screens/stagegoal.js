@@ -1,9 +1,9 @@
 // 플레이 중 목표 카드를 누르면 뜨는 상세 팝업: "어떤 인형을 몇 개 뽑는지" 큰 그림+이름으로 보여준다.
 // game.js 의 HUD 칩은 작은 아이콘뿐이라 바쁘게 집는 동안 뭘 모으는지 헷갈린다는 피드백 반영(2026-11-16).
-import { h } from '../ui/dom.js?v=6'
-import { t, pick } from '../ui/i18n.js?v=6'
-import { popupShell } from '../ui/popup.js?v=6'
-import { PRODUCT_TYPES } from '../products.js?v=6'
+import { h } from '../ui/dom.js?v=7'
+import { t, pick } from '../ui/i18n.js?v=7'
+import { popupShell } from '../ui/popup.js?v=7'
+import { PRODUCT_TYPES } from '../products.js?v=7'
 
 export function stageGoalPopup(ctx) {
   return ({ rows, have, count, text, anyIcons }) => {

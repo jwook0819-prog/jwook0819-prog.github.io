@@ -1,12 +1,12 @@
 // 전시 공방 화면 (nav 'studio'): 수집한 인형과 블록을 쌓아 꾸미고, 자동 저장하고, 사진으로 남긴다.
 // 저장은 별도 키(omg_village_v1) — 본 세이브·지갑·결제와 무관.
-import { h } from '../ui/dom.js?v=6'
-import { pageHead } from '../ui/page.js?v=6'
-import { getLang } from '../ui/i18n.js?v=6'
-import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=6'
-import { createStudio } from '../village/studio3d.js?v=6'
-import { BLOCKS, load, save, createEmpty, score, blockCount, dollCount, GRID, MAX_H } from '../village/studioModel.js?v=6'
-import { effectiveOwned, demoAll } from '../village/demoOwn.js?v=6'
+import { h } from '../ui/dom.js?v=7'
+import { pageHead } from '../ui/page.js?v=7'
+import { getLang } from '../ui/i18n.js?v=7'
+import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=7'
+import { createStudio } from '../village/studio3d.js?v=7'
+import { BLOCKS, load, save, createEmpty, score, blockCount, dollCount, GRID, MAX_H } from '../village/studioModel.js?v=7'
+import { effectiveOwned, demoAll } from '../village/demoOwn.js?v=7'
 
 const L = {
   ko: { title: '전시 공방', build: '🧱 쌓기', doll: '🧸 인형', erase: '🧹 지우기', rotate: '🔄 돌리기', photo: '📷', reset: '🗑', resetSure: '정말?', score: '전시 점수', blocks: '블록', dolls: '인형',

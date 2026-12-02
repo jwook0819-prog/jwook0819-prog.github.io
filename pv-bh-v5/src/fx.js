@@ -21,8 +21,8 @@
 //     warn      풍향 자루 예고 길이(초). 없으면 0.6
 //     drop      하강 중 풍속 배율 0~1 (없으면 1. 0 = 하강 중엔 안 불어 피할 수 있음, 0.5 = 절반)
 //   집게의 '이동'·'하강' 단계에만 작용하고 쥐기·상승·운반 중엔 없다. 인형·바닥·카메라·기계는 흔들지 않는다. 구역(zone)이 없어 applyFx 는 아무것도 안 한다.
-import { STEP } from './config.js?v=6'
-import { EXIT_POS } from './machine.js?v=6'
+import { STEP } from './config.js?v=7'
+import { EXIT_POS } from './machine.js?v=7'
 
 export const FX_WARN = 0.4 // 박자 직전 예고(패드가 점점 밝아지는) 길이 (초)
 export const FX_PULSE = 0.15 // 박자 순간 번쩍임 길이 (초)

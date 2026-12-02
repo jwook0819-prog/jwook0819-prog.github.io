@@ -1,12 +1,12 @@
 // 첫 실행 연령 확인 화면 (설계: docs/경영/연령확인_화면설계_v3.md). 연·월 2열 휠, 기본값 없음, 세로 전용.
 //  - 화면 문구에 기준 나이·광고·혜택을 쓰지 않는다. 판정(adult/child/unknown)만 age.js 가 저장하고, 고른 연·월은 판정 직후 버린다.
 //  - 문구는 ui/i18n.js (ag* 키, 한국어·English). 열 순서는 DOM 순서를 바꿔 Tab·낭독 순서가 화면 순서와 같게 한다 (ko: 연→월, en: 월→연).
-import { h } from '../ui/dom.js?v=6'
-import { popupShell } from '../ui/popup.js?v=6'
-import { t, getLang, setLang } from '../ui/i18n.js?v=6'
-import * as store from '../storage.js?v=6'
-import { judge, validYM, setAgeGroup } from '../age.js?v=6'
-import { TERMS_URL, PRIVACY_URL } from '../supportConfig.js?v=6'
+import { h } from '../ui/dom.js?v=7'
+import { popupShell } from '../ui/popup.js?v=7'
+import { t, getLang, setLang } from '../ui/i18n.js?v=7'
+import * as store from '../storage.js?v=7'
+import { judge, validYM, setAgeGroup } from '../age.js?v=7'
+import { TERMS_URL, PRIVACY_URL } from '../supportConfig.js?v=7'
 
 const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const EN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

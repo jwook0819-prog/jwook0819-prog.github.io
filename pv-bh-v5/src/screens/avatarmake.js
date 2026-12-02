@@ -3,12 +3,12 @@
 // [완료]를 누르면 바로 '생성 중…' 로딩을 띄우고, 저장과 홈 캐릭터 그림(2프레임) 찍기를 그 뒤에 한다 → 홈이 뜰 때 이미 캐시가 있다(최소 0.4초 · 최대 6초, 실패해도 홈으로).
 // 캐릭터 그림은 visual/avatarSnap.js 가 메인 렌더러를 빌려 찍는다(선택이 바뀔 때만 다시 찍고, 이미 찍은 것은 캐시). 안 되면 이모지 얼굴.
 // 안드로이드 백 버튼: 첫 단계는 무시, 그 외는 이전 단계(만들기를 우회해 나갈 수 없다). 단 기존 이용자가 팝업의 [만들기]로 들어왔으면 첫 단계에서 닫을 수 있다. 로딩 중에는 무시. 중간에 앱을 끄면 저장 안 함.
-import { h, icon } from '../ui/dom.js?v=6'
-import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=6'
-import * as store from '../storage.js?v=6'
-import { finishMake } from '../avatar/avatar.js?v=6'
-import { HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, NAME_DEFAULT } from '../avatar/avatarData.js?v=6'
-import * as F from '../avatar/makeFlow.js?v=6'
+import { h, icon } from '../ui/dom.js?v=7'
+import { t, pick, getLang, onLangChange } from '../ui/i18n.js?v=7'
+import * as store from '../storage.js?v=7'
+import { finishMake } from '../avatar/avatar.js?v=7'
+import { HAIR_IDS, HAIR_NAMES, HAIR_COLORS, SKIN_COLORS, NAME_DEFAULT } from '../avatar/avatarData.js?v=7'
+import * as F from '../avatar/makeFlow.js?v=7'
 
 const SIZE = 240 // 그림 크기(가로 px, 세로는 4:3 비율로 더 큼). 한 크기만 써서 캐시를 아낀다
 let snapLib = null

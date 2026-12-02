@@ -1,10 +1,10 @@
 // 캐릭터 조립 본체 (glob 없음 → node 에서 시험 가능). 레지스트리(아이템 id → 그리기 함수)를 받아 몸 + 착용 아이템을 만든다.
 import * as THREE from 'three'
-import { buildAvatar, applyCovers, disposeAvatar, BODY, SKIN_TONES, HAIR_COLORS, avatarMaterials } from './avatarBody.js?v=6'
-import { makeParts, pt } from './partsKit.js?v=6'
-import { SLOTS } from '../avatar/avatarData.js?v=6'
-import { lookOf } from '../avatar/avatarLook.js?v=6'
-import { attachItems } from './avatarRegistry.js?v=6'
+import { buildAvatar, applyCovers, disposeAvatar, BODY, SKIN_TONES, HAIR_COLORS, avatarMaterials } from './avatarBody.js?v=7'
+import { makeParts, pt } from './partsKit.js?v=7'
+import { SLOTS } from '../avatar/avatarData.js?v=7'
+import { lookOf } from '../avatar/avatarLook.js?v=7'
+import { attachItems } from './avatarRegistry.js?v=7'
 
 // 아이템 그리기 함수가 받는 도구 (계약: (av, helpers) => ({ covers, dispose? }) | void)
 export const ITEM_HELPERS = { THREE, BODY, SKIN_TONES, HAIR_COLORS, makeParts, pt, avatarMaterials }

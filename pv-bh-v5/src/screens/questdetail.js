@@ -1,11 +1,11 @@
 // 퀘스트 상세 팝업: 일일·주간 카드나 업적 줄을 누르면 뜬다. "어떻게 하면 올라가는지"(팁)와
 // 업적은 "다음 단계 미리보기"를 더해 카드에 없던 정보를 보여준다. 받기 버튼도 여기서 그대로 처리
 // (처리 후 팝업을 닫으면 밑의 quests.js show() 가 다시 그려 카드도 같이 갱신된다 — 별도 동기화 불필요).
-import { h, icon } from '../ui/dom.js?v=6'
-import { t } from '../ui/i18n.js?v=6'
-import { popupShell } from '../ui/popup.js?v=6'
-import * as Q from '../quests.js?v=6'
-import * as W from '../weekly.js?v=6'
+import { h, icon } from '../ui/dom.js?v=7'
+import { t } from '../ui/i18n.js?v=7'
+import { popupShell } from '../ui/popup.js?v=7'
+import * as Q from '../quests.js?v=7'
+import * as W from '../weekly.js?v=7'
 
 const ICON_BY_KIND = { drop: 'claw', dolls: 'gift', grade1: 'star', grade2: 'star', grade3: 'crown', kinds: 'book', grab2: 'claw', clear: 'quest', clearNoCont: 'quest' }
 const ICON_BY_WEEKLY = { attend: 'clock', dolls: 'gift', clear: 'quest', drop: 'claw', ads: 'coin', kinds: 'book' }

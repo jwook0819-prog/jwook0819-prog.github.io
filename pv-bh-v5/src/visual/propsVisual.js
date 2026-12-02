@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { PALETTE, materials } from './palette.js?v=6'
+import { PALETTE, materials } from './palette.js?v=7'
 
 const M = materials()
 const gold = new THREE.MeshStandardMaterial({ color: PALETTE.ledYellow, metalness: 0.5, roughness: 0.3 })

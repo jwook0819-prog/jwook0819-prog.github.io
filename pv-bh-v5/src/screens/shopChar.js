@@ -2,14 +2,14 @@
 //  단순한 아이템 목록: 위에 토글 버튼 두 개 한 줄([등급: 전체 ▾] [부위: 전체 ▾], 누르면 아래로 선택지가 펼쳐진다), 아래 2열 큰 카드(그림·이름·등급 색 테두리·가격 또는 '보유').
 //  카드를 누르면 상세 팝업('shopitem', screens/shopItemPopup.js)에서 3D 미리보기와 구매/장착을 한다. 이 탭에는 캐릭터 미리보기가 없다.
 //  만들기를 끝내지 않았어도 목록은 그대로 보이고(속옷 차림 몸 미리보기) 위에 '캐릭터를 만든 뒤 구매할 수 있어요' 한 줄만 보인다. 여기서 캐릭터를 만들지 않는다(만들기는 첫 접속 팝업·홈·캐릭터 페이지에서만).
-import { h, icon } from '../ui/dom.js?v=6'
-import { t, pick } from '../ui/i18n.js?v=6'
-import * as store from '../storage.js?v=6'
-import { AVATAR_ALL } from '../config.js?v=6'
-import { SERVER_ON } from '../server/config.js?v=6'
-import { SLOTS, GRADE_NAME, STARTER_SET } from '../avatar/avatarData.js?v=6'
-import { lookKey } from '../avatar/avatarLook.js?v=6'
-import { cardState, listItems, gradesWithItems, viewAvatar } from '../avatar/tryon.js?v=6'
+import { h, icon } from '../ui/dom.js?v=7'
+import { t, pick } from '../ui/i18n.js?v=7'
+import * as store from '../storage.js?v=7'
+import { AVATAR_ALL } from '../config.js?v=7'
+import { SERVER_ON } from '../server/config.js?v=7'
+import { SLOTS, GRADE_NAME, STARTER_SET } from '../avatar/avatarData.js?v=7'
+import { lookKey } from '../avatar/avatarLook.js?v=7'
+import { cardState, listItems, gradesWithItems, viewAvatar } from '../avatar/tryon.js?v=7'
 
 const SLOT_EMOJI = { hat: '🧢', top: '👕', bottom: '👖', shoes: '👟', acc: '🎒' }
 const n = (v) => v.toLocaleString('en-US')

@@ -1,8 +1,8 @@
 // 개발 전용 아이템 시트 (itemsheet.html). avatarItems_*.js 의 ITEM_VISUALS 를 전부 모아 여러 각도·머리형·피부톤·조합으로 한 장에 찍는다.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildAvatar, HAIR_STYLES, SKIN_TONES, HAIR_COLORS, applyCovers, countTriangles } from '../visual/avatarBody.js?v=6'
-import { CATALOG, CATALOG_BY_ID, STARTER_SET } from '../avatar/avatarData.js?v=6'
+import { buildAvatar, HAIR_STYLES, SKIN_TONES, HAIR_COLORS, applyCovers, countTriangles } from '../visual/avatarBody.js?v=7'
+import { CATALOG, CATALOG_BY_ID, STARTER_SET } from '../avatar/avatarData.js?v=7'
 
 const mods = {}
 const VIS = {}
