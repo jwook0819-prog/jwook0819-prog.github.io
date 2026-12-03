@@ -1,6 +1,6 @@
 // 실시간으로 바꿀 수 있는 흔들림 값. 기본값은 config.js 의 SWAY_* 와 같다.
 // 출시 빌드에는 조절 패널(tunePanel.js)이 들어가지 않으므로 이 값은 항상 기본값 그대로다.
-import { SWAY_PERIOD, SWAY_DAMP, SWAY_DROP_DAMP, SWAY_CARRY_DAMP, SWAY_MAX_ANGLE, SWAY_GAIN } from './config.js?v=35'
+import { SWAY_PERIOD, SWAY_DAMP, SWAY_DROP_DAMP, SWAY_CARRY_DAMP, SWAY_MAX_ANGLE, SWAY_GAIN } from './config.js?v=36'
 
 export const TUNE_DEFAULTS = {
   period: SWAY_PERIOD, // 흔들림 주기(초) = 스프링 강도 (짧을수록 뻣뻣하고 빠름)

@@ -1,11 +1,11 @@
 // 상단 재화 바 (코인 칩 + 다음 충전까지 시간). 저장이 바뀔 때·1초마다 갱신한다. 화면이 사라질 때 destroy() 로 구독을 푼다.
-import * as store from '../storage.js?v=35'
-import { secondsToNext, fmtTime } from '../economy.js?v=35'
-import { holdReason } from '../clock.js?v=35'
-import { h, icon } from './dom.js?v=35'
-import { t } from './i18n.js?v=35'
-import { onTick } from './ticker.js?v=35'
-import { isUnlimited, TEST_COINS_SHOWN } from '../testMode.js?v=35'
+import * as store from '../storage.js?v=36'
+import { secondsToNext, fmtTime } from '../economy.js?v=36'
+import { holdReason } from '../clock.js?v=36'
+import { h, icon } from './dom.js?v=36'
+import { t } from './i18n.js?v=36'
+import { onTick } from './ticker.js?v=36'
+import { isUnlimited, TEST_COINS_SHOWN } from '../testMode.js?v=36'
 
 export function createCurrencyBar({ inline = false } = {}) {
   const num = h('b', { class: 'num' }, '0')

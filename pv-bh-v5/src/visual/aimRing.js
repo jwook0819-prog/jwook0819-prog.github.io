@@ -2,7 +2,7 @@
 // 판정은 결정적(집게 허브와 상품 중심의 수평 거리 ≤ 상품의 aimR). 물리에는 영향 없음 (보이는 모양만)
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=35'
+import { PRODUCT_TYPES } from '../products.js?v=36'
 
 const COLOR_IDLE = new THREE.Color('#ffffff')
 const COLOR_HIT = new THREE.Color('#FFC93C')

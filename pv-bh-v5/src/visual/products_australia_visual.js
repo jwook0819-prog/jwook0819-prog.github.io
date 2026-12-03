@@ -3,7 +3,7 @@
 // 모든 부품은 본체와 맞닿거나 살짝 파묻히게 만든다 — tools/check_visual_parts.mjs australia 로 '떨어진 부품 0' 을 확인한다. 공용 도구는 partsKit.js.
 // 2026-10-29 재설계: 실물 사진(docs/art/인형_디자인기준_2026-10-29.md)의 시그니처를 그대로 반영.
 // 금지: 원주민 무늬(점묘·부메랑)·UGG·산불 연기·특정 제품 포장·유명 캐릭터 옷/모자 조합
-import { makeParts, eyes, smile, blot, pt } from './partsKit.js?v=35'
+import { makeParts, eyes, smile, blot, pt } from './partsKit.js?v=36'
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 

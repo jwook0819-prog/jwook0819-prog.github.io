@@ -3,9 +3,9 @@
 // 홈용 2프레임(기본 / 손 흔들기, 192x256) · 만들기·그리드용 정면 1프레임. 큐·캐시·실패 대체는 avatarSnapCore.js.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildFromState, buildFromStateAsync } from './avatarVisual.js?v=35'
-import { setExpression, poseWave } from './avatarBody.js?v=35'
-import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=35'
+import { buildFromState, buildFromStateAsync } from './avatarVisual.js?v=36'
+import { setExpression, poseWave } from './avatarBody.js?v=36'
+import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=36'
 
 export { HOME_W, HOME_H }
 
@@ -90,7 +90,9 @@ export function createWebglEngine({ makeRenderer } = {}) {
       if (attached) renderer.domElement.remove()
       env?.dispose?.()
       renderer?.dispose?.()
-      renderer?.forceContextLoss?.()
+      // 2026-12-03: forceContextLoss() 를 부르지 않는다. 스냅 캔버스를 새로 만들겠다고 일부러 컨텍스트를
+      // 끊으면 전역 webglcontextlost 처리(errorGuard)가 이를 게임 화면 손실로 보고 새로고침해, 플레이 도중
+      // 홈으로 돌아가는 일이 생겼다. dispose + DOM 제거만 하고 새 렌더러는 다음에 만든다.
     } catch {}
     renderer = env = scene = cam = null
     attached = false

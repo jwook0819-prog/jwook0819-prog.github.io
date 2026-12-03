@@ -4,12 +4,12 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { BIN, CEILING_Y, WALL_OPACITY, PARTITION_HEIGHT } from '../config.js?v=35'
-import { EXIT_INNER, EXIT_POS } from '../machine.js?v=35'
-import { PALETTE, materials } from './palette.js?v=35'
-import { buildCountryDecor, THEME, signStyle } from './cabinetDecor.js?v=35'
-import { countryBackPanel } from './backdrops/panels.js?v=35'
-import { signTexture, SIGN_TEX_W, SIGN_TEX_H, backPanelTexture, arcadePanelTexture, feltTexture, glassTexture } from './textures.js?v=35'
+import { BIN, CEILING_Y, WALL_OPACITY, PARTITION_HEIGHT } from '../config.js?v=36'
+import { EXIT_INNER, EXIT_POS } from '../machine.js?v=36'
+import { PALETTE, materials } from './palette.js?v=36'
+import { buildCountryDecor, THEME, signStyle } from './cabinetDecor.js?v=36'
+import { countryBackPanel } from './backdrops/panels.js?v=36'
+import { signTexture, SIGN_TEX_W, SIGN_TEX_H, backPanelTexture, arcadePanelTexture, feltTexture, glassTexture } from './textures.js?v=36'
 
 // 기계 치수 (보이는 모양 기준)
 export const LAYOUT = {

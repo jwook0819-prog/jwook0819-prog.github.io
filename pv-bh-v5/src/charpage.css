@@ -339,10 +339,33 @@
   flex-direction: row;
   padding: 0 6px;
 }
-.cp-sw {
+/* 2026-12-03: 클래스가 뒤바뀌어 있던 것 수정 — 컨테이너는 .cp-swatches(가로 줄), 스와치는 .cp-sw(32px 원형).
+   전에는 .cp-sw 가 컨테이너용 flex 규칙을 갖고 있어 버튼이 왼쪽 20px 세로 띠로 뭉개졌다. */
+.cp-swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 6px;
+  padding: 2px 2px 4px;
+}
+.cp-sw {
+  position: relative;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+  background: var(--c, #ccc);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease;
+}
+.cp-sw:active {
+  transform: scale(0.92);
+}
+.cp-sw.on {
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12), 0 0 0 3px #fff, 0 0 0 6px #2fa327;
 }
 .cp-dot {
   position: relative;

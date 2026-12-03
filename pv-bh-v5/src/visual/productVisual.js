@@ -1,5 +1,5 @@
-import { isBoomhillGlb, createBoomhillModel } from './boomhillGlb.js?v=35'
-import { BUILDERS_BOOMHILL } from './buildersBoomhill.js?v=35'
+import { isBoomhillGlb, createBoomhillModel } from './boomhillGlb.js?v=36'
+import { BUILDERS_BOOMHILL } from './buildersBoomhill.js?v=36'
 // 상품(봉제 인형) 보이는 모양 — 코드로 만든 토이 모델 + 인스턴싱.
 // 종류마다 부품(구·타원체·고리)을 정점 색으로 칠해 하나의 지오메트리로 합치고, InstancedMesh 로 그린다.
 //  · 본체: 소재별 재질(MeshPhysicalMaterial + 절차 질감 셰이더, 종류(id)당 1개 — MATERIAL_BY_ID) → 종류당 그리기 1회(+그림자 1회)
@@ -10,21 +10,21 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
-import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=35'
-import { PRODUCT_VISUAL_K } from '../config.js?v=35'
-import { BUILDERS_KOREA } from './buildersKorea.js?v=35'
-import { BUILDERS_JAPAN } from './buildersJapan.js?v=35'
-import { BUILDERS_FRANCE } from './products_france_visual.js?v=35'
-import { BUILDERS_USA } from './products_usa_visual.js?v=35'
-import { BUILDERS_BRAZIL } from './products_brazil_visual.js?v=35'
-import { BUILDERS_AUSTRALIA } from './products_australia_visual.js?v=35'
-import { BUILDERS_NEWZEALAND } from './products_newzealand_visual.js?v=35'
-import { BUILDERS_CANADA } from './products_canada_visual.js?v=35'
-import { BUILDERS_SPACE_MOON } from './buildersSpaceMoon.js?v=35'
-import { BUILDERS_SPACE_MARS } from './buildersSpaceMars.js?v=35'
-import { BUILDERS_SPACE_SATURN } from './buildersSpaceSaturn.js?v=35'
-import { BUILDERS_SPACE_JUPITER } from './buildersSpaceJupiter.js?v=35'
-import { createKeyringSystem, makeStaticKeyring } from './keyringSim.js?v=35'
+import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=36'
+import { PRODUCT_VISUAL_K } from '../config.js?v=36'
+import { BUILDERS_KOREA } from './buildersKorea.js?v=36'
+import { BUILDERS_JAPAN } from './buildersJapan.js?v=36'
+import { BUILDERS_FRANCE } from './products_france_visual.js?v=36'
+import { BUILDERS_USA } from './products_usa_visual.js?v=36'
+import { BUILDERS_BRAZIL } from './products_brazil_visual.js?v=36'
+import { BUILDERS_AUSTRALIA } from './products_australia_visual.js?v=36'
+import { BUILDERS_NEWZEALAND } from './products_newzealand_visual.js?v=36'
+import { BUILDERS_CANADA } from './products_canada_visual.js?v=36'
+import { BUILDERS_SPACE_MOON } from './buildersSpaceMoon.js?v=36'
+import { BUILDERS_SPACE_MARS } from './buildersSpaceMars.js?v=36'
+import { BUILDERS_SPACE_SATURN } from './buildersSpaceSaturn.js?v=36'
+import { BUILDERS_SPACE_JUPITER } from './buildersSpaceJupiter.js?v=36'
+import { createKeyringSystem, makeStaticKeyring } from './keyringSim.js?v=36'
 
 // ---------- 부품 조립 도구 ----------
 const Z = new THREE.Vector3(0, 0, 1)
@@ -82,7 +82,7 @@ export function makeParts() {
 }
 
 
-import { buildWithPatches } from './partPatches.js?v=35'
+import { buildWithPatches } from './partPatches.js?v=36'
 const BUILDERS = { ...BUILDERS_BOOMHILL, ...BUILDERS_KOREA, ...BUILDERS_JAPAN, ...BUILDERS_FRANCE, ...BUILDERS_USA, ...BUILDERS_BRAZIL, ...BUILDERS_AUSTRALIA, ...BUILDERS_NEWZEALAND, ...BUILDERS_CANADA, ...BUILDERS_SPACE_MOON, ...BUILDERS_SPACE_MARS, ...BUILDERS_SPACE_SATURN, ...BUILDERS_SPACE_JUPITER }
 
 // ---------- 재질 (소재별 · 절차 생성 질감) ----------
@@ -1069,6 +1069,7 @@ export function createProductViewer() {
   const canvas = renderer.domElement
   canvas.className = 'dd-canvas'
   let sized = 0
+  let disposed = false // 2026-12-03: 도감 상세를 닫으면 컨텍스트를 반납한다(게임 화면과 두 개를 동시에 들고 있으면 WebGL 컨텍스트가 끊기고 화면이 새로고침되던 문제)
 
   // size: CSS px 한 변. 시트를 열 때마다 불러 크기를 맞춘다
   // hgt 를 주면 가로세로가 다른 창(상점 캐릭터 미리보기). 안 주면 정사각형(도감)
@@ -1083,6 +1084,7 @@ export function createProductViewer() {
     sized = size
   }
   function draw(id, yaw) {
+    if (disposed) return
     if (isBoomhillGlb(id)) {
       const def = PRODUCT_TYPES[id] || {}
       const g = charGroups[id]
@@ -1093,6 +1095,7 @@ export function createProductViewer() {
       if (!charPending[id]) {
         charPending[id] = true
         createBoomhillModel(id).then((grp) => {
+          if (disposed) return
           if (grp) charGroups[id] = grp
           charPending[id] = false
           if (lastDrawn === id) draw(id, yaw)
@@ -1111,6 +1114,7 @@ export function createProductViewer() {
   // 인형 말고 다른 3D 그룹(캐릭터)을 그린다: 같은 렌더러·장면을 빌려 쓴다(새 WebGL 컨텍스트를 만들지 않음). 그린 뒤 장면에서 뗀다
   let lastDrawn = null
   function drawGroup(group, yaw, view = {}) {
+    if (disposed) return
     for (const k of PRODUCT_IDS) if (groups[k]) groups[k].visible = false
     const keepFov = cam.fov
     cam.fov = view.fov || 24
@@ -1127,5 +1131,19 @@ export function createProductViewer() {
       cam.updateProjectionMatrix()
     }
   }
-  return { canvas, resize, draw, drawGroup, get renderer() { return renderer }, get size() { return sized } }
+  // 다 쓰면 반납: 캔버스를 떼고 GPU 자원을 돌려준다. forceContextLoss 는 부르지 않는다 (전역 webglcontextlost 경로가 새로고침을 부른다)
+  function dispose() {
+    if (disposed) return
+    disposed = true
+    try {
+      canvas.remove()
+    } catch {}
+    try {
+      renderer.setAnimationLoop(null)
+      renderer.dispose()
+    } catch {}
+    for (const k of Object.keys(groups)) groups[k] = null
+    for (const k of Object.keys(charGroups)) delete charGroups[k]
+  }
+  return { canvas, resize, draw, drawGroup, dispose, get renderer() { return renderer }, get size() { return sized } }
 }

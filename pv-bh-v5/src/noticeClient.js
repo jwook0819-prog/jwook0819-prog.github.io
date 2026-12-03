@@ -1,8 +1,8 @@
 // 원격 공지 가져오기·표시. 정적 JSON 파일을 읽기만 한다(식별값·쿠키·추가 헤더 없음, 실패는 조용히 무시).
-import { NOTICE_JSON_URL } from './supportConfig.js?v=35'
-import { parseNotices, pickNotice, kstToday } from './notice.js?v=35'
-import { getLang } from './ui/i18n.js?v=35'
-import { fetchNoticeRaw } from './noticeFetch.js?v=35'
+import { NOTICE_JSON_URL } from './supportConfig.js?v=36'
+import { parseNotices, pickNotice, kstToday } from './notice.js?v=36'
+import { getLang } from './ui/i18n.js?v=36'
+import { fetchNoticeRaw } from './noticeFetch.js?v=36'
 
 const KEY = 'omg_notice_v1' // 게임 저장(omg_save)과 별도. { seen:[id...](최대 20), checked:'YYYY-MM-DD' }
 const SEEN_MAX = 20

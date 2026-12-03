@@ -2,8 +2,8 @@
 // 배치는 layout.js 의 결정적 함수로만 만든다(무작위 없음). 난이도 = 목표 개수·종류(goals)·배치·인형 크기(scale)·gripScale.
 // 일본 특징: 경사 언덕, 3단 돌계단, 칸막이 장터, 봉수대 탑. 한국보다 목표 수·avgTries 가 약간 높고 gripScale 곡선이 낮다.
 // 쉬운 스테이지(구조물 없음·16개 이하·간격 1.2 이상·크기 변형 없음)는 1번 하나뿐.
-import { bossPile, gridLayer, ringLayer, assign, pinned, bigAt, exitZone, withScale, makeSlope } from './layout.js?v=35'
-import { finishStages } from './finish.js?v=35'
+import { bossPile, gridLayer, ringLayer, assign, pinned, bigAt, exitZone, withScale, makeSlope } from './layout.js?v=36'
+import { finishStages } from './finish.js?v=36'
 
 export const JAPAN_NAME = { ko: '일본', en: 'Japan' }
 
