@@ -88,7 +88,7 @@ export function createRenderView(container, { savedQuality = null, perfLevel = -
   }
   bakeEnvironment()
   new RGBELoader().load(
-    '/env/studio_small_03_256.hdr',
+    './env/studio_small_03_256.hdr',
     (tex) => {
       hdrTex = tex
       hdrTex.mapping = THREE.EquirectangularReflectionMapping

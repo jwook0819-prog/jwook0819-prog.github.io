@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: 'Jua';
-  src: url('/fonts/Jua-Regular.subset.woff2') format('woff2');
+  src: url('../fonts/Jua-Regular.subset.woff2') format('woff2');
   font-weight: 400;
   /* 2026-11-17: iPhone 14 Pro 재현 — swap 은 로드 전 대체 글꼴을 "즉시" 보여주는데, 로고가 그 순간
      textLength(강제 자간)를 먼저 적용해버리면 대체 글꼴 글자가 뭉개진 채로 잠깐(혹은 JS 레이스에 따라
@@ -18,13 +18,13 @@
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('/fonts/Pretendard-Regular.subset.woff2') format('woff2');
+  src: url('../fonts/Pretendard-Regular.subset.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('/fonts/Pretendard-Bold.subset.woff2') format('woff2');
+  src: url('../fonts/Pretendard-Bold.subset.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }

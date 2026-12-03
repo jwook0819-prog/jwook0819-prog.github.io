@@ -1030,7 +1030,7 @@ export function createProductViewer() {
   scene.environmentIntensity = 0.55
   pmrem.dispose()
   new RGBELoader().load(
-    '/env/studio_small_03_256.hdr',
+    './env/studio_small_03_256.hdr',
     (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping
       const pmrem2 = new THREE.PMREMGenerator(renderer)

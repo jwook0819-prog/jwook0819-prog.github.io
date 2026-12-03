@@ -66,7 +66,7 @@ const pmrem = new THREE.PMREMGenerator(renderer)
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
 scene.environmentIntensity = 0.6
 pmrem.dispose()
-new RGBELoader().load('/env/studio_small_03_256.hdr', (tex) => {
+new RGBELoader().load('./env/studio_small_03_256.hdr', (tex) => {
   tex.mapping = THREE.EquirectangularReflectionMapping
   const p2 = new THREE.PMREMGenerator(renderer)
   const old = scene.environment
