@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=34'
+import { PRODUCT_TYPES } from '../products.js?v=35'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<{ scene, animations, normScale, yOffset, rot }> | null
@@ -84,6 +84,21 @@ function loadGlb(id) {
     })
   cache.set(id, p)
   return p
+}
+
+// 도감·상점 미리보기용: 정규화·틴트된 GLB 그룹 하나를 만들어 돌려준다(씬에는 붙이지 않는다)
+export function createBoomhillModel(id) {
+  return loadGlb(id).then((asset) => {
+    if (!asset) return null
+    const clone = SkeletonUtils.clone(asset.scene)
+    clone.scale.setScalar(asset.normScale)
+    clone.rotation.set(asset.rot[0], asset.rot[1], asset.rot[2])
+    clone.position.set(0, asset.yOffset, 0)
+    const wrapper = new THREE.Group()
+    wrapper.name = `boomhill-model-${id}`
+    wrapper.add(clone)
+    return wrapper
+  })
 }
 
 export function createBoomhillGlbSystem(scene) {

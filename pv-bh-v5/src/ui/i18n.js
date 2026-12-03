@@ -1,11 +1,11 @@
 // 화면 문자열 표 (한국어 기본, English 는 주요 버튼·제목만). t('key', {값}) 로 가져온다.
 // 영어 표에 없는 키는 한국어로 대신 보여 준다. 언어는 저장(settings.lang)에 들어 있다.
-import * as store from '../storage.js?v=34'
-import ES from './locales/es.js?v=34'
-import JA from './locales/ja.js?v=34'
-import TW from './locales/zh-tw.js?v=34'
-import AR from './locales/ar.js?v=34'
-import PT from './locales/pt.js?v=34'
+import * as store from '../storage.js?v=35'
+import ES from './locales/es.js?v=35'
+import JA from './locales/ja.js?v=35'
+import TW from './locales/zh-tw.js?v=35'
+import AR from './locales/ar.js?v=35'
+import PT from './locales/pt.js?v=35'
 
 const KO = {
   tagline: '인형뽑기',
@@ -31,7 +31,7 @@ const KO = {
   shareTitle: '내 캐릭터를 소개해요',
   shareText: '내 캐릭터를 소개할게요! 같이 인형뽑기 해요 🎁\n{link}',
   shareCardLine: '나랑 같이 인형뽑기 해요!',
-  shareCardStore: '구글 플레이 · 앱스토어에서 \'한 판 더! 인형뽑기\'',
+  shareCardStore: '구글 플레이 · 앱스토어에서 \'한 판 더! 붐힐마을 인형뽑기\'',
   shareMaking: '카드를 만들고 있어요…',
   shareGift: '공유 선물 +{n}코인을 받았어요! 🎁',
   shareDoneNoGift: '공유 완료! 오늘의 공유 선물은 이미 받았어요',
@@ -346,7 +346,7 @@ const KO = {
   ccStamp: 'CLEARED',
   ccReward: '나라 클리어 보상',
   ccNext: '{c}이(가) 열렸어요!',
-  ccAll: '모든 나라를 클리어했어요! 월드투어 완주!',
+  ccAll: '붐힐마을 모든 스테이지를 클리어했어요!',
   ccSkip: '건너뛰기',
   ccContinue: '계속',
   spClearTitle: '{c} 정복!',
@@ -423,8 +423,8 @@ const KO = {
   mkPrev: '이전',
   mkNext: '다음',
   mkFinish: '완료',
-  mkCreating: '몽글곰이 꼬까옷을 짓고 있어요…',
-  mkCreatingSub: '새로운 모습이 곧 완성돼요!',
+  mkCreating: '붐힐마을 친구를 준비하고 있어요…',
+  mkCreatingSub: '물풍선 인형과 함께 곧 만나요!',
   charSoonTitle: '준비 중이에요',
   charSoonSub: '곧 캐릭터를 예쁘게 꾸밀 수 있어요',
   // 상점 > 커스텀 > 캐릭터 (screens/shopChar.js)
@@ -771,7 +771,7 @@ const EN = {
   shareTitle: 'Meet my character',
   shareText: 'Meet my character! Let\'s play claw machine together 🎁\n{link}',
   shareCardLine: 'Play claw machine with me!',
-  shareCardStore: 'Search \'One More Grab\' on Google Play / App Store',
+  shareCardStore: 'Search \'Boomhill Claw\' on Google Play / App Store',
   shareMaking: 'Making your card…',
   shareGift: 'Share gift +{n} coins received! 🎁',
   shareDoneNoGift: 'Shared! You\'ve already got today\'s share gift',
@@ -1022,7 +1022,7 @@ const EN = {
   ccTitle: '{c} cleared!',
   ccReward: 'Country clear reward',
   ccNext: '{c} is now open!',
-  ccAll: 'You cleared every country! World tour complete!',
+  ccAll: 'You cleared every Boomhill stage!',
   ccSkip: 'Skip',
   ccContinue: 'Continue',
   spClearTitle: '{c} conquered!',

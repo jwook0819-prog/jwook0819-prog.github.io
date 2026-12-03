@@ -1,8 +1,8 @@
 // 마을 건물 5채 + 집 안 모습. 건물마다 모양이 다르다. 모두 기본 도형(상자·원통·원뿔·구)으로 만들고 재질은 공용으로 쓴다.
 // 로컬 좌표: 건물 중심이 (0,0,0), 폭 w 는 x, 깊이 d 는 z, 앞면(문)은 +z. 호출하는 쪽이 facing 에 맞춰 돌린다.
 import * as THREE from 'three'
-import { HOUSE } from './layout.js?v=34'
-import { makeSignTexture, makeLabelSprite } from './labels.js?v=34'
+import { HOUSE } from './layout.js?v=35'
+import { makeSignTexture, makeLabelSprite } from './labels.js?v=35'
 
 export function createKit({ track, labels = [] }) {
   const mats = new Map()
@@ -308,13 +308,8 @@ function buildPlane(b, k) {
   const silver = k.mat(0xd7dbe8, { metalness: 0.5, roughness: 0.3 }), red = k.mat(0xd7263d), glass = k.glow(0x9fdcff, 0.55), dark = k.mat(0x1d2440, { roughness: 0.2 })
   // 활주로 판(주기장) + 가운데 노란 점선
   // 코(+x, 마을에서는 북쪽 = 화면 먼 쪽)가 향하는 앞쪽으로 활주로가 길게 뻗는다: 주기장 + 활주로(48m) + 가운데 점선 + 양옆 흰 선·등
+  // 2026-12 v35: 월드투어 활주로(48m)를 걷어내고 붐힐마을 주기장만 남긴다 — 전용기(비밀의 섬 입구)는 그대로 둔다
   g.add(k.box(25, 0.06, 17, k.mat(0x6d7388), 0, 0.03, 0, { shadow: false }))
-  g.add(k.box(48, 0.07, 7.6, k.mat(0x4a5068), 12, 0.04, 0, { shadow: false }))
-  for (let i = 0; i < 11; i++) g.add(k.box(2.2, 0.08, 0.28, k.mat(0xffe27a), 0 + i * 4, 0.085, 0, { shadow: false }))
-  for (const s of [-1, 1]) {
-    g.add(k.box(48, 0.08, 0.16, k.mat(0xffffff), 12, 0.09, s * 3.5, { shadow: false }))
-    for (let i = 0; i < 12; i++) g.add(k.ball(0.14, k.glow(0xfff2a0, 0.9), -10 + i * 4, 0.16, s * 3.9))
-  }
   const Y = 2.45
   const P = new THREE.Group(); P.position.x = 1.4; g.add(P) // 기체 전체(−12.5 ~ 9.7)가 그룹 가운데(−11 ~ 11)에 오도록 이동
   P.add(k.cyl(1.7, 12, white, 0, Y, 0, { rz: Math.PI / 2, seg: 32 }))                                   // 몸통

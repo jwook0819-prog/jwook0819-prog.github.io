@@ -1,6 +1,6 @@
 // 일본 상품 6종 그림 (코드 생성 툰 모델, partsKit 조립 도구). productVisual.js 가 BUILDERS 에 합친다.
 // 원칙: 모든 부품은 본체와 맞닿거나 살짝 파묻힌다 (tools/check_visual_parts.mjs japan). 충돌체(products_japan.js)는 그대로.
-import { makeParts, eyes, smile, hangLoop, blot } from './partsKit.js?v=34'
+import { makeParts, eyes, smile, hangLoop, blot } from './partsKit.js?v=35'
 
 const DARK = '#2B1E4A'
 

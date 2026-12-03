@@ -1,24 +1,24 @@
 // 홈 화면(시안 A3 "오락실 안"): 재화 바 · 벽 네온 간판 · 집게와 인형 3종이 있는 기계 · 큰 [게임 시작] · [세계 지도] · 하단 탭 바(퀘스트·도감·상점·설정)
-import { h, icon } from '../ui/dom.js?v=34'
-import { t, getLang, LOGO_TEXT, onLangChange, applyTitleTextLength } from '../ui/i18n.js?v=34'
-import { createCurrencyBar } from '../ui/currency.js?v=34'
-import { applyRefill } from '../economy.js?v=34'
-import * as store from '../storage.js?v=34'
-import { hasClaimable } from '../quests.js?v=34'
-import { hasNew, hasTierClaim, canClaimSet } from '../collection.js?v=34'
-import { COUNTRIES } from '../world.js?v=34'
-import { canClaimAttendance, attendanceView } from '../attendance.js?v=34'
-import { getAgeGroup } from '../age.js?v=34'
-import { coinAdsLeft } from '../ads.js?v=34'
-import { sfx } from '../audio.js?v=34'
-import { onSyncDone } from '../clockSync.js?v=34'
-import { AVATAR_ON } from '../config.js?v=34'
-import { createHomeAvatar } from './homeAvatar.js?v=34'
-import { makeAction, wasExistingAtBoot } from '../avatar/makeFlow.js?v=34'
-import { offerToday } from './makeOffer.js?v=34'
-import { hasCharacter, canRewardToday, SHARE_REWARD } from '../share.js?v=34'
-import { isUnlimited } from '../testMode.js?v=34'
-import { villageHomeOn } from '../village/flow.js?v=34'
+import { h, icon } from '../ui/dom.js?v=35'
+import { t, getLang, LOGO_TEXT, onLangChange, applyTitleTextLength } from '../ui/i18n.js?v=35'
+import { createCurrencyBar } from '../ui/currency.js?v=35'
+import { applyRefill } from '../economy.js?v=35'
+import * as store from '../storage.js?v=35'
+import { hasClaimable } from '../quests.js?v=35'
+import { hasNew, hasTierClaim, canClaimSet } from '../collection.js?v=35'
+import { COUNTRIES } from '../world.js?v=35'
+import { canClaimAttendance, attendanceView } from '../attendance.js?v=35'
+import { getAgeGroup } from '../age.js?v=35'
+import { coinAdsLeft } from '../ads.js?v=35'
+import { sfx } from '../audio.js?v=35'
+import { onSyncDone } from '../clockSync.js?v=35'
+import { AVATAR_ON } from '../config.js?v=35'
+import { createHomeAvatar } from './homeAvatar.js?v=35'
+import { makeAction, wasExistingAtBoot } from '../avatar/makeFlow.js?v=35'
+import { offerToday } from './makeOffer.js?v=35'
+import { hasCharacter, canRewardToday, SHARE_REWARD } from '../share.js?v=35'
+import { isUnlimited } from '../testMode.js?v=35'
+import { villageHomeOn } from '../village/flow.js?v=35'
 
 // 캐릭터 만들기(AVATAR_ON): 만들기가 끝나기 전에는 출석 팝업을 미루고, 차례가 되면 만들기 화면을 먼저 띄운다 (꺼져 있으면 아래 함수들은 항상 false → 예전 흐름 그대로)
 // 신규(튜토리얼 뒤): 팝업 없이 바로 만들기 흐름 / 기존 이용자: 앱을 켠 뒤 첫 홈에서 [만들기][나중에] 팝업, [나중에] 뒤에도 하루 한 번 다시(makeAction)
@@ -71,7 +71,7 @@ export function watchHomeSync(nav) {
 }
 
 // 기계 안에 서 있는 인형 (3D 렌더 이미지는 ctx.thumbs()). 자리 이동은 CSS 애니메이션(app.css .hm-doll)
-const SHOWCASE = ['mongle', 'rabbit', 'magpie']
+const SHOWCASE = ['dao', 'bazzi', 'dizni'] // v35: 붐힐마을 공식 캐릭터
 
 // 장식 SVG (정적 문자열, 사용자 입력 없음). 그라데이션·부품 id 는 로딩 화면(ld-*)과 겹치지 않게 hm- 로 시작한다
 const LIGHTS_SVG =
@@ -111,12 +111,12 @@ export function homeScreen(ctx) {
   return () => {
     const cbar = createCurrencyBar()
 
-    // 기계 안: 난간 · 바닥 · 인형 침대(좌 달토끼·우 까봉이, 중앙 캐릭터 단독 안착) · 캐릭터 배우 · 집게 크레인 리그 · 유리 반사
+    // 기계 안: 난간 · 바닥 · 인형 침대(좌 다오·우 배찌, 중앙 캐릭터 단독 안착) · 캐릭터 배우 · 집게 크레인 리그 · 유리 반사
     const plushBed = h(
       'div',
       { class: 'hm-plush-bed', 'aria-hidden': 'true' },
-      h('div', { class: 'hm-plush-doll d-left' }, h('i', { class: 'hm-sh' }), h('div', { class: 'bob' }, h('img', { src: ctx.heroThumbs()['rabbit'] || ctx.thumbs()['rabbit'], alt: '' }))),
-      h('div', { class: 'hm-plush-doll d-right' }, h('i', { class: 'hm-sh' }), h('div', { class: 'bob' }, h('img', { src: ctx.heroThumbs()['magpie'] || ctx.thumbs()['magpie'], alt: '' })))
+      h('div', { class: 'hm-plush-doll d-left' }, h('i', { class: 'hm-sh' }), h('div', { class: 'bob' }, h('img', { src: ctx.heroThumbs()['dao'] || ctx.thumbs()['dao'], alt: '다오' }))),
+      h('div', { class: 'hm-plush-doll d-right' }, h('i', { class: 'hm-sh' }), h('div', { class: 'bob' }, h('img', { src: ctx.heroThumbs()['bazzi'] || ctx.thumbs()['bazzi'], alt: '배찌' })))
     )
 
     const craneRig = h(

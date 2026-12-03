@@ -1,6 +1,6 @@
 // 브라질: 열대 노을의 코파카바나 — 흑백 물결 모자이크 보도 + 모래·열대 잎·색종이, 야자수·파라솔·서프보드, 멀리 예수상·팡지아수카르·해변 건물, 날아다니는 새
 import * as THREE from 'three'
-import { TAU, rng, ell, poly, disc, leaf, wrapDraw, hazeOver, glow, Batch, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, flowerPatch } from './draw.js?v=34'
+import { TAU, rng, ell, poly, disc, leaf, wrapDraw, hazeOver, glow, Batch, bush, box, polar, FLOOR_Y, canvasTex, makeCanvas, flowerPatch } from './draw.js?v=35'
 
 const Y0 = FLOOR_Y
 

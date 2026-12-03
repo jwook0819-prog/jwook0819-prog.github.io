@@ -196,6 +196,12 @@ export const CATALOG = [
   { ...it('bottom_event_santa', 'event', 0, '산타 바지', 'Santa Pants', [], '', true), event: true },
 ]
 
+// v35: 구형 월드투어 인형 아이템은 상점에서 숨긴다(가지고 있으면 그대로 착용 가능)
+for (const id of ['hat_doll_mongle', 'acc_doll_mongle_bag', 'hat_doll_rabbit', 'hat_doll_magpie']) {
+  const o = CATALOG.find((x) => x.id === id)
+  if (o) o.retired = true
+}
+
 export const CATALOG_BY_ID = Object.fromEntries(CATALOG.map((x) => [x.id, x]))
 export const itemOf = (id) => (typeof id === 'string' && Object.prototype.hasOwnProperty.call(CATALOG_BY_ID, id) ? CATALOG_BY_ID[id] : null)
 export const itemsOfSlot = (slot) => CATALOG.filter((x) => x.slot === slot)

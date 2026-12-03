@@ -3,9 +3,9 @@
 //    → 저장 구조가 늘지 않고, 이미 가진 사람에게 두 번 주지 않는다.
 //  - 우편은 열려 있는 기간(크리스마스 시즌 12/1~1/10, 테스트 빌드는 항상)에만 보이고 받을 수 있다. 받은 아이템은 시즌이 끝나도 그대로 가진다.
 //  - 코인·결제와 무관한 무료 선물이다(지갑·결제 코드를 건드리지 않는다).
-import { owns, ensure, equipItem } from './avatar/avatar.js?v=34'
-import { itemOf } from './avatar/avatarData.js?v=34'
-import { inXmasSeason, XMAS_GIFT_ID, XMAS_OUTFIT_IDS } from './village/theme.js?v=34'
+import { owns, ensure, equipItem } from './avatar/avatar.js?v=35'
+import { itemOf } from './avatar/avatarData.js?v=35'
+import { inXmasSeason, XMAS_GIFT_ID, XMAS_OUTFIT_IDS } from './village/theme.js?v=35'
 
 export const MAILS = [
   {
@@ -13,7 +13,7 @@ export const MAILS = [
     gifts: [XMAS_GIFT_ID],
     from: { ko: 'NJ 스튜디오', en: 'NJ Studio' },
     title: { ko: '메리 크리스마스! 산타 모자 선물', en: 'Merry Christmas! A Santa Hat for you' },
-    body: { ko: '한 판 더! 인형뽑기를 찾아 주셔서 고마워요. 크리스마스 기념으로 산타 모자를 드려요. 캐릭터에게 씌워 마을을 돌아다녀 보세요!', en: 'Thanks for playing One More Grab! Here is a Santa Hat for Christmas. Put it on your character and stroll through the village!' },
+    body: { ko: '한 판 더! 붐힐마을 인형뽑기를 찾아 주셔서 고마워요. 크리스마스 기념으로 산타 모자를 드려요. 캐릭터에게 씌워 마을을 돌아다녀 보세요!', en: 'Thanks for playing One More Grab! Here is a Santa Hat for Christmas. Put it on your character and stroll through the village!' },
   },
   {
     id: 'xmas2026_outfit',
