@@ -1,16 +1,16 @@
 // 도감 화면: 나라 탭(한국만 열림) · 상품 칸 2열 3행 · 나라 완성 보상 바. 칸을 누르면 상세 시트(3D 돌려 보기, screens/dexdetail.js)
 // 2026-11-15: 우주 히든 스테이지(달·화성·목성·토성) 인형은 획득해도 도감 어디에도 안 보이던 버그(QA 보고 High) —
 // 나라 탭 뒤에 행성 탭 4개를 이어 붙인다. 세계지도 해금과 무관한 보너스 콘텐츠라 항상 열려 있다(완성 보상은 없음).
-import * as store from '../storage.js?v=33'
-import { h, icon } from '../ui/dom.js?v=33'
-import { t, pick, getLang } from '../ui/i18n.js?v=33'
-import { pageHead } from '../ui/page.js?v=33'
-import { silhouette } from '../ui/silhouette.js?v=33'
-import { PRODUCT_TYPES, GRADE } from '../products.js?v=33'
-import { COUNTRIES, isUnlocked } from '../world.js?v=33'
-import { SPACE_PLANETS, SPACE_PLANET_IDS } from '../stages/space.js?v=33'
-import { getSupport } from '../iap.js?v=33'
-import * as C from '../collection.js?v=33'
+import * as store from '../storage.js?v=34'
+import { h, icon } from '../ui/dom.js?v=34'
+import { t, pick, getLang } from '../ui/i18n.js?v=34'
+import { pageHead } from '../ui/page.js?v=34'
+import { silhouette } from '../ui/silhouette.js?v=34'
+import { PRODUCT_TYPES, GRADE } from '../products.js?v=34'
+import { COUNTRIES, isUnlocked } from '../world.js?v=34'
+import { SPACE_PLANETS, SPACE_PLANET_IDS } from '../stages/space.js?v=34'
+import { getSupport } from '../iap.js?v=34'
+import * as C from '../collection.js?v=34'
 
 const PLANET_TABS = SPACE_PLANET_IDS.map((id) => ({ id, name: SPACE_PLANETS[id].name, space: true }))
 // 우주는 "히든" 맵이다 — 비밀의 섬 포탈(트로피 4/4)을 실제로 열기 전까지는 도감에도 행성 탭을 아예 숨긴다.

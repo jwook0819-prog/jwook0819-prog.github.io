@@ -1,7 +1,7 @@
 // 흔들림 조절 패널 — 개발 서버(DEV)와 테스트 빌드(--mode phonetest)에서만 main.js 가 불러온다. 출시 빌드에는 들어가지 않는다.
 // 슬라이더를 움직이면 TUNE(tuning.js)이 바로 바뀌어 게임에 즉시 반영되고, 값은 localStorage 에 저장된다.
-import { TUNE, TUNE_DEFAULTS } from './tuning.js?v=33'
-import { loadValue, saveValue } from './storage.js?v=33'
+import { TUNE, TUNE_DEFAULTS } from './tuning.js?v=34'
+import { loadValue, saveValue } from './storage.js?v=34'
 
 const KEY = 'tune'
 const SLIDERS = [

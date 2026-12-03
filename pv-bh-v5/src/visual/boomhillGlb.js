@@ -3,10 +3,32 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=33'
+import { PRODUCT_TYPES } from '../products.js?v=34'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<{ scene, animations, normScale, yOffset, rot }> | null
+
+const BOOMHILL_TINT = {
+  dao: { head: '#1E78FF', body: '#1E78FF' },
+  bazzi: { head: '#F53636', body: '#F53636', tail: '#F53636' },
+  dizni: { body: '#D455CC' },
+  marid: { head: '#FF6CA8', body: '#FF6CA8' },
+  kephi: { head: '#48B8FF', body: '#48B8FF' },
+  uni: { head: '#FFD43B', body: '#FFD43B' },
+  lodumani: { head: '#424656', body: '#D93038' },
+}
+
+function applyTint(id, m) {
+  const t = BOOMHILL_TINT[id]
+  if (!t || !m || !m.name) return
+  if (m.name.includes('face')) return
+  for (const [part, hex] of Object.entries(t)) {
+    if (m.name.includes(part)) {
+      m.color.set(hex)
+      break
+    }
+  }
+}
 
 export function isBoomhillGlb(id) {
   return !!(PRODUCT_TYPES[id] && PRODUCT_TYPES[id].glb)
@@ -41,6 +63,7 @@ function loadGlb(id) {
               m.roughness = 0.52
               m.metalness = 0.08
               m.envMapIntensity = 1.15
+              applyTint(id, m)
               m.needsUpdate = true
             }
           }

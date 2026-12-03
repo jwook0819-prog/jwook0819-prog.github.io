@@ -2,7 +2,7 @@
 //  - webglcontextlost: 모든 캔버스(본 화면·썸네일·도감 뷰어)를 캡처 단계에서 한 번에 받는다. preventDefault 후 안내 → 새로고침
 //    (저장은 localStorage 에 있어 코인·진행 유지, 투입한 판은 시작 때 reconcileInserted 가 처리). 30초 안에 2번 넘게 반복되면 새로고침 대신 안내만 하고 복구를 기다린다.
 //  - 오류: 항상 콘솔에만 남긴다. 화면 오류는 부팅이 끝나기 전의 동기 오류(error 이벤트)일 때만 onBootFatal 로 알린다. 부팅 후에는 게임을 건드리지 않는다.
-import { canAutoReload, pushReload } from './reloadGuard.js?v=33'
+import { canAutoReload, pushReload } from './reloadGuard.js?v=34'
 
 // 프레임 루프 보호: 다음 프레임 예약을 먼저 하고 본문은 try/catch 로 감싼다 (한 번의 예외로 화면이 영구 정지하지 않게).
 // 연속 오류는 처음 logMax 번만 기록하고 한 번 더 "생략" 안내 후 조용히 (성공 프레임이 나오면 다시 센다)

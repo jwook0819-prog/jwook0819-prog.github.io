@@ -1,7 +1,7 @@
 // 넥슨 붐힐마을 10개 스테이지 데이터 (한 판 더! 붐힐마을 인형뽑기)
 // 다오·배찌·디지니·마리드·케피·우니·로두마니
-import { gridLayer, ringLayer, pinned, exitZone } from './layout.js?v=33'
-import { finishStages } from './finish.js?v=33'
+import { gridLayer, ringLayer, pinned, exitZone } from './layout.js?v=34'
+import { finishStages } from './finish.js?v=34'
 
 export const BOOMHILL_NAME = { ko: '붐힐마을', en: 'Boomhill' }
 
@@ -38,7 +38,7 @@ const layout3 = pinned(
 
 // 4. 마리드의 리본 가게: 마리드 6, 디지니 4
 const layout4 = pinned(
-  ringLayer({ r: 1.8, n: 8, y: Y0 }),
+  ringLayer({ cx: 0, cz: 0, r: 1.8, n: 8, y: Y0, skip: EX }),
   [[-1.8, 0], [1.8, 0], [0, 1.8], [0, -1.8]],
   'marid',
   { dizni: 5, bazzi: 4 }
@@ -62,7 +62,7 @@ const layout6 = pinned(
 
 // 7. 크레이지파크 물풍선 축제: 다오 5, 배찌 5, 우니 4
 const layout7 = pinned(
-  ringLayer({ r: 2.1, n: 10, y: Y0 }),
+  ringLayer({ cx: 0, cz: 0, r: 2.1, n: 10, y: Y0, skip: EX }),
   [[-2.1, 0], [2.1, 0], [0, 2.1], [-1.5, -1.5], [1.5, 1.5]],
   'dao',
   { bazzi: 5, uni: 5, marid: 3 }

@@ -8,11 +8,33 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { BOOMHILL_LOOK_IDS, SLOTS } from '../avatar/avatarData.js?v=33'
-import { measureGlb, anchorTransforms } from './avatarGlbAnchors.js?v=33'
+import { BOOMHILL_LOOK_IDS, SLOTS, HAIR_COLORS, BODY_COLORS } from '../avatar/avatarData.js?v=34'
+import { measureGlb, anchorTransforms } from './avatarGlbAnchors.js?v=34'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<asset|null>
+
+const BOOMHILL_TINT = {
+  dao: { head: '#1E78FF', body: '#1E78FF' },
+  bazzi: { head: '#F53636', body: '#F53636', tail: '#F53636' },
+  dizni: { body: '#D455CC' },
+  marid: { head: '#FF6CA8', body: '#FF6CA8' },
+  kephi: { head: '#48B8FF', body: '#48B8FF' },
+  uni: { head: '#FFD43B', body: '#FFD43B' },
+  lodumani: { head: '#424656', body: '#D93038' },
+}
+
+function applyTint(id, mm) {
+  const t = BOOMHILL_TINT[id]
+  if (!t || !mm || !mm.name) return
+  if (mm.name.includes('face')) return
+  for (const [part, hex] of Object.entries(t)) {
+    if (mm.name.includes(part)) {
+      mm.color.set(hex)
+      break
+    }
+  }
+}
 export const GLB_TARGET_HEIGHT = 1.57 // 예전 몸과 같은 키로 맞춘다(마을·상점 미리보기 좌표가 그대로 맞도록)
 export const AVATAR_ITEM_SLOTS = ['hat', 'acc'] // GLB 몸에 붙는 부품(의류는 숨긴다)
 
@@ -40,6 +62,7 @@ export function loadCharAsset(id) {
           if (!mm) continue
           mm.roughness = 0.55
           mm.metalness = 0.05
+          applyTint(id, mm)
           mm.needsUpdate = true
         }
       })
@@ -60,6 +83,8 @@ export async function buildGlbAvatar(state, { attachItems = null, registry = nul
   const asset = await loadCharAsset(id)
   if (!asset) return null
 
+  const hairHex = (HAIR_COLORS.find((x) => x.id === a.hairColor) || {}).color || BOOMHILL_TINT[id]?.head
+  const bodyHex = (BODY_COLORS.find((x) => x.id === a.bodyColor) || {}).color || BOOMHILL_TINT[id]?.body
   const root = new THREE.Group()
   root.name = 'avatar-glb'
   const body = SkeletonUtils.clone(asset.scene)
@@ -69,6 +94,24 @@ export async function buildGlbAvatar(state, { attachItems = null, registry = nul
       o.castShadow = true
       o.receiveShadow = true
       o.frustumCulled = false // 스킨 애니메이션에서 바운딩이 어긋나 몸이 사라지는 것 방지
+      const cloneMat = (mm) => {
+        if (!mm) return mm
+        const cm = mm.clone()
+        if (cm.name && !cm.name.includes('face')) {
+          if (cm.name.includes('head')) {
+            if (id !== 'dizni' || (a.hairColor && a.hairColor !== 'hc_yellow')) {
+              if (hairHex) cm.color.set(hairHex)
+            } else {
+              cm.color.set('#ffffff')
+            }
+          } else if (cm.name.includes('body') || cm.name.includes('tail')) {
+            if (bodyHex) cm.color.set(bodyHex)
+          }
+          cm.needsUpdate = true
+        }
+        return cm
+      }
+      o.material = Array.isArray(o.material) ? o.material.map(cloneMat) : cloneMat(o.material)
     }
   })
   root.add(body)

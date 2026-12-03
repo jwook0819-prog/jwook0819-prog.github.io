@@ -1,19 +1,19 @@
 // 설정 팝업: 그래픽(높음/낮음) · 언어(한국어/English) · 진동 · 데이터 초기화(확인) · 버전
-import * as store from '../storage.js?v=33'
-import { h, vibrate } from '../ui/dom.js?v=33'
-import { t, getLang, setLang, LANGS } from '../ui/i18n.js?v=33'
-import { refresh as refreshAudio, sfx, setAudioMode, audioDebugLine } from '../audio.js?v=33'
-import { isIOSDevice, getAudioMode, nextAudioMode, AUDIO_MODES } from '../audioPlan.js?v=33' // 시험용
-import { popupShell } from '../ui/popup.js?v=33'
-import { requestReplay } from '../tutorial.js?v=33'
-import { isAdult, personalizedOn, setPersonalized } from '../age.js?v=33'
-import { refreshAdPersonalization } from '../ads.js?v=33'
-import { NOTICE_URL, SUPPORT_URL, HOME_URL } from '../supportConfig.js?v=33'
-import { registerContactScreens } from './contact.js?v=33'
-import { registerRefundScreens } from './refund.js?v=33'
-import { SERVER_ON } from '../server/config.js?v=33'
-import { IS_TESTING } from '../adConfig.js?v=33'
-import { getUid } from '../server/auth.js?v=33'
+import * as store from '../storage.js?v=34'
+import { h, vibrate } from '../ui/dom.js?v=34'
+import { t, getLang, setLang, LANGS } from '../ui/i18n.js?v=34'
+import { refresh as refreshAudio, sfx, setAudioMode, audioDebugLine } from '../audio.js?v=34'
+import { isIOSDevice, getAudioMode, nextAudioMode, AUDIO_MODES } from '../audioPlan.js?v=34' // 시험용
+import { popupShell } from '../ui/popup.js?v=34'
+import { requestReplay } from '../tutorial.js?v=34'
+import { isAdult, personalizedOn, setPersonalized } from '../age.js?v=34'
+import { refreshAdPersonalization } from '../ads.js?v=34'
+import { NOTICE_URL, SUPPORT_URL, HOME_URL } from '../supportConfig.js?v=34'
+import { registerContactScreens } from './contact.js?v=34'
+import { registerRefundScreens } from './refund.js?v=34'
+import { SERVER_ON } from '../server/config.js?v=34'
+import { IS_TESTING } from '../adConfig.js?v=34'
+import { getUid } from '../server/auth.js?v=34'
 
 export function settingsPopup(ctx) {
   registerContactScreens(ctx) // 문의하기 안쪽 화면(문의·회사 정보·오픈소스 라이선스) 등록 (한 번만)
