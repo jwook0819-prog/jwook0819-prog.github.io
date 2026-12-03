@@ -3,9 +3,9 @@
 // 홈용 2프레임(기본 / 손 흔들기, 192x256) · 만들기·그리드용 정면 1프레임. 큐·캐시·실패 대체는 avatarSnapCore.js.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildFromState, buildFromStateAsync } from './avatarVisual.js?v=29'
-import { setExpression, poseWave } from './avatarBody.js?v=29'
-import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=29'
+import { buildFromState, buildFromStateAsync } from './avatarVisual.js?v=32'
+import { setExpression, poseWave } from './avatarBody.js?v=32'
+import { createAvatarSnap as createCore, HOME_W, HOME_H } from './avatarSnapCore.js?v=32'
 
 export { HOME_W, HOME_H }
 
@@ -160,13 +160,12 @@ export function createWebglEngine({ makeRenderer } = {}) {
     try {
       if (kind === 'home') {
         const a = shoot(b.av, HOME_W, HOME_H)
-        // 두 번째 그림: 손 흔들기. GLB 는 팔 뼈를 들어 올리고, 예전 몸은 표정·팔 포즈로
-        if (b.wave) b.wave(1)
+        // 두 번째 그림: 손 흔들기. GLB 는 걷기 자세(팔·다리가 움직인다)를, 예전 몸은 표정·팔 포즈를 쓴다
+        if (b.pose) b.pose('walk', 0.45)
         else {
           setExpression(b.av, 'wave')
           poseWave(b.av, 0.6)
         }
-        if (b.update) b.update(0.016, false)
         const w = shoot(b.av, HOME_W, HOME_H)
         return a && w ? { a, b: w } : null
       }

@@ -1,6 +1,6 @@
 // 한국: 따뜻한 오후의 한옥 마당 — 돌판 마당 + 단청 연꽃 문양, 소나무·단풍·석등·장독대, 멀리 경복궁·남산타워·한옥 마을
 import * as THREE from 'three'
-import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, pineTree, roundTree, bush, rock, box, polar, FLOOR_Y } from './draw.js?v=29'
+import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, pineTree, roundTree, bush, rock, box, polar, FLOOR_Y } from './draw.js?v=32'
 
 const Y0 = FLOOR_Y
 

@@ -1,11 +1,11 @@
 // 캐릭터 꾸미기 로직 (순수 파일: wallet.js·avatarData.js 만 불러온다 → node 에서 그대로 시험).
 // 저장 객체 s(storage 상태) 의 s.avatar 를 직접 고친다. 기획서 §6. 구매는 코인만(wallet.spend: 무료 먼저 → 오래된 유료), 실패하면 상태 불변.
 //  - 서버 모드(SERVER_ON)에서는 코인 잔액을 서버가 관리해 로컬 차감이 서버 동기화로 되돌려지므로 구매를 막는다: buyItem 의 opts.serverOn 에 SERVER_ON 을 넘긴다.
-import { spend } from '../wallet.js?v=29'
+import { spend } from '../wallet.js?v=32'
 import {
   SLOTS, REQUIRED_SLOTS, BODIES, HAIR_COLOR_IDS, HAIR_COLOR_DEFAULT, SKIN_DEFAULT, NAME_DEFAULT, STARTER_SET, STARTER_IDS, itemOf,
   BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT, FREE_CHAR_IDS, charOf,
-} from './avatarData.js?v=29'
+} from './avatarData.js?v=32'
 
 export const OWNED_MAX = 500
 export const NAME_MAX_HANGUL = 8

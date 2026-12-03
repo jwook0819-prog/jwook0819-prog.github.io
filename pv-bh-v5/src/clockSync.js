@@ -1,9 +1,9 @@
 // 시계 확인 연결부: 공지 파일 응답의 서버 시각(Date)을 clock.js 에 넘기고, 미래 기록 복구(R4)·원격 끄기(R6)를 처리한다.
 // 새 네트워크 요청은 없다(공지 파일 요청을 나눠 씀, noticeFetch.js). 실패는 모두 조용히 무시.
-import * as store from './storage.js?v=29'
-import * as clock from './clock.js?v=29'
-import { fetchNoticeRaw, onNoticeRaw } from './noticeFetch.js?v=29'
-import { recoverFutureRecords } from './clockRecover.js?v=29'
+import * as store from './storage.js?v=32'
+import * as clock from './clock.js?v=32'
+import { fetchNoticeRaw, onNoticeRaw } from './noticeFetch.js?v=32'
+import { recoverFutureRecords } from './clockRecover.js?v=32'
 
 const MIN_GAP_MS = 10 * 1000 // 재확인 요청 사이 최소 간격
 const RETRY_NO_SESSION_MS = 5 * 60 * 1000 // 신뢰 시각이 없는 동안 재시도 간격

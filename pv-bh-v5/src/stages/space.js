@@ -2,13 +2,13 @@
 // 기존 나라별 스테이지(stage.js BY_COUNTRY)와 완전히 분리된 파일이다 — stage.js·storage.js COUNTRY_IDS·worldmapData.js·world.js COUNTRIES 를 건드리지 않는다.
 // 포탈 입장은 이 파일의 getSpaceStage(planetId, no) 가 만든 스테이지 객체를 game.api.begin(stage, hooks) 에 직접 넘기는 방식을 쓴다(app.js screens/spacestages.js 참고).
 // 배치는 stages/layout.js 의 결정적 함수만 쓴다(무작위 없음). 행성마다 1차는 스테이지 1개(기존 나라의 "쉬운 1번" 수준 난이도)
-import { normalizeQuest } from '../stage.js?v=29'
-import { stagePrice, stagePar } from '../rules.js?v=29'
-import * as store from '../storage.js?v=29'
-import { STAGES_SPACE_MOON } from './spaceMoon.js?v=29'
-import { STAGES_SPACE_MARS } from './spaceMars.js?v=29'
-import { STAGES_SPACE_JUPITER } from './spaceJupiter.js?v=29'
-import { STAGES_SPACE_SATURN } from './spaceSaturn.js?v=29'
+import { normalizeQuest } from '../stage.js?v=32'
+import { stagePrice, stagePar } from '../rules.js?v=32'
+import * as store from '../storage.js?v=32'
+import { STAGES_SPACE_MOON } from './spaceMoon.js?v=32'
+import { STAGES_SPACE_MARS } from './spaceMars.js?v=32'
+import { STAGES_SPACE_JUPITER } from './spaceJupiter.js?v=32'
+import { STAGES_SPACE_SATURN } from './spaceSaturn.js?v=32'
 
 // 행성별 신규 기믹 1종씩 (SPACE_STAGE_PLAN.md 3-6절, src/spaceFx.js 가 실제 로직).
 // 기존 fx.js 의 wind/ice/pad 재사용 금지 — 사용자 지시(2026-11-15 2차 수정)로 완전히 새로 만든 타입.

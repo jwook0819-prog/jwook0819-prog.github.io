@@ -4,8 +4,8 @@
 //   strength 상한 0.42: 0.5 를 넘으면 한 주기에 인형이 0.6~1.1 씩 움직여 박자만으로 출구로 쏟아졌다(이전 측정).
 // 배치는 layout.js 의 결정적 함수만 쓴다(무작위 없음). 2층 위에는 축구공(잘 굴러감)을 두지 않는다. 키 큰 투칸은 목표 개수를 3~4 이하로.
 // 쉬운 스테이지(구조물 없음·16개 이하·간격 1.2 이상·크기 변형 없음)는 1번 하나뿐.
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope } from './layout.js?v=29'
-import { finishStages } from './finish.js?v=29'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope } from './layout.js?v=32'
+import { finishStages } from './finish.js?v=32'
 
 export const BRAZIL_NAME = { ko: '브라질', en: 'Brazil' }
 

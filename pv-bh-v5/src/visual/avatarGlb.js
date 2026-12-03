@@ -8,8 +8,8 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { BOOMHILL_LOOK_IDS, SLOTS } from '../avatar/avatarData.js?v=29'
-import { measureGlb, anchorTransforms, OLD_HEAD, OLD_FACE, OLD_BACK } from './avatarGlbAnchors.js?v=29'
+import { BOOMHILL_LOOK_IDS, SLOTS } from '../avatar/avatarData.js?v=32'
+import { measureGlb, anchorTransforms } from './avatarGlbAnchors.js?v=32'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<asset|null>
@@ -53,16 +53,6 @@ export function loadCharAsset(id) {
   return p
 }
 
-const BONE_R = /^ch_r_(?:upper)?arm/i
-const BONE_L = /^ch_l_(?:upper)?arm/i
-function findBone(root, re) {
-  let hit = null
-  root.traverse((o) => {
-    if (!hit && o.isBone && re.test(o.name)) hit = o
-  })
-  return hit
-}
-
 // 상태(look + equip) → GLB 몸 + 부착 소품. 반환 { av, parts, applied, update, dispose, ready }
 export async function buildGlbAvatar(state, { attachItems = null, registry = null, helpers = null } = {}) {
   const a = state && typeof state === 'object' ? state : {}
@@ -88,7 +78,8 @@ export async function buildGlbAvatar(state, { attachItems = null, registry = nul
   const mk = (name, tf) => {
     const g = new THREE.Group()
     g.name = name
-    g.scale.setScalar(tf.k)
+    const k = Array.isArray(tf.k) ? tf.k : [tf.k, tf.k, tf.k] // 축별 배율(대두 체형에 맞춰 가로로 늘린다)
+    g.scale.set(k[0], k[1], k[2])
     g.position.set(tf.pos[0], tf.pos[1], tf.pos[2])
     root.add(g)
     return g
@@ -146,7 +137,7 @@ export async function buildGlbAvatar(state, { attachItems = null, registry = nul
     bodyColor: '',
     expression: 'smile',
     blink: false,
-    glbBones: { armR: findBone(body, BONE_R), armL: findBone(body, BONE_L) },
+    glbBones: {},
   }
 
   // ---- 소품 부착 ----
@@ -162,7 +153,6 @@ export async function buildGlbAvatar(state, { attachItems = null, registry = nul
   }
 
   let moveW = 0 // 0 = 서 있음, 1 = 걷기
-  const tmp = new THREE.Vector3()
   return {
     av: root,
     parts,
@@ -179,15 +169,15 @@ export async function buildGlbAvatar(state, { attachItems = null, registry = nul
       }
       mixer.update(dt)
     },
-    // 손 흔들기 자세: 오른팔을 들어 올린다(홈의 두 번째 그림). amount 0~1
-    wave(amount = 1) {
-      const bone = root.userData.glbBones.armR
-      if (!bone || !bone.parent) return
-      const parentQ = new THREE.Quaternion()
-      bone.parent.getWorldQuaternion(parentQ)
-      const axis = new THREE.Vector3(0, 0, 1).applyQuaternion(parentQ.invert()).normalize()
-      tmp.copy(axis)
-      bone.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(tmp, -1.9 * amount))
+    // 그림 찍기용 고정 자세: 'stand'(서 있기) | 'walk'(걷기, t 초 지점).
+    //  홈의 두 번째 그림은 걷기 자세를 쓴다 — 팔·다리가 움직여 손 흔드는 것처럼 보인다(2026-12-03 확인).
+    pose(kind = 'stand', t = 0) {
+      if (stand) stand.setEffectiveWeight(kind === 'walk' ? 0 : 1)
+      if (walk) {
+        walk.setEffectiveWeight(kind === 'walk' ? 1 : 0)
+        walk.time = t
+      }
+      mixer.update(0.0001)
       root.updateMatrixWorld(true)
     },
     dispose() {

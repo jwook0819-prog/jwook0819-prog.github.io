@@ -1,4 +1,4 @@
-import boomhill from './backdrops/boomhill.js?v=29'
+import boomhill from './backdrops/boomhill.js?v=32'
 // 나라별 기계 주변 배경 조립 (실제 그림은 backdrops/*.js 에서 나라별로 만든다)
 // 층 구조 (바깥 → 안):
 //  1) 하늘 반구(반지름 60, 안쪽 면, 구름이 천천히 돈다) — 낮/노을 팔레트의 밝은 그라데이션 + 먼 능선
@@ -8,19 +8,19 @@ import boomhill from './backdrops/boomhill.js?v=29'
 //  4) 바닥: 나라별 소재 무늬 타일(768², 3x3 반복) + 가장자리로 사라지는 알파
 // 나라가 바뀌면 이전 나라의 지오메트리·재질·텍스처를 모두 dispose 한다. 외부 파일 없음, 모두 정적(구름·꽃잎·새·네온만 움직임).
 import * as THREE from 'three'
-import { makeCanvas, rng, canvasTex, vgrad, puff, Atlas, Batch } from './backdrops/draw.js?v=29'
-import korea from './backdrops/korea.js?v=29'
-import japan from './backdrops/japan.js?v=29'
-import france from './backdrops/france.js?v=29'
-import usa from './backdrops/usa.js?v=29'
-import brazil from './backdrops/brazil.js?v=29'
-import australia from './backdrops/australia.js?v=29'
-import newzealand from './backdrops/newzealand.js?v=29'
-import canada from './backdrops/canada.js?v=29'
-import space_moon from './backdrops/space_moon.js?v=29'
-import space_mars from './backdrops/space_mars.js?v=29'
-import space_saturn from './backdrops/space_saturn.js?v=29'
-import space_jupiter from './backdrops/space_jupiter.js?v=29'
+import { makeCanvas, rng, canvasTex, vgrad, puff, Atlas, Batch } from './backdrops/draw.js?v=32'
+import korea from './backdrops/korea.js?v=32'
+import japan from './backdrops/japan.js?v=32'
+import france from './backdrops/france.js?v=32'
+import usa from './backdrops/usa.js?v=32'
+import brazil from './backdrops/brazil.js?v=32'
+import australia from './backdrops/australia.js?v=32'
+import newzealand from './backdrops/newzealand.js?v=32'
+import canada from './backdrops/canada.js?v=32'
+import space_moon from './backdrops/space_moon.js?v=32'
+import space_mars from './backdrops/space_mars.js?v=32'
+import space_saturn from './backdrops/space_saturn.js?v=32'
+import space_jupiter from './backdrops/space_jupiter.js?v=32'
 
 const MODS = { boomhill, korea, japan, france, usa, brazil, australia, newzealand, canada, space_moon, space_mars, space_saturn, space_jupiter }
 const FLOOR_S = 768

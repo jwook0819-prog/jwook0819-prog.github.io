@@ -1,12 +1,12 @@
 // 캐릭터 3D 조립 입구: 외형 설정 + 착용 아이템 → THREE.Group. 아이템 시각은 avatarItems_*.js 파일들이 맡는다(없어도 몸만 그려진다).
 // 계약: 각 avatarItems_*.js 는 `export const ITEM_VISUALS = { '<아이템id>': (av, helpers) => ({ covers: [...], dispose?: fn }) | void }`
-import { mergeItemModules, attachItems } from './avatarRegistry.js?v=29'
-import { buildWith, ITEM_HELPERS } from './avatarBuild.js?v=29'
-import { buildGlbAvatar } from './avatarGlb.js?v=29'
+import { mergeItemModules, attachItems } from './avatarRegistry.js?v=32'
+import { buildWith, ITEM_HELPERS } from './avatarBuild.js?v=32'
+import { buildGlbAvatar } from './avatarGlb.js?v=32'
 
 export { ITEM_HELPERS }
 // 파일이 없거나 늘어도 깨지지 않는다 (빌드 때 glob 이 모은다)
-const MODS = { './avatarItems_basic.js': await import('./avatarItems_basic.js?v=29'), './avatarItems_boomhill.js': await import('./avatarItems_boomhill.js?v=29'), './avatarItems_country.js': await import('./avatarItems_country.js?v=29'), './avatarItems_fancy.js': await import('./avatarItems_fancy.js?v=29'), './avatarItems_fun.js': await import('./avatarItems_fun.js?v=29') }
+const MODS = { './avatarItems_basic.js': await import('./avatarItems_basic.js?v=32'), './avatarItems_boomhill.js': await import('./avatarItems_boomhill.js?v=32'), './avatarItems_country.js': await import('./avatarItems_country.js?v=32'), './avatarItems_fancy.js': await import('./avatarItems_fancy.js?v=32'), './avatarItems_fun.js': await import('./avatarItems_fun.js?v=32') }
 let REG = null
 export const itemRegistry = () => (REG ||= mergeItemModules(MODS))
 
@@ -18,5 +18,5 @@ export const buildFromState = (state, opts = {}) => buildWith(state, opts.regist
 export async function buildFromStateAsync(state, opts = {}) {
   const built = await buildGlbAvatar(state, { attachItems, registry: opts.registry || itemRegistry(), helpers: ITEM_HELPERS })
   if (!built) return buildFromState(state, opts)
-  return { av: built.av, applied: built.applied, glb: true, update: built.update, wave: built.wave, dispose: built.dispose }
+  return { av: built.av, applied: built.applied, glb: true, update: built.update, pose: built.pose, dispose: built.dispose }
 }

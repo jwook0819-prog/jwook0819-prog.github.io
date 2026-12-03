@@ -1,5 +1,5 @@
 // 캐릭터 외형 → 그리기 입력 변환과 그림 캐시 (순수 파일: three·DOM 없음 → node 에서 그대로 시험). 기획서 §7-3
-import { HAIR_IDS, SLOTS, BODIES, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS } from './avatarData.js?v=29'
+import { HAIR_IDS, SLOTS, BODIES, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS } from './avatarData.js?v=32'
 
 // 저장값 hairColor(hc_*) → avatarBody.js 의 머리색 id
 export const HAIR_COLOR_TO_BODY = { hc_brown: 'brown', hc_black: 'black', hc_chestnut: 'chestnut', hc_blonde: 'blond', hc_pink: 'pink', hc_blue: 'blue', hc_red: 'red', hc_mint: 'mint', hc_sky: 'sky', hc_yellow: 'yellow', hc_purple: 'purple' }
@@ -15,7 +15,7 @@ export function lookOf(a) {
   const eq = x.equip && typeof x.equip === 'object' ? x.equip : {}
   const equip = {}
   for (const sl of SLOTS) equip[sl] = typeof eq[sl] === 'string' ? eq[sl] : ''
-  const look = BOOMHILL_LOOK_IDS.includes(x.look) ? x.look : ''
+  const look = BOOMHILL_LOOK_IDS.includes(x.look) ? x.look : 'dao' // 2026-12-03: 공식 3D 캐릭터만 그린다(옛 '직접 만들기' 저장값은 다오로)
   const def = look ? charDefaults(look) : null
   const hc = HAIR_COLOR_IDS.includes(x.hairColor) ? x.hairColor : def ? def.hood : HAIR_COLOR_DEFAULT
   const bodyColor = BODY_COLOR_IDS.includes(x.bodyColor) ? x.bodyColor : def ? def.suit : BODY_COLOR_DEFAULT

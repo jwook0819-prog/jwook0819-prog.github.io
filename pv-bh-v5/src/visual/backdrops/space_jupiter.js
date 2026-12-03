@@ -1,6 +1,6 @@
 // 목성: 거대한 가스 행성이 하늘에 걸린 갈색·주황 줄무늬 톤 + 대적점(지구보다 큰 역방향 폭풍) + 소용돌이치는 먼지.
 import * as THREE from 'three'
-import { TAU, rng, mixc, FLOOR_Y } from './draw.js?v=29'
+import { TAU, rng, mixc, FLOOR_Y } from './draw.js?v=32'
 
 const Y0 = FLOOR_Y
 
