@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>seed link</title>
+<script>
+var q=new URLSearchParams(location.search);
+location.replace('seed.html?c=newzealand&lang='+(q.get('lang')||'ko')+(q.get('dex')==='1'?'&dex=1':'')+(q.get('scale')?'&scale='+q.get('scale'):'')+(q.get('ox')?'&ox='+q.get('ox'):'')+(q.get('oy')?'&oy='+q.get('oy'):''));
+</script>
