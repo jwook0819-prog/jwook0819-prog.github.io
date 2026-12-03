@@ -104,6 +104,9 @@ export function createBoomhillModel(id) {
 export function createBoomhillGlbSystem(scene) {
   const instances = new Map()
   const loadedIds = new Set()
+  const _q = new THREE.Quaternion()
+  const _faceQ = new THREE.Quaternion()
+  const _e = new THREE.Euler()
 
   function ensureInstance(p) {
     if (instances.has(p)) return instances.get(p)
@@ -158,9 +161,23 @@ export function createBoomhillGlbSystem(scene) {
         rec.group.visible = true
         const t = p.body && p.body.translation ? p.body.translation() : p
         if (t) rec.group.position.set(t.x, t.y, t.z)
-        // 물리 몸통의 회전을 그대로 따른다 (2026-12: 늘 같은 방향만 보던 것을 실제 자세로)
+        // 물리 몸통의 회전을 따른다 (2026-12: 늘 같은 방향만 보던 것을 실제 자세로).
+        // 다만 진열되어 잠든(멈춘) 인형은 얼굴이 카메라(+Z)를 보게 yaw 만 0 으로 맞춘다 —
+        // 트레이에 뒷통수를 보이던 인형들이 정면을 향하고, 집게에 닿아 깨어나면 다시 물리 자세를 따른다.
         const r = p.body && p.body.rotation ? p.body.rotation() : p.quat
-        if (r) rec.group.quaternion.set(r.x, r.y, r.z, r.w)
+        if (r) {
+          _q.set(r.x, r.y, r.z, r.w)
+          const asleep = !!(p.body && p.body.isSleeping && p.body.isSleeping())
+          if (asleep) {
+            _e.setFromQuaternion(_q, 'YXZ')
+            _e.y = 0
+            _faceQ.setFromEuler(_e)
+            // 갑자기 돌지 않게 부드럽게 정면으로
+            rec.group.quaternion.slerp(_faceQ, 1 - Math.exp(-6 * delta))
+          } else {
+            rec.group.quaternion.slerp(_q, 1 - Math.exp(-18 * delta))
+          }
+        }
         if (rec.mixer) {
           rec.mixer.update(delta)
         }
