@@ -1,5 +1,5 @@
 // 네트워크 한 겹: fetch + 시간 제한. 네트워크 오류·시간 초과·게이트웨이 오류는 모두 code 'offline' 으로 표준화한다.
-import { REQUEST_TIMEOUT_MS } from './config.js?v=32'
+import { REQUEST_TIMEOUT_MS } from './config.js?v=33'
 
 export class ServerError extends Error {
   // code: 'offline' | 서버 오류 이름(insufficient-coins 등) | 'auth-failed' | 'auth-invalid' | 'bad-response'

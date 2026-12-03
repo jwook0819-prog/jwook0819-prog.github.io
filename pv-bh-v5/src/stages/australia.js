@@ -3,8 +3,8 @@
 //   패드는 바닥 인형(높이 0.5 이하)만 박자마다 톡 튀고 화살표 쪽으로 조금 밀린다. 3번은 출구 쪽으로 돕는 패드. 12번부터 출구 반대쪽 패드가 섞인다.
 //   안전 규칙: 패드 가장자리~출구 칸막이 1.2 이상, 칸막이를 정면으로 향하는 화살표는 2.0 이상, lift ≤ 1.98 (튀는 높이 0.2 이하)
 // 배치는 layout.js 의 결정적 함수만 쓴다(무작위 없음). 쉬운 스테이지는 1번 하나뿐.
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, makeSlope } from './layout.js?v=32'
-import { finishStages } from './finish.js?v=32'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, makeSlope } from './layout.js?v=33'
+import { finishStages } from './finish.js?v=33'
 
 export const AUSTRALIA_NAME = { ko: '호주', en: 'Australia' }
 

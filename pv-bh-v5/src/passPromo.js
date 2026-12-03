@@ -3,11 +3,11 @@
 //  - '오늘 다시 보지 않기': 기기 현지 날짜(gameDay)를 저장하고, 날짜가 바뀌면(자정) 다시 뜬다.
 //  - [닫기]·뒤로 가기: 같은 앱 실행 중에는 다시 안 뜬다(세션당 1회). 앱을 다시 켜면 이 값이 초기화되어 다시 뜬다.
 //  - 시계가 믿을 수 없거나(보류, gameDay=null) 서버 모드면 안 띄움.
-import * as store from './storage.js?v=32'
-import { ownership } from './iap.js?v=32'
-import { gameDay } from './clock.js?v=32'
-import { SERVER_ON } from './server/config.js?v=32'
-import { PREMIUM_PASS_ID, ATTEND_PLUS_OWNER_ID } from './iapConfig.js?v=32'
+import * as store from './storage.js?v=33'
+import { ownership } from './iap.js?v=33'
+import { gameDay } from './clock.js?v=33'
+import { SERVER_ON } from './server/config.js?v=33'
+import { PREMIUM_PASS_ID, ATTEND_PLUS_OWNER_ID } from './iapConfig.js?v=33'
 
 let shownThisSession = false // 이번 앱 실행에서 이미 한 번 보여 줬는가 (모듈 변수라 앱을 다시 켜면 false)
 

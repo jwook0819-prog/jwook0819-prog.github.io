@@ -1,16 +1,16 @@
-import { STAGES_BOOMHILL, BOOMHILL_NAME } from './stages/boomhill.js?v=32'
+import { STAGES_BOOMHILL, BOOMHILL_NAME } from './stages/boomhill.js?v=33'
 // 스테이지 데이터와 퀘스트·별 계산
-import { LANG } from './config.js?v=32'
-import { questProductName, PRODUCT_TYPES } from './products.js?v=32'
-import { STAGES_KOREA, KOREA_NAME } from './stages/korea.js?v=32'
-import { STAGES_JAPAN, JAPAN_NAME } from './stages/japan.js?v=32'
-import { STAGES_FRANCE, FRANCE_NAME } from './stages/france.js?v=32'
-import { STAGES_USA, USA_NAME } from './stages/usa.js?v=32'
-import { STAGES_BRAZIL, BRAZIL_NAME } from './stages/brazil.js?v=32'
-import { STAGES_AUSTRALIA, AUSTRALIA_NAME } from './stages/australia.js?v=32'
-import { STAGES_NEWZEALAND, NEWZEALAND_NAME } from './stages/newzealand.js?v=32'
-import { STAGES_CANADA, CANADA_NAME } from './stages/canada.js?v=32'
-import { stagePrice, stagePar, MAX_STAGES } from './rules.js?v=32'
+import { LANG } from './config.js?v=33'
+import { questProductName, PRODUCT_TYPES } from './products.js?v=33'
+import { STAGES_KOREA, KOREA_NAME } from './stages/korea.js?v=33'
+import { STAGES_JAPAN, JAPAN_NAME } from './stages/japan.js?v=33'
+import { STAGES_FRANCE, FRANCE_NAME } from './stages/france.js?v=33'
+import { STAGES_USA, USA_NAME } from './stages/usa.js?v=33'
+import { STAGES_BRAZIL, BRAZIL_NAME } from './stages/brazil.js?v=33'
+import { STAGES_AUSTRALIA, AUSTRALIA_NAME } from './stages/australia.js?v=33'
+import { STAGES_NEWZEALAND, NEWZEALAND_NAME } from './stages/newzealand.js?v=33'
+import { STAGES_CANADA, CANADA_NAME } from './stages/canada.js?v=33'
+import { stagePrice, stagePar, MAX_STAGES } from './rules.js?v=33'
 
 // 나라별 스테이지 데이터 (stages/<나라>.js: 메타데이터 + 결정적 배치 layout + 구조물 props + 대기 높이 hubTop). num = 월드투어 순번(표시 번호 "1-3" 의 앞자리)
 // 새 나라를 열 때는 stages/<나라>.js 를 만들어 여기 한 줄 더한다. 배치는 stages/layout.js 의 함수로 만든다(무작위 없음)

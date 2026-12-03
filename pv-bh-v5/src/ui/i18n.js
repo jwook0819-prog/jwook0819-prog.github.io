@@ -1,11 +1,11 @@
 // 화면 문자열 표 (한국어 기본, English 는 주요 버튼·제목만). t('key', {값}) 로 가져온다.
 // 영어 표에 없는 키는 한국어로 대신 보여 준다. 언어는 저장(settings.lang)에 들어 있다.
-import * as store from '../storage.js?v=32'
-import ES from './locales/es.js?v=32'
-import JA from './locales/ja.js?v=32'
-import TW from './locales/zh-tw.js?v=32'
-import AR from './locales/ar.js?v=32'
-import PT from './locales/pt.js?v=32'
+import * as store from '../storage.js?v=33'
+import ES from './locales/es.js?v=33'
+import JA from './locales/ja.js?v=33'
+import TW from './locales/zh-tw.js?v=33'
+import AR from './locales/ar.js?v=33'
+import PT from './locales/pt.js?v=33'
 
 const KO = {
   tagline: '인형뽑기',

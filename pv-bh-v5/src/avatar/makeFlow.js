@@ -1,6 +1,6 @@
 // 캐릭터 만들기 화면(screens/avatarmake.js)의 단계 로직. 순수 파일(DOM·three 없음) → node 에서 그대로 시험. 기획서 §5-1·§9-2
-import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=32'
-import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=32'
+import { validateName, NAME_MAX_HANGUL, NAME_MAX_LATIN } from './avatar.js?v=33'
+import { STARTER_IDS, SKIN_DEFAULT, HAIR_COLOR_DEFAULT, HAIR_COLOR_IDS, BODIES, BOOMHILL_LOOK_IDS, BOOMHILL_CHARS, BODY_COLOR_IDS, BODY_COLOR_DEFAULT } from './avatarData.js?v=33'
 
 // 1 이름 · 2 붐힐 캐릭터(다오·배찌·디지니·마리드·케피·우니). 마지막 단계의 [완료]가 저장한다.
 // 2026-12-03: 유저 캐릭터를 넥슨 공식 3D GLB 몸으로 그리게 되어 '직접 만들기'(코드로 그린 동글 몸)·성별·피부·머리 단계를 걷어냈다.

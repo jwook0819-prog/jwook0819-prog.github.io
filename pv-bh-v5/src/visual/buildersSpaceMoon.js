@@ -3,7 +3,7 @@
 // 월병(중추절 월병: 둥글넓적, 윗면에 토끼·꽃 무늬 각인+금색 테두리), 달 대왕 토끼(달토끼 확대판+금 우주헬멧).
 // 달토끼 우주판(moonrabbit): 떡방아 찧는 전통 설화 그대로 — 은백색 털(한국 rabbit 의 연보라와 다르게, 우주비행사 곰과도
 // 구분되는 "서서 절구질하는" 포즈)로 신규 제작한다. 기존 한국 rabbit·미국 astrobear 는 그대로 재사용(여기서 새로 안 만듦).
-import { makeParts, eyes, smile, hangLoop, addKeyring } from './partsKit.js?v=32'
+import { makeParts, eyes, smile, hangLoop, addKeyring } from './partsKit.js?v=33'
 
 // ---------- 달 바위 쿠션: 회색·연보라 동글동글 암석 쿠션, 충돌구덩이 여러 개(큰 것+작은 것, 테두리 밝게) ----------
 function buildMoonrock() {

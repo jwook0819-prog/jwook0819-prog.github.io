@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=32'
+import { PRODUCT_TYPES } from '../products.js?v=33'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<{ scene, animations, normScale, yOffset, rot }> | null
@@ -118,7 +118,8 @@ export function createBoomhillGlbSystem(scene) {
       const rec = ensureInstance(p)
       if (rec && rec.ready && rec.group) {
         rec.group.visible = true
-        rec.group.position.set(p.x, p.y, p.z)
+        const t = p.body && p.body.translation ? p.body.translation() : p
+        if (t) rec.group.position.set(t.x, t.y, t.z)
         // 물리 몸통의 회전을 그대로 따른다 (2026-12: 늘 같은 방향만 보던 것을 실제 자세로)
         const r = p.body && p.body.rotation ? p.body.rotation() : p.quat
         if (r) rec.group.quaternion.set(r.x, r.y, r.z, r.w)

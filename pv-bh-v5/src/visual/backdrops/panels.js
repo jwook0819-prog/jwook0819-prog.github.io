@@ -1,5 +1,5 @@
 // 기계 뒷판(유리 안쪽 맨 뒤) 나라별 풍경 일러스트 — 인형이 돋보이도록 채도·대비를 낮춘 중명도 그림 (512x576, 한 장)
-import { makeCanvas, canvasTex, rng, vgrad, poly, disc, ell, glow, puff, leaf, TAU } from './draw.js?v=32'
+import { makeCanvas, canvasTex, rng, vgrad, poly, disc, ell, glow, puff, leaf, TAU } from './draw.js?v=33'
 
 const W = 512
 const H = 576
@@ -27,29 +27,7 @@ function boomhill(g) {
     g.fill()
   }
   g.globalAlpha = 1
-  // 크레이지파크 관람차 (오른쪽 뒤): 바퀴 두 겹 + 알록달록 곤돌라
-  const wx = 404
-  const wy = 232
-  const wr = 118
-  g.strokeStyle = '#5a86c8'
-  g.lineWidth = 7
-  g.beginPath(); g.arc(wx, wy, wr, 0, TAU); g.stroke()
-  g.lineWidth = 4
-  g.beginPath(); g.arc(wx, wy, wr * 0.78, 0, TAU); g.stroke()
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * TAU
-    g.lineWidth = 3
-    g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + Math.cos(a) * wr, wy + Math.sin(a) * wr); g.stroke()
-    const gx = wx + Math.cos(a) * wr
-    const gy = wy + Math.sin(a) * wr
-    g.fillStyle = ['#ff7b8a', '#ffd15c', '#5fd8b8', '#5fa8f0'][i % 4]
-    g.beginPath(); g.arc(gx, gy, 11, 0, TAU); g.fill()
-    g.strokeStyle = '#3a4a6a'; g.lineWidth = 2; g.stroke()
-    g.strokeStyle = '#5a86c8'
-  }
-  disc(g, wx, wy, 10, '#ffd15c')
-  poly(g, [[wx - 6, wy], [wx - 52, 470], [wx - 34, 470]], '#7a9ac8')
-  poly(g, [[wx + 6, wy], [wx + 52, 470], [wx + 34, 470]], '#7a9ac8')
+  // 2026-12-03: 3D 관람차(backdrops/boomhill.js)와 이중 노출되므로 배경판 2D 관람차 제거
   // 아기자기한 상점 집들 (왼쪽): 지붕·차양·창문·굴뚝
   const shop = (x, y, w, h, wall, roof, awn) => {
     g.fillStyle = wall

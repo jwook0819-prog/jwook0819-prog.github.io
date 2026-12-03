@@ -3,8 +3,8 @@
 // 정중한 표현 원칙(PLAN 3-8): 실제 이름·실물 모양을 귀엽게 옮기되, 희화화·고정관념 소품·종교/의례 물품은 쓰지 않는다.
 //  - 일본 유카타·한국 저고리: 여밈은 왼쪽 앞자락이 위(오른쪽 앞자락이 안쪽). 반대는 장례 형식이라 금지.
 import * as THREE from 'three'
-import { itemKit, SHAPES, ellZ } from './avatarItemKit.js?v=32'
-import { avatarMaterials } from './avatarBody.js?v=32'
+import { itemKit, SHAPES, ellZ } from './avatarItemKit.js?v=33'
+import { avatarMaterials } from './avatarBody.js?v=33'
 
 // ---------- 공용 (avatarItems_basic.js 와 같은 값. 그 파일은 고치지 않으므로 여기에 둔다) ----------
 const SIDES = [[1, 'L'], [-1, 'R']]

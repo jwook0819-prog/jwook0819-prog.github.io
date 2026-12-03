@@ -1,8 +1,8 @@
 // 작은 팝업 모음: 준비 중 · 확인 대화상자 · 종료 확인 · 일시정지(나가기 확인)
-import * as store from '../storage.js?v=32'
-import { h } from '../ui/dom.js?v=32'
-import { t } from '../ui/i18n.js?v=32'
-import { popupShell } from '../ui/popup.js?v=32'
+import * as store from '../storage.js?v=33'
+import { h } from '../ui/dom.js?v=33'
+import { t } from '../ui/i18n.js?v=33'
+import { popupShell } from '../ui/popup.js?v=33'
 
 const body = (text) => h('p', { class: 'pp-body' }, text)
 
