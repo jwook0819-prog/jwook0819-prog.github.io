@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>shot</title>
+<style>
+  html,body{margin:0;padding:0;background:#0b0b12;overflow:hidden}
+  #wrap{position:absolute;left:0;top:0;width:480px;height:1040px;transform-origin:0 0}
+  iframe{width:480px;height:1040px;border:0;display:block;background:#0b0b12}
+</style></head>
+<body><div id="wrap"><iframe id="g"></iframe></div>
+<script>
+  var p = new URLSearchParams(location.search)
+  var s = Number(p.get('scale') || 1)
+  var ox = Number(p.get('ox') || 0)
+  var oy = Number(p.get('oy') || 0)
+  var lang = p.get('lang') || 'ko'
+  // 진행도 시드: 캐나다 1~19번 별 3개(20번 열림) + 앞 나라 클리어 + 도감 6종
+  var stars = []
+  for (var i = 0; i < 20; i++) stars.push(i < 19 ? 3 : 0)
+  var cleared = {}
+  ;['korea','japan','france','usa','brazil','australia','newzealand'].forEach(function(c){
+    cleared[c] = { cleared: true, rewarded: true, stamp: true, clearedAt: 1 }
+  })
+  var save = {
+    version: 5,
+    coins: 5000,
+    progress: { canada: { stars: stars } },
+    countries: cleared,
+    collection: {
+      chickadee: { count: 3, shards: 0, enhance: 0, seen: true, new: false },
+      poutine: { count: 3, shards: 0, enhance: 0, seen: true, new: false },
+      maplesyrup: { count: 3, shards: 0, enhance: 0, seen: true, new: false },
+      moose: { count: 3, shards: 0, enhance: 0, seen: true, new: false },
+      polarbear: { count: 3, shards: 0, enhance: 0, seen: true, new: false },
+      logbeaver: { count: 1, shards: 0, enhance: 0, seen: true, new: false }
+    },
+    tutorialDone: true,
+    fxIntroSeen: ['canada'],
+    settings: { lang: lang }
+  }
+  try { localStorage.setItem('omg_save', JSON.stringify(save)) } catch (e) {}
+  var w = document.getElementById('wrap')
+  w.style.transform = 'translate(' + (-ox * s) + 'px,' + (-oy * s) + 'px) scale(' + s + ')'
+  document.getElementById('g').src = 'index.html'
+</script>
+</body></html>
