@@ -1,9 +1,9 @@
 // 스테이지 올리기: 구조물 + 상품 배치를 물리에 올리고, 보이지 않게 정착 시뮬레이션을 돌린 뒤 모두 재운다(sleep).
 // 게임(game.js)과 헤드리스 테스트(tools/test_claw.mjs)가 같은 코드를 쓴다. 무작위 없음 — 같은 스테이지는 매번 같은 정착 결과.
-import { SETTLE_STEPS, SETTLE_LIN_DAMP, SETTLE_ANG_DAMP, ACQUIRE_Y } from './config.js?v=38'
-import { buildProps, removeProps } from './machine.js?v=38'
-import { createProduct, removeProduct, stepWorld, guardScale } from './products.js?v=38'
-import { resolveSpawnY } from './stageOverlap.js?v=38'
+import { SETTLE_STEPS, SETTLE_LIN_DAMP, SETTLE_ANG_DAMP, ACQUIRE_Y } from './config.js?v=39'
+import { buildProps, removeProps } from './machine.js?v=39'
+import { createProduct, removeProduct, stepWorld, guardScale } from './products.js?v=39'
+import { resolveSpawnY } from './stageOverlap.js?v=39'
 
 // 2026-11-20: 너무 작아 보이던 인형(키 0.95·폭 1.1 미만)을 키(top)·폭 기준으로 키웠다 — 상한 1.6 (products.js SCALE_MAX)
 // 인형 하나의 상대 크기 배수: layout[].scale (개별) > stage.productScale[종류] (종류별) > 1. 범위·출구 가드는 products.js guardScale (일반 0.8~1.3, 보스 0.8~2.0)

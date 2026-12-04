@@ -4,12 +4,12 @@
 // 월 보상: 한 달 결석 0일로 말일에 출석하면 말일에 300코인을 더 받는다. 주간·월 보상 지급 여부는 받은 날 번호(days)로 계산한다.
 // 시계를 과거로 되돌려도 중복 수령이 안 되게, 저장된 마지막 수령 날짜보다 '이후' 날짜일 때만 받을 수 있다 (ads.js 와 같은 방식, ISO 문자열 비교).
 // 정책 수치 근거는 docs/COIN_POLICY.md. 서버 모드(SERVER_ON)에서는 서버가 잔액을 정하므로 로컬 출석은 꺼 둔다.
-import * as store from './storage.js?v=38'
-import { SERVER_ON } from './server/config.js?v=38'
-import { hasAttendancePlus, onAttendancePlusOn, ownership } from './iap.js?v=38'
-import { nudgeHidden } from './shopRules.js?v=38'
-import { gameDay, holdReason } from './clock.js?v=38'
-import { onEvent as weeklyEvent } from './weekly.js?v=38'
+import * as store from './storage.js?v=39'
+import { SERVER_ON } from './server/config.js?v=39'
+import { hasAttendancePlus, onAttendancePlusOn, ownership } from './iap.js?v=39'
+import { nudgeHidden } from './shopRules.js?v=39'
+import { gameDay, holdReason } from './clock.js?v=39'
+import { onEvent as weeklyEvent } from './weekly.js?v=39'
 
 export const ATTEND_REWARDS = [100, 100, 100, 100, 100, 100] // 2026-11-16 사용자 지시: 출석 하루 보상 100코인으로 인상(기존 40/40/50/50/60/60 단계식 폐지)
 export const ATTEND_WEEK_BONUS = 200 // 7일 개근 보상(2026-11-16: 150→200)

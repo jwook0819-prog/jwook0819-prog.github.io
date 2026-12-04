@@ -1,9 +1,9 @@
 // 주간 퀘스트: 월요일 00시(기기 현지, 게임 시각 gameDay 기준)에 새로 시작. 일일 퀘스트(quests.js)와 같은 시계 방어 규칙.
 // 진행은 게임 이벤트(onEvent)로 올라가고, 보상은 [받기]로 직접 수령(코인만). 로컬 모드 전용(서버 모드는 서버가 정산하므로 꺼 둠).
 // 이 파일은 storage·clock·config 만 불러온다 (attendance.js·ads.js·quests.js 가 이 파일을 불러도 순환이 안 생기게).
-import * as store from './storage.js?v=38'
-import { gameDay, gameNow, holdReason } from './clock.js?v=38'
-import { SERVER_ON } from './server/config.js?v=38'
+import * as store from './storage.js?v=39'
+import { gameDay, gameNow, holdReason } from './clock.js?v=39'
+import { SERVER_ON } from './server/config.js?v=39'
 
 // 정의 { id, kind, target, reward }. 보상 합 180 < 일일 7일치(하루 3개 30 + 보너스 10 = 40 → 280). 근거: docs 보고서·COIN_POLICY
 export const WEEKLY_DEFS = [
@@ -12,7 +12,7 @@ export const WEEKLY_DEFS = [
   { id: 'w_clear', kind: 'clear', target: 10, reward: 30 }, // 스테이지 10번 클리어
   { id: 'w_drop', kind: 'drop', target: 70, reward: 30 }, // 집게 70번 (하루 평균 10)
   { id: 'w_ads', kind: 'ads', target: 5, reward: 20 }, // 보상형 광고 5회 (하루 상한 10회 안, 상한은 안 바꿈)
-  { id: 'w_kinds', kind: 'kinds', target: 7, reward: 30 }, // 서로 다른 인형 7종 (2026-12-04: 붐힐마을 단독 세계는 인형이 7종뿐 — 8종은 영영 못 채웠다)
+  { id: 'w_kinds', kind: 'kinds', target: 7, reward: 30 }, // 서로 다른 인형 7종 (2026-12-04 v39: 도감이 캐릭터 7 + 물풍선 5 = 12종이 됐지만 목표는 그대로 둔다 — 주간 완주 부담을 늘리지 않는다)
 ]
 export const WEEKLY_TOTAL = WEEKLY_DEFS.reduce((a, d) => a + d.reward, 0)
 

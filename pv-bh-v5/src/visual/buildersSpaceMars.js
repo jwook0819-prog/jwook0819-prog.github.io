@@ -4,7 +4,7 @@
 // 화성인(고전 "little green man": 초록 동그란 큰 머리, 아몬드형 큰 검은 눈, 더듬이 2개 끝에 동그란 구슬, 입 작게),
 // UFO(고전 비행접시: 은색 원반+유리 돔+테두리 다채 불빛+작은 다리 3개), 화성 대왕(화성인 확대판+금관).
 // 우주비행사 곰(astrobear, 미국)은 기존 인형을 그대로 재사용한다(여기 새로 만들지 않음).
-import { makeParts, eyes, smile, crown } from './partsKit.js?v=38'
+import { makeParts, eyes, smile, crown } from './partsKit.js?v=39'
 
 // ---------- 화성 운석 쿠키: 붉은 갈색 과자, 진한 초콜릿칩 모양 구덩이 ----------
 function buildMarscookie() {

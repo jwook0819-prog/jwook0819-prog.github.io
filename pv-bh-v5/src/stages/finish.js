@@ -3,7 +3,7 @@
 // 채우는 값: no(1부터) · id('xx-번호') · gripScale(없으면 앞→뒤 선형: 첫 스테이지 from → 마지막 to, 개수가 10이든 20이든 비율로) ·
 //           par([올림(avg×0.7), 올림(avg×1.5)]) · clearReward(특별·보스는 큰 값) · props/hubTop/settle 기본값
 // d.gripScale 이 있으면 그 값을 그대로 쓴다. 목표는 d.quest 또는 d.goals (stage.js normalizeQuest 가 정규화)
-import { CLEAR_REWARD, CLEAR_REWARD_BIG } from '../rules.js?v=38'
+import { CLEAR_REWARD, CLEAR_REWARD_BIG } from '../rules.js?v=39'
 
 // ---- 후반 스테이지 바닥 채우기 (2026-10-25, 사용자 지시: 초반은 잡기 좋게, 후반은 바닥이 꽉 차게) ----
 // 목표가 아닌 종류의 인형을 빈 바닥에 더 깐다. 채우는 정도 f: 앞 20% 는 0 → 마지막 번호에서 1 (보스는 이미 빽빽해 제외).

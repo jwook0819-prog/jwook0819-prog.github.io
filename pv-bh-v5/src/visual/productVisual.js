@@ -1,5 +1,5 @@
-import { isBoomhillGlb, createBoomhillModel } from './boomhillGlb.js?v=38'
-import { BUILDERS_BOOMHILL } from './buildersBoomhill.js?v=38'
+import { isBoomhillGlb, createBoomhillModel } from './boomhillGlb.js?v=39'
+import { BUILDERS_BOOMHILL } from './buildersBoomhill.js?v=39'
 // 상품(봉제 인형) 보이는 모양 — 코드로 만든 토이 모델 + 인스턴싱.
 // 종류마다 부품(구·타원체·고리)을 정점 색으로 칠해 하나의 지오메트리로 합치고, InstancedMesh 로 그린다.
 //  · 본체: 소재별 재질(MeshPhysicalMaterial + 절차 질감 셰이더, 종류(id)당 1개 — MATERIAL_BY_ID) → 종류당 그리기 1회(+그림자 1회)
@@ -10,21 +10,21 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
-import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=38'
-import { PRODUCT_VISUAL_K } from '../config.js?v=38'
-import { BUILDERS_KOREA } from './buildersKorea.js?v=38'
-import { BUILDERS_JAPAN } from './buildersJapan.js?v=38'
-import { BUILDERS_FRANCE } from './products_france_visual.js?v=38'
-import { BUILDERS_USA } from './products_usa_visual.js?v=38'
-import { BUILDERS_BRAZIL } from './products_brazil_visual.js?v=38'
-import { BUILDERS_AUSTRALIA } from './products_australia_visual.js?v=38'
-import { BUILDERS_NEWZEALAND } from './products_newzealand_visual.js?v=38'
-import { BUILDERS_CANADA } from './products_canada_visual.js?v=38'
-import { BUILDERS_SPACE_MOON } from './buildersSpaceMoon.js?v=38'
-import { BUILDERS_SPACE_MARS } from './buildersSpaceMars.js?v=38'
-import { BUILDERS_SPACE_SATURN } from './buildersSpaceSaturn.js?v=38'
-import { BUILDERS_SPACE_JUPITER } from './buildersSpaceJupiter.js?v=38'
-import { createKeyringSystem, makeStaticKeyring } from './keyringSim.js?v=38'
+import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=39'
+import { PRODUCT_VISUAL_K } from '../config.js?v=39'
+import { BUILDERS_KOREA } from './buildersKorea.js?v=39'
+import { BUILDERS_JAPAN } from './buildersJapan.js?v=39'
+import { BUILDERS_FRANCE } from './products_france_visual.js?v=39'
+import { BUILDERS_USA } from './products_usa_visual.js?v=39'
+import { BUILDERS_BRAZIL } from './products_brazil_visual.js?v=39'
+import { BUILDERS_AUSTRALIA } from './products_australia_visual.js?v=39'
+import { BUILDERS_NEWZEALAND } from './products_newzealand_visual.js?v=39'
+import { BUILDERS_CANADA } from './products_canada_visual.js?v=39'
+import { BUILDERS_SPACE_MOON } from './buildersSpaceMoon.js?v=39'
+import { BUILDERS_SPACE_MARS } from './buildersSpaceMars.js?v=39'
+import { BUILDERS_SPACE_SATURN } from './buildersSpaceSaturn.js?v=39'
+import { BUILDERS_SPACE_JUPITER } from './buildersSpaceJupiter.js?v=39'
+import { createKeyringSystem, makeStaticKeyring } from './keyringSim.js?v=39'
 
 // ---------- 부품 조립 도구 ----------
 const Z = new THREE.Vector3(0, 0, 1)
@@ -82,7 +82,7 @@ export function makeParts() {
 }
 
 
-import { buildWithPatches } from './partPatches.js?v=38'
+import { buildWithPatches } from './partPatches.js?v=39'
 const BUILDERS = { ...BUILDERS_BOOMHILL, ...BUILDERS_KOREA, ...BUILDERS_JAPAN, ...BUILDERS_FRANCE, ...BUILDERS_USA, ...BUILDERS_BRAZIL, ...BUILDERS_AUSTRALIA, ...BUILDERS_NEWZEALAND, ...BUILDERS_CANADA, ...BUILDERS_SPACE_MOON, ...BUILDERS_SPACE_MARS, ...BUILDERS_SPACE_SATURN, ...BUILDERS_SPACE_JUPITER }
 
 // ---------- 재질 (소재별 · 절차 생성 질감) ----------
@@ -139,6 +139,8 @@ const MATERIAL_BY_ID = {
   macatower: 'resin', hotdog: 'baked',
   // 쿠션·음식: 바게트는 "음식 캐릭터 봉제"지만 소재가 빵이라 baked
   croissant: 'baked', baguette: 'baked', popcorn: 'baked', pineapple: 'cotton',
+  // 붐힐마을 물풍선 5종(2026-12-04 v39) = 광택 젤리(비닐 물풍선의 윤기). 금장·해적 장식도 같은 재질로 색만 다르게
+  wb_classic: 'jelly', wb_bubble: 'jelly', wb_star: 'jelly', wb_gold: 'jelly', wb_pirate: 'jelly',
   // 오뚝이
   daruma: 'lacquer',
   // 우주 히든 스테이지: 달·화성·토성 신규 인형 소재 배정 (쿠션=면 직조, 과자=구운 빵, 금속/유리 소품=레진 광택, 외계 생명체=매트 실리콘)

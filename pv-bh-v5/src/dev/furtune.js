@@ -5,9 +5,9 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
-import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=38'
-import { getDollModel, isFurryDoll, bodyMaterialFor, outlineMaterialFor, buildFurMeshes, FUR_TUNE_DEFAULTS } from '../visual/productVisual.js?v=38'
-import { makeStaticKeyring } from '../visual/keyringSim.js?v=38'
+import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=39'
+import { getDollModel, isFurryDoll, bodyMaterialFor, outlineMaterialFor, buildFurMeshes, FUR_TUNE_DEFAULTS } from '../visual/productVisual.js?v=39'
+import { makeStaticKeyring } from '../visual/keyringSim.js?v=39'
 
 const view = document.getElementById('view')
 const renderer = new THREE.WebGLRenderer({ antialias: true })

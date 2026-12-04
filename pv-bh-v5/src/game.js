@@ -1,4 +1,4 @@
-import { createBoomhillGlbSystem } from './visual/boomhillGlb.js?v=38'
+import { createBoomhillGlbSystem } from './visual/boomhillGlb.js?v=39'
 // 한 판 더! 인형뽑기 — 플레이 화면(한 판 루프). 앱 골격(app.js)이 불러 쓰는 모듈: 맨 아래 api 로 시작·재시작·켜기·끄기를 한다.
 // 플레이 화면이 아닐 때는 물리·렌더 루프가 멈춘다 (activate/deactivate). 코인·별 저장과 화면 이동은 app.js 가 hooks 로 맡는다.
 // 조정 상수는 src/config.js, 기계는 machine.js, 집게는 claw.js, 뽑기 동작 순서는 sequence.js
@@ -28,40 +28,40 @@ import {
   CLAW_YAW_BTN_SPEED,
   CLAW_YAW_SHAKE_STEP,
   GRAVITY_Y,
-} from './config.js?v=38'
-import { buildMachine, removeProps, EXIT_INNER, inExit, isOutside, EXIT_POS } from './machine.js?v=38'
-import { loadStage } from './stageLoad.js?v=38'
-import { createClaw, CLAW_HOME, clampToMoveLimit } from './claw.js?v=38'
-import { createGrabSequence } from './sequence.js?v=38'
-import { PRODUCT_IDS, PRODUCT_TYPES, GRADE, removeProduct, returnProductHome, productName, stepWorld } from './products.js?v=38'
-import { createJoyGuard, joyTouchHeld } from './joyGuard.js?v=38'
-import { resetLayout } from './resetLayout.js?v=38'
-import { STAGE, MAX_COUNTS, questProgress, isQuestDone, questText, questCounts, questChipRows, questGoalRows, anyIconIds } from './stage.js?v=38'
-import { calcStars } from './rules.js?v=38'
-import { insertCoin, payPlay, INSERT_OPTIONS } from './economy.js?v=38'
-import { isUnlimited, TEST_COINS_SHOWN } from './testMode.js?v=38'
-import { sfx, setDuck, setMusicTheme, audioState } from './audio.js?v=38'
-import { isBeatStep, applyBeat, beatView } from './rhythm.js?v=38'
-import { hasFx, isFxStep, isFxWarnStep, applyFx, fxView, fxPadView, fxWindView, windStepDelta } from './fx.js?v=38'
-import { applyFloat, isBurialFx, isBurialEventStep, applyBurialEvent, stepBurialTimers, pokeBuried, isDebrisFx, isDebrisSpawnStep, canSpawnDebris, spawnDebrisChunk, stepDebris, isStormFx, applyStorm, stormIntensity, isGravityCycleActive, gravityCycleFactor, applyExitSuction, EXIT_SUCTION_DEFAULTS } from './spaceFx.js?v=38'
-import { createWindFx } from './visual/windFx.js?v=38'
-import { createSpaceFxVisual } from './visual/spaceFxVisual.js?v=38'
-import { createRenderView } from './visual/renderView.js?v=38'
-import { createFrameRunner } from './errorGuard.js?v=38'
-import { buildCabinet, LAYOUT } from './visual/cabinet.js?v=38'
-import { createClawVisual } from './visual/clawVisual.js?v=38'
-import { createWaterPop, popSplash } from './visual/waterPop.js?v=38'
-import { createProductVisual, renderThumbnails, createProductViewer } from './visual/productVisual.js?v=38'
-import { createPropsVisual } from './visual/propsVisual.js?v=38'
-import { createAimRing } from './visual/aimRing.js?v=38'
-import * as store from './storage.js?v=38'
-import { applyTierToClaw, activeTier, canChooseFingers, fingersOf } from './clawUpgrade.js?v=38'
-import { boot } from './ui/boot.js?v=38'
-import { t, getLang, pick } from './ui/i18n.js?v=38'
-import { vibrate as buzz } from './ui/dom.js?v=38'
-import { createGovernor } from './perf.js?v=38'
-import { IS_TESTING } from './adConfig.js?v=38'
-import { createPerfOverlay } from './perfOverlay.js?v=38'
+} from './config.js?v=39'
+import { buildMachine, removeProps, EXIT_INNER, inExit, isOutside, EXIT_POS } from './machine.js?v=39'
+import { loadStage } from './stageLoad.js?v=39'
+import { createClaw, CLAW_HOME, clampToMoveLimit } from './claw.js?v=39'
+import { createGrabSequence } from './sequence.js?v=39'
+import { PRODUCT_IDS, PRODUCT_TYPES, GRADE, removeProduct, returnProductHome, productName, stepWorld } from './products.js?v=39'
+import { createJoyGuard, joyTouchHeld } from './joyGuard.js?v=39'
+import { resetLayout } from './resetLayout.js?v=39'
+import { STAGE, MAX_COUNTS, questProgress, isQuestDone, questText, questCounts, questChipRows, questGoalRows, anyIconIds } from './stage.js?v=39'
+import { calcStars } from './rules.js?v=39'
+import { insertCoin, payPlay, INSERT_OPTIONS } from './economy.js?v=39'
+import { isUnlimited, TEST_COINS_SHOWN } from './testMode.js?v=39'
+import { sfx, setDuck, setMusicTheme, audioState } from './audio.js?v=39'
+import { isBeatStep, applyBeat, beatView } from './rhythm.js?v=39'
+import { hasFx, isFxStep, isFxWarnStep, applyFx, fxView, fxPadView, fxWindView, windStepDelta } from './fx.js?v=39'
+import { applyFloat, isBurialFx, isBurialEventStep, applyBurialEvent, stepBurialTimers, pokeBuried, isDebrisFx, isDebrisSpawnStep, canSpawnDebris, spawnDebrisChunk, stepDebris, isStormFx, applyStorm, stormIntensity, isGravityCycleActive, gravityCycleFactor, applyExitSuction, EXIT_SUCTION_DEFAULTS } from './spaceFx.js?v=39'
+import { createWindFx } from './visual/windFx.js?v=39'
+import { createSpaceFxVisual } from './visual/spaceFxVisual.js?v=39'
+import { createRenderView } from './visual/renderView.js?v=39'
+import { createFrameRunner } from './errorGuard.js?v=39'
+import { buildCabinet, LAYOUT } from './visual/cabinet.js?v=39'
+import { createClawVisual } from './visual/clawVisual.js?v=39'
+import { createWaterPop, popSplash } from './visual/waterPop.js?v=39'
+import { createProductVisual, renderThumbnails, createProductViewer } from './visual/productVisual.js?v=39'
+import { createPropsVisual } from './visual/propsVisual.js?v=39'
+import { createAimRing } from './visual/aimRing.js?v=39'
+import * as store from './storage.js?v=39'
+import { applyTierToClaw, activeTier, canChooseFingers, fingersOf } from './clawUpgrade.js?v=39'
+import { boot } from './ui/boot.js?v=39'
+import { t, getLang, pick } from './ui/i18n.js?v=39'
+import { vibrate as buzz } from './ui/dom.js?v=39'
+import { createGovernor } from './perf.js?v=39'
+import { IS_TESTING } from './adConfig.js?v=39'
+import { createPerfOverlay } from './perfOverlay.js?v=39'
 
 // 키보드 대체 입력 (화살표 키 / WASD). [오른쪽, 아래(화면 앞쪽)]
 const KEY_DIR = {
@@ -1859,4 +1859,4 @@ export const api = {
 
 // 흔들림 조절 패널: 개발 서버·테스트 빌드 전용이며 주소에 ?tune=1 이 있을 때만 켠다(평소엔 버튼이 안 보임). 출시 빌드에서는 이 조건이 거짓으로 굳어 패널 코드가 번들에서 빠진다.
 // (플레이 화면에서만 보이게 하는 것은 style.css 의 body[data-screen] 규칙)
-if ((false || 'production' === 'phonetest' || false) && new URLSearchParams(location.search).get('tune') === '1') import('./tunePanel.js?v=38').then((m) => m.mountTunePanel())
+if ((false || 'production' === 'phonetest' || false) && new URLSearchParams(location.search).get('tune') === '1') import('./tunePanel.js?v=39').then((m) => m.mountTunePanel())

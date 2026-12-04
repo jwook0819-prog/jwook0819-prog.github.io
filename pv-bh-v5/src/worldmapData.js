@@ -3,6 +3,11 @@
 export const BH_MAP_ASPECT = 1024 / 1536 // 높이 / 폭
 
 // stages: 이 구역이 담당하는 스테이지 번호(붐힐마을 10개 스테이지를 다섯 구역으로 나눈다)
+// chars: 이 마을의 메인 캐릭터(트레이·안내 아이콘은 assets/boomhill/ui/slot_<id>.png). 그 마을 스테이지에는
+//        메인 캐릭터와 앞 마을 캐릭터 소량, 그 마을 물풍선만 나온다(stages/boomhill.js)
+// gimmick: 이 마을 기믹 종류(src/fx.js 의 fx.type 또는 'rhythm'). null = 기믹 없음(1마을 기본 플레이).
+//          2026-12-04 v39: 첫 마을말고 다음 마을부터 기믹을 배치했다(사용자 지시). 이전 나라에서 쓰던 기믹을 그대로 옮겼다.
+//          이름·아이콘은 fxIntro.js GIMMICK 표를 그대로 쓴다(월드맵과 시작 팝업이 같은 말을 쓰게).
 export const BOOMHILL_REGIONS = [
   {
     id: 'plaza',
@@ -12,6 +17,8 @@ export const BOOMHILL_REGIONS = [
     x: 0.5,
     y: 0.42,
     stages: [1, 2],
+    chars: ['dao', 'bazzi'],
+    gimmick: null,
   },
   {
     id: 'arcade',
@@ -21,6 +28,8 @@ export const BOOMHILL_REGIONS = [
     x: 0.255,
     y: 0.255,
     stages: [3, 4],
+    chars: ['dizni', 'marid'],
+    gimmick: 'rhythm',
   },
   {
     id: 'crazy',
@@ -30,6 +39,8 @@ export const BOOMHILL_REGIONS = [
     x: 0.515,
     y: 0.145,
     stages: [5, 6],
+    chars: ['kephi'],
+    gimmick: 'pad',
   },
   {
     id: 'harbor',
@@ -39,6 +50,8 @@ export const BOOMHILL_REGIONS = [
     x: 0.5,
     y: 0.725,
     stages: [7, 8],
+    chars: ['uni'],
+    gimmick: 'wind',
   },
   {
     id: 'pirate',
@@ -48,6 +61,8 @@ export const BOOMHILL_REGIONS = [
     x: 0.135,
     y: 0.675,
     stages: [9, 10],
+    chars: ['lodumani'],
+    gimmick: 'ice',
   },
 ]
 

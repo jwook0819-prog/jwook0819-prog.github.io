@@ -1,5 +1,5 @@
 // 붐힐마을 3D 캐릭터 7종 절차적 지오메트리 빌더 (InstancedMesh / 도감 썸네일 / GLB 로드 전 즉시 렌더용)
-import { makeParts, eyes, smile } from './partsKit.js?v=38'
+import { makeParts, eyes, smile } from './partsKit.js?v=39'
 
 function buildDao() {
   const P = makeParts()
@@ -169,6 +169,113 @@ function buildLodumani() {
   return P.build()
 }
 
+// ---------- 물풍선 인형 5종 (2026-12-04 v39) ----------
+// 넥슨 붐힐마을 감성의 물풍선 장난감: 둥근 비닐 몸통 + 위로 묶은 꼭지 + 얼굴. 소재는 productVisual.js 의 jelly(광택 젤리).
+// 모든 좌표는 products_boomhill.js 의 top·콜라이더와 맞춘다 (몸통 y 0.34 r 0.34, 꼭지 y 0.76 근방, top ≈ 0.86~0.92).
+const WB_HEAD = { c: [0, 0.34, 0], r: [0.34, 0.33, 0.34] }
+
+// 몸통 + 꼭지 + 얼굴. knot = 꼭지 색, eyes 는 물풍선마다 조금씩 다르게
+function balloonBase(P, body, knot, { tip = 0.76, tipR = 0.075, height = 0.16, mouth = '#8a3b5a', eyeSize = 0.05 } = {}) {
+  P.ell(WB_HEAD.c, WB_HEAD.r, body)
+  // 묶은 목(꼭지 밑동을 조이는 리플)
+  P.arc([0, 0.655, 0], 0.115, 0.028, Math.PI * 2, knot, { rot: [Math.PI / 2, 0, 0], seg: [6, 20] })
+  // 위로 솟은 꼭지
+  P.coneBT([0, 0.655, 0], [0, tip + height * 0.5, 0], tipR, knot)
+  // 얼굴
+  eyes(P, WB_HEAD, { yaw: 0.3, pitch: -0.02, size: eyeSize, color: '#1a1220' })
+  smile(P, WB_HEAD, -0.3, 0.03, { color: mouth })
+}
+
+function buildWbClassic() {
+  const P = makeParts()
+  const BLUE = '#2f7df0'
+  const DEEP = '#1b56b8'
+  balloonBase(P, BLUE, DEEP)
+  // 물이 반쯤 차 보이는 흰 띠 (수면)
+  P.arc([0, 0.46, 0], 0.335, 0.02, Math.PI * 2, '#dff2ff', { rot: [Math.PI / 2, 0, 0], seg: [6, 22] })
+  // 유리처럼 반짝이는 하이라이트
+  P.ell([-0.15, 0.5, 0.28], [0.07, 0.1, 0.02], '#eaf6ff', { outline: false, small: true })
+  P.ell([-0.19, 0.4, 0.27], [0.028, 0.035, 0.015], '#ffffff', { outline: false, small: true })
+  P.ell([0.2, 0.18, 0.22], [0.05, 0.03, 0.02], '#a8d4ff', { outline: false, small: true })
+  return P.build()
+}
+
+function buildWbBubble() {
+  const P = makeParts()
+  const PINK = '#ff8fc4'
+  const DEEP = '#e0508f'
+  balloonBase(P, PINK, DEEP, { mouth: '#b02a63', tipR: 0.07 })
+  // 몸 표면에 붙은 작은 거품들
+  const spots = [
+    [-0.19, 0.48, 0.24, 0.055],
+    [0.16, 0.5, 0.24, 0.04],
+    [0.22, 0.24, 0.2, 0.032],
+    [-0.24, 0.22, 0.16, 0.028],
+  ]
+  for (const [x, y, z, r] of spots) P.ell([x, y, z], [r, r, r * 0.5], '#ffe3f2', { outline: false, small: true })
+  P.ell([-0.14, 0.5, 0.28], [0.06, 0.085, 0.02], '#fff5fb', { outline: false, small: true })
+  return P.build()
+}
+
+function buildWbStar() {
+  const P = makeParts()
+  const NAVY = '#2b3680'
+  const GOLD = '#ffd54a'
+  balloonBase(P, NAVY, GOLD, { mouth: '#3d2a6b', eyeSize: 0.048 })
+  // 별빛 반짝임: 가로·세로를 겹친 가느다란 타원 = 네 갈래 별
+  const sparkle = (x, y, z, s, c = '#fff3a8') => {
+    P.ell([x, y, z], [0.022 * s, 0.1 * s, 0.012], c, { outline: false })
+    P.ell([x, y, z], [0.1 * s, 0.022 * s, 0.012], c, { outline: false })
+  }
+  sparkle(-0.14, 0.5, 0.3, 1)
+  sparkle(0.18, 0.45, 0.26, 0.68)
+  sparkle(0.02, 0.22, 0.32, 0.5)
+  // 별가루 띠
+  P.arc([0, 0.3, 0], 0.345, 0.012, Math.PI * 2, GOLD, { rot: [Math.PI / 2, 0, 0], seg: [4, 24] })
+  return P.build()
+}
+
+function buildWbGold() {
+  const P = makeParts()
+  const GOLD = '#ffc73a'
+  const DEEP = '#c98600'
+  balloonBase(P, GOLD, DEEP, { mouth: '#8a5a00', eyeSize: 0.052 })
+  // 가운데 붉은 보석 띠
+  P.arc([0, 0.42, 0], 0.34, 0.026, Math.PI * 2, '#ff8a3d', { rot: [Math.PI / 2, 0, 0], seg: [6, 22] })
+  P.poly(WB_HEAD, 0, 0.02, 0.075, 0.06, 4, '#e3334a', { lift: 0.05 })
+  // 꼭지 둘레 왕관: 테 + 세 뾰족이 + 진주 (테는 몸 윗면에 닿게 눌러 앉힌다)
+  P.arc([0, 0.655, 0], 0.13, 0.024, Math.PI * 2, '#ffe9a8', { rot: [Math.PI / 2, 0, 0], seg: [6, 20] })
+  for (const a of [0, (Math.PI * 2) / 3, (Math.PI * 4) / 3]) {
+    const x = 0.13 * Math.cos(a), z = 0.13 * Math.sin(a)
+    P.coneBT([x, 0.655, z], [x * 1.15, 0.77, z * 1.15], 0.036, '#ffe9a8')
+  }
+  for (const a of [Math.PI / 3, Math.PI, (Math.PI * 5) / 3]) P.ell([0.13 * Math.cos(a), 0.675, 0.13 * Math.sin(a)], [0.022, 0.022, 0.022], '#e3334a', { outline: false, small: true })
+  return P.build()
+}
+
+function buildWbPirate() {
+  const P = makeParts()
+  const TEAL = '#17627c'
+  const DEEP = '#0d3f52'
+  balloonBase(P, TEAL, DEEP, { mouth: '#f2f2f2', tipR: 0.08, eyeSize: 0.05 })
+  // 붉은 반다나 + 옆으로 늘어뜨린 매듭
+  P.arc([0, 0.56, 0], 0.305, 0.042, Math.PI * 2, '#c92f3f', { rot: [Math.PI / 2, 0, 0], seg: [8, 24] })
+  P.ell([0.3, 0.53, -0.06], [0.05, 0.04, 0.05], '#c92f3f', { outline: false })
+  P.limb([0.31, 0.52, -0.06], [0.38, 0.36, -0.16], 0.022, '#c92f3f', { outline: false })
+  P.limb([0.31, 0.52, -0.06], [0.36, 0.34, 0.04], 0.018, '#a8222f', { outline: false })
+  // 한쪽 안대 + 끈
+  P.face(WB_HEAD, -0.3, -0.02, [0.075, 0.068, 0.02], '#15161c', { lift: 0.006 })
+  P.arc([-0.16, 0.44, 0.28], 0.11, 0.008, Math.PI * 0.85, '#15161c', { rot: [0.2, -0.5, 0.6], seg: [4, 12] })
+  // 해골 표식 (흰 얼굴 + 눈구멍 두 개)
+  P.ell([0.02, 0.36, 0.33], [0.062, 0.056, 0.016], '#f4f1e4', { outline: false })
+  P.face({ c: [0.02, 0.36, 0.33], r: [0.062, 0.056, 0.016] }, -0.28, 0.12, [0.017, 0.02, 0.012], '#1b1b22', { lift: 0.6 })
+  P.face({ c: [0.02, 0.36, 0.33], r: [0.062, 0.056, 0.016] }, 0.28, 0.12, [0.017, 0.02, 0.012], '#1b1b22', { lift: 0.6 })
+  // 엇갈린 뼈 두 개 (몸 표면에 붙인다)
+  P.face(WB_HEAD, -0.05, -0.5, [0.085, 0.013, 0.012], '#f4f1e4', { spin: 0.7 })
+  P.face(WB_HEAD, -0.05, -0.5, [0.085, 0.013, 0.012], '#f4f1e4', { spin: -0.7 })
+  return P.build()
+}
+
 export const BUILDERS_BOOMHILL = {
   dao: buildDao,
   bazzi: buildBazzi,
@@ -177,4 +284,9 @@ export const BUILDERS_BOOMHILL = {
   kephi: buildKephi,
   uni: buildUni,
   lodumani: buildLodumani,
+  wb_classic: buildWbClassic,
+  wb_bubble: buildWbBubble,
+  wb_star: buildWbStar,
+  wb_gold: buildWbGold,
+  wb_pirate: buildWbPirate,
 }

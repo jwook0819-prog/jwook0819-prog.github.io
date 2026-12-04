@@ -17,7 +17,7 @@
 // 색: '#RRGGBB' 문자열. 아래쪽을 어둡게 하는 음영은 몸과 같다.
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { avatarMaterials } from './avatarBody.js?v=38'
+import { avatarMaterials } from './avatarBody.js?v=39'
 
 const _c = new THREE.Color()
 const V = (a) => new THREE.Vector3(...a)

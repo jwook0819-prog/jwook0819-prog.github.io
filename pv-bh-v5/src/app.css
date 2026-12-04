@@ -3524,6 +3524,15 @@ html[dir="rtl"] .side-col.side-left {
 .bhwm-region:active .bhr-pin { transform: translateY(2px) scale(0.96); }
 .bhr-pin { position: relative; display: flex; align-items: center; justify-content: center; width: clamp(34px, 8.4vw, 52px); height: clamp(34px, 8.4vw, 52px); border-radius: 50%; background: linear-gradient(180deg, #ffffff, #d8efff); border: 3px solid #fff; box-shadow: 0 5px 0 rgba(8, 38, 88, 0.7), 0 9px 18px rgba(4, 22, 54, 0.45); font-size: clamp(17px, 4.2vw, 26px); transition: transform 0.15s ease; }
 .bhr-art { line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+/* 마을 메인 캐릭터 아이콘 (2026-12-04 v39): 핀 안에 공식 슬롯 그림으로 앉힌다. 한 명이면 크게, 두 명이면 나란히 */
+.bhr-chars { display: flex; align-items: flex-end; justify-content: center; gap: 1px; line-height: 0; pointer-events: none; }
+.bhr-char { width: clamp(17px, 4.2vw, 26px); height: clamp(17px, 4.2vw, 26px); object-fit: contain; filter: drop-shadow(0 1px 1px rgba(9, 40, 96, 0.45)); }
+.bhr-chars:has(.bhr-char:only-child) .bhr-char { width: clamp(21px, 5.2vw, 32px); height: clamp(21px, 5.2vw, 32px); }
+.bhr-chars:has(.bhr-char + .bhr-char) .bhr-char { margin: 0 -2px; }
+/* 기믹 배지: 핀 오른쪽 아래에 작은 원, 카드 아래에 이름표 */
+.bhr-gim { position: absolute; right: -5px; top: -5px; display: flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 3px; border-radius: 999px; background: linear-gradient(180deg, #2f7fe0, #1b56b8); border: 2px solid #fff; color: #fff; font-size: 10px; font-weight: 900; line-height: 1; box-shadow: 0 2px 5px rgba(4, 22, 54, 0.45); }
+.bhr-gimmick { display: inline-flex; align-items: center; gap: 3px; margin-top: 1px; padding: 1px 6px; border-radius: 999px; background: rgba(47, 127, 224, 0.32); border: 1px solid rgba(207, 238, 255, 0.5); color: #e8f6ff; font-size: 9px; font-weight: 900; line-height: 1.35; white-space: nowrap; }
+.bhr-gim-ic { font-style: normal; color: #ffe286; }
 .bhwm-region.open .bhr-pin { background: linear-gradient(180deg, #fff8d6, #ffd35a); }
 .bhwm-region.done .bhr-pin { background: linear-gradient(180deg, #ddfff6, #5fe2c0); }
 .bhwm-region.locked .bhr-pin { background: linear-gradient(180deg, #e8eef8, #a8bcd8); }
@@ -3551,7 +3560,13 @@ html[dir="rtl"] .side-col.side-left {
 @keyframes bhwm-fresh { 50% { box-shadow: 0 0 0 4px rgba(255, 226, 134, 0.55); } }
 .bhwm-chip.sponsor { background: rgba(255, 226, 134, 0.22); border-color: #ffe286; }
 .bhwm-chip-name { font-size: 12px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
-.bhwm-chip-meta { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 800; color: #ffe286; white-space: nowrap; }
+.bhwm-chip-meta { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; font-weight: 800; color: #ffe286; white-space: nowrap; }
+/* 마을 메인 캐릭터 + 기믹 (2026-12-04 v39) */
+.bhwm-chip-main { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 800; color: #d6ecff; white-space: nowrap; }
+.bhwm-chip-char { width: 15px; height: 15px; object-fit: contain; margin-right: -3px; }
+.bhwm-chip-char + .bhwm-chip-char { margin-left: 0; }
+.bhwm-chip-gim { color: #cfeaff; }
+.bhwm-chip-stars { display: inline-flex; align-items: center; gap: 2px; color: #ffe286; }
 .bhwm-chip-meta .ico { width: 9px; height: 9px; }
 .bhr-meta .bhr-range { color: #d6ecff; font-weight: 800; }
 .bhr-meta .bhr-stars { display: inline-flex; align-items: center; gap: 2px; color: #ffe286; }

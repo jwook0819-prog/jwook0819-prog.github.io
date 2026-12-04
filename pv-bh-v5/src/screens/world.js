@@ -3,17 +3,24 @@
 // 잠긴 구역은 앞 스테이지를 깨야 열린다고 알려 준다. 지역마다 별 현황(★ n/m)을 함께 보여 준다.
 // 2026-12: 아래 띠에서 다른 나라(한국·일본…)를 모두 걷어냈다. 세계지도는 붐힐마을 세계관 지역만 보여 주고,
 // 아래 띠는 그 지역들로 바로 들어가는 지름길 + 비밀의 섬만 남긴다.
-import * as store from '../storage.js?v=38'
-import { h, icon } from '../ui/dom.js?v=38'
-import { t, pick } from '../ui/i18n.js?v=38'
-import { pageHead } from '../ui/page.js?v=38'
-import { currentCountry } from '../world.js?v=38'
-import { isUnlimited } from '../testMode.js?v=38'
-import { getSupport } from '../iap.js?v=38'
-import { BOOMHILL_REGIONS, BH_MAP_LABELS } from '../worldmapData.js?v=38'
+import * as store from '../storage.js?v=39'
+import { h, icon } from '../ui/dom.js?v=39'
+import { t, pick } from '../ui/i18n.js?v=39'
+import { pageHead } from '../ui/page.js?v=39'
+import { currentCountry } from '../world.js?v=39'
+import { isUnlimited } from '../testMode.js?v=39'
+import { getSupport } from '../iap.js?v=39'
+import { PRODUCT_TYPES } from '../products.js?v=39'
+import { BOOMHILL_REGIONS, BH_MAP_LABELS } from '../worldmapData.js?v=39'
+import { GIMMICK } from '../fxIntro.js?v=39'
 
 // 붐힐마을 지역: 지도 그림 위 좌표(비율)와 이 구역이 담당하는 스테이지 번호 (worldmapData.js)
 const REGIONS = BOOMHILL_REGIONS
+
+// 마을 기믹 표시 (2026-12-04 v39): gimmick 이 null 이면 '기본 플레이'. 이름은 시작 팝업 '특별 규칙' 줄과 같은 표(fxIntro GIMMICK)를 쓴다
+const NO_GIMMICK = { icon: '●', name: { ko: '기본 플레이', en: 'Basic play' } }
+const gimmickOfRegion = (r) => (r.gimmick && GIMMICK[r.gimmick] ? GIMMICK[r.gimmick] : NO_GIMMICK)
+const mainCharText = (r) => (r.chars || []).map((id) => pick(PRODUCT_TYPES[id]?.name) || id).join(' · ')
 
 export function worldScreen(ctx) {
   return ({ fromMap = false, unlock = '' } = {}) => {
@@ -52,10 +59,22 @@ export function worldScreen(ctx) {
             type: 'button',
             class: `bhwm-region${open ? ' open' : ' locked'}${done ? ' done' : ''}`,
             style: `left:${(r.x * 100).toFixed(2)}%;top:${(r.y * 100).toFixed(2)}%`,
-            'aria-label': `${pick(r.name)} ${t('worldStars', { a: got, b: max })}`,
+            'aria-label': `${pick(r.name)} ${mainCharText(r)} · ${pick(gimmickOfRegion(r).name)} ${t('worldStars', { a: got, b: max })}`,
             onclick: () => openRegion(r, open),
           },
-          h('span', { class: 'bhr-pin' }, h('span', { class: 'bhr-art', 'aria-hidden': 'true' }, r.art), open ? null : h('span', { class: 'bhr-lock' }, icon('lock'))),
+          h(
+            'span',
+            { class: 'bhr-pin' },
+            h(
+              'span',
+              { class: 'bhr-chars', 'aria-hidden': 'true' },
+              ...(r.chars || []).map((id) =>
+                h('img', { class: 'bhr-char', src: `./assets/boomhill/ui/slot_${id}.png`, alt: '', draggable: 'false', loading: 'lazy' }),
+              ),
+            ),
+            h('span', { class: 'bhr-gim', 'aria-hidden': 'true' }, gimmickOfRegion(r).icon),
+            open ? null : h('span', { class: 'bhr-lock' }, icon('lock')),
+          ),
           h('span', { class: 'bhr-card' },
             h('b', { class: 'bhr-name' }, pick(r.name)),
             h('small', { class: 'bhr-sub' }, pick(r.sub)),
@@ -64,6 +83,7 @@ export function worldScreen(ctx) {
               h('i', { class: 'bhr-dot' }),
               h('span', { class: 'bhr-stars' }, icon('star', 'on'), t('worldStars', { a: got, b: max })),
             ),
+            h('span', { class: 'bhr-gimmick' }, h('i', { class: 'bhr-gim-ic', 'aria-hidden': 'true' }, gimmickOfRegion(r).icon), pick(gimmickOfRegion(r).name)),
           ),
         )
         map.append(btn)
@@ -92,11 +112,18 @@ export function worldScreen(ctx) {
           {
             type: 'button',
             class: `bhwm-chip${open ? ' open' : ' locked'}${done ? ' done' : ''}`,
-            'aria-label': pick(r.name),
+            'aria-label': `${pick(r.name)} ${mainCharText(r)} · ${pick(gimmickOfRegion(r).name)}`,
             onclick: () => openRegion(r, open),
           },
-          h('span', { class: 'bhwm-chip-name' }, `${r.art} ${pick(r.name)}`),
-          h('span', { class: 'bhwm-chip-meta' }, open ? h('span', {}, icon('star', 'on'), ` ${got}/${max}`) : h('span', {}, icon('lock'), ` ${t('worldLockTag')}`)),
+          h('span', { class: 'bhwm-chip-name' }, pick(r.name)),
+          h('span', { class: 'bhwm-chip-main' },
+            ...(r.chars || []).map((id) => h('img', { class: 'bhwm-chip-char', src: `./assets/boomhill/ui/slot_${id}.png`, alt: '', draggable: 'false', loading: 'lazy' })),
+            h('span', {}, mainCharText(r)),
+          ),
+          h('span', { class: 'bhwm-chip-meta' },
+            h('span', { class: 'bhwm-chip-gim' }, `${gimmickOfRegion(r).icon} ${pick(gimmickOfRegion(r).name)}`),
+            open ? h('span', { class: 'bhwm-chip-stars' }, icon('star', 'on'), ` ${got}/${max}`) : h('span', {}, icon('lock'), ` ${t('worldLockTag')}`),
+          ),
         ))
       }
       // 비밀의 섬(후원자의 섬)도 여기서 이어진다 — 붐힐마을 밖의 다른 세상이 아니라 이 지도 안의 섬이다

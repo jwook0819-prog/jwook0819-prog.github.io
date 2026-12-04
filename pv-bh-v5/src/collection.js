@@ -1,26 +1,26 @@
 // 도감: 상품 획득 기록, 조각, NEW 표시, 나라 6종 완성 보상. 화면은 screens/dex.js
-import * as store from './storage.js?v=38'
-import { PRODUCT_TYPES } from './products.js?v=38'
-import { COUNTRIES, countryIndex } from './world.js?v=38'
-import { SERVER_ON } from './server/config.js?v=38'
-import { addFree, COINS_MAX } from './wallet.js?v=38'
-import { progress, tryClaim } from './dexTier.js?v=38'
-import { claim } from './server/sync.js?v=38'
-import { JAPAN_ITEMS, DESC_JAPAN } from './products_japan.js?v=38'
-import { PRODUCT_DESC_FRANCE } from './products_france.js?v=38'
-import { PRODUCT_DESC_USA } from './products_usa.js?v=38'
-import { PRODUCT_DESC_BRAZIL } from './products_brazil.js?v=38'
-import { PRODUCT_DESC_AUSTRALIA } from './products_australia.js?v=38'
-import { PRODUCT_DESC_NEWZEALAND } from './products_newzealand.js?v=38'
-import { PRODUCT_DESC_CANADA } from './products_canada.js?v=38'
-import { PRODUCT_DESC_SPACE_MOON } from './products_space_moon.js?v=38'
-import { PRODUCT_DESC_SPACE_MARS } from './products_space_mars.js?v=38'
-import { PRODUCT_DESC_SPACE_SATURN } from './products_space_saturn.js?v=38'
-import { PRODUCT_DESC_SPACE_JUPITER } from './products_space_jupiter.js?v=38'
+import * as store from './storage.js?v=39'
+import { PRODUCT_TYPES } from './products.js?v=39'
+import { COUNTRIES, countryIndex } from './world.js?v=39'
+import { SERVER_ON } from './server/config.js?v=39'
+import { addFree, COINS_MAX } from './wallet.js?v=39'
+import { progress, tryClaim } from './dexTier.js?v=39'
+import { claim } from './server/sync.js?v=39'
+import { JAPAN_ITEMS, DESC_JAPAN } from './products_japan.js?v=39'
+import { PRODUCT_DESC_FRANCE } from './products_france.js?v=39'
+import { PRODUCT_DESC_USA } from './products_usa.js?v=39'
+import { PRODUCT_DESC_BRAZIL } from './products_brazil.js?v=39'
+import { PRODUCT_DESC_AUSTRALIA } from './products_australia.js?v=39'
+import { PRODUCT_DESC_NEWZEALAND } from './products_newzealand.js?v=39'
+import { PRODUCT_DESC_CANADA } from './products_canada.js?v=39'
+import { PRODUCT_DESC_SPACE_MOON } from './products_space_moon.js?v=39'
+import { PRODUCT_DESC_SPACE_MARS } from './products_space_mars.js?v=39'
+import { PRODUCT_DESC_SPACE_SATURN } from './products_space_saturn.js?v=39'
+import { PRODUCT_DESC_SPACE_JUPITER } from './products_space_jupiter.js?v=39'
 
 // 나라별 상품 (나라마다 6종. 미국·브라질은 다음 업데이트)
 export const COUNTRY_ITEMS = {
-  boomhill: ['dao', 'bazzi', 'dizni', 'marid', 'kephi', 'uni', 'lodumani'],
+  boomhill: ['dao', 'bazzi', 'dizni', 'marid', 'kephi', 'uni', 'lodumani', 'wb_classic', 'wb_bubble', 'wb_star', 'wb_gold', 'wb_pirate'],
   korea: ['mongle', 'songpyeon', 'rabbit', 'bokju', 'magpie', 'tiger'],
   japan: JAPAN_ITEMS,
   france: ['macaron', 'croissant', 'baguette', 'bulldog', 'rooster', 'macatower'],
@@ -136,6 +136,12 @@ export const PRODUCT_DESC = {
   bokju: { ko: '행운을 담아 주는 복주머니 키링', en: 'A lucky pouch keyring full of good fortune' },
   magpie: { ko: '반가운 소식을 물어 오는 까치 까봉이', en: 'A magpie who brings good news' },
   tiger: { ko: '호랑이 무늬를 두른 용감한 까치호랑이 대장', en: 'The brave captain in tiger stripes' },
+  // 붐힐마을 물풍선 5종 (2026-12-04 v39)
+  wb_classic: { ko: '빙글빙글 도는 클래식 물풍선 인형', en: 'The classic swirly water balloon plush' },
+  wb_bubble: { ko: '분홍 거품이 톡톡 터지는 버블 물풍선', en: 'A pink balloon that pops little bubbles' },
+  wb_star: { ko: '밤하늘 별가루를 담은 별빛 물풍선', en: 'A balloon filled with starlight and sparkles' },
+  wb_gold: { ko: '반짝반짝 황금빛 왕관을 쓴 물풍선', en: 'A shiny balloon wearing a golden crown' },
+  wb_pirate: { ko: '붉은 반다나와 해골 무늬의 해적 물풍선', en: 'A pirate balloon with a red bandana and skull mark' },
   ...DESC_JAPAN,
   ...PRODUCT_DESC_FRANCE,
   ...PRODUCT_DESC_USA,

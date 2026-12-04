@@ -51,9 +51,9 @@ import {
   GRIP_TIP_ASSIST_MIN_F,
   GRAVITY_Y,
   CLAW_YAW_SPEED,
-} from './config.js?v=38'
-import { GROUP, EXIT_POS } from './machine.js?v=38'
-import { TUNE, angleScale } from './tuning.js?v=38'
+} from './config.js?v=39'
+import { GROUP, EXIT_POS } from './machine.js?v=39'
+import { TUNE, angleScale } from './tuning.js?v=39'
 
 export const HINGE_Y = -HUB_HALF_H + 0.03 // 경첩 높이 (허브 중심 기준)
 const UP = new THREE.Vector3(0, 1, 0)

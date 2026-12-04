@@ -1,6 +1,6 @@
 // 토성: 금빛 고리 + 짙은 남색 톤. 고리 정거장 느낌의 금빛 바닥 + 거대한 고리가 하늘에 걸림.
 import * as THREE from 'three'
-import { TAU, rng, mixc, FLOOR_Y } from './draw.js?v=38'
+import { TAU, rng, mixc, FLOOR_Y } from './draw.js?v=39'
 
 const Y0 = FLOOR_Y
 

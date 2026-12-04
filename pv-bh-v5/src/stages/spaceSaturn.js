@@ -2,8 +2,8 @@
 // 상품 id·이름·목표 개수만 교체했다. 20번이 보스. 이 파일엔 fx/gravity/theme 코드를 넣지 않는다(다른 세션이 space.js 에서 통합).
 // avgTries 는 STAGE_RULES.md 3절 난이도 곡선표 그대로 적용. 배치는 layout.js 의 결정적 함수만 사용(무작위 없음).
 // 로스터 6종: ringcushion·hulahoop(흔한 필러) · icepenguin(중간) · iceturtle(작은/중간) · astrobear(포인트, 미국 재사용) · ringking(보스).
-import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope, MAGPIE_YAW } from './layout.js?v=38'
-import { finishStages } from './finish.js?v=38'
+import { bossPile, gridLayer, ringLayer, assign, pinned, exitZone, withScale, makeSlope, MAGPIE_YAW } from './layout.js?v=39'
+import { finishStages } from './finish.js?v=39'
 
 
 const Y0 = 0.03 // 바닥층 인형 원점 높이

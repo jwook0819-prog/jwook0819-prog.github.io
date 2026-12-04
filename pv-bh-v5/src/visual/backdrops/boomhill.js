@@ -3,7 +3,7 @@
 //    크아 컬러 블록 담장, 야자수·가로등, 떠다니는 반투명 물풍선, 하늘 구름·열기구.
 //  · 원경/중경은 빌보드 아틀라스(그림 1장), 가까운 소품은 정점 색 Batch(그리기 1번), 움직이는 것만 따로 메시.
 import * as THREE from 'three'
-import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y, lampPost } from './draw.js?v=38'
+import { TAU, rng, vgrad, ell, poly, disc, leaf, wrapDraw, hazeOver, tint, mixc, Batch, roundTree, bush, box, polar, FLOOR_Y, lampPost } from './draw.js?v=39'
 
 const Y0 = FLOOR_Y
 
