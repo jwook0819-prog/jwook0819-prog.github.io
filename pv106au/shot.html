@@ -11,6 +11,7 @@
 </style></head>
 <body><div id="wrap"><iframe id="g"></iframe></div>
 <div id="pad">
+  <button id="bc">🪙 코인 넣기</button>
   <button id="b1" class="alt">1x 전체화면</button>
   <button id="b2" class="alt">2x 캡처</button>
   <button id="bu">▲ 위로</button>
@@ -30,6 +31,13 @@
     document.getElementById('info').textContent = 'scale ' + st.s.toFixed(2) + '\nox ' + st.ox.toFixed(0) + '  oy ' + st.oy.toFixed(0)
   }
   function pan(dx, dy) { st.ox = Math.max(0, Math.min(480, st.ox + dx)); st.oy = Math.max(0, Math.min(1040, st.oy + dy)); apply() }
+  document.getElementById('bc').onclick = function () {
+    var d = document.getElementById('g').contentDocument
+    if (!d) return
+    var btn = [].filter.call(d.querySelectorAll('button'), function (b) { return /1회/.test(b.textContent) })[0]
+    if (btn) { btn.click(); document.getElementById('info').textContent += '\n코인 넣기 클릭' }
+    else document.getElementById('info').textContent += '\n1회 버튼 없음'
+  }
   document.getElementById('b1').onclick = function () { st.s = 0.95; st.ox = 0; st.oy = 0; apply() }
   document.getElementById('b2').onclick = function () { st.s = 2; apply() }
   document.getElementById('bu').onclick = function () { pan(0, -120) }
