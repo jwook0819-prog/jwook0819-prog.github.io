@@ -2,10 +2,10 @@
 // 배경·스티커·진행 정보를 골라 꾸민 뒤 [공유하기] → 기기 기본 공유창이 열리고 카드 이미지 + 다운로드 링크가 같이 전달된다.
 // 공유 횟수는 제한이 없고, 선물 코인은 하루 한 번만(share.js).
 // 2026-11-20 정리: 옵션은 한 줄씩(이름 왼쪽 · 선택 오른쪽), 한마디 선택은 뺐다. 닫기는 작은 글자 버튼.
-import { h } from '../ui/dom.js?v=37'
-import { t } from '../ui/i18n.js?v=37'
-import { popupShell } from '../ui/popup.js?v=37'
-import { THEMES, STICKERS, SHARE_REWARD, loadOpts, saveOpts, prepareCharacter, renderCard, shareBlob, warmCard, stickerIcon, canRewardToday } from '../share.js?v=37'
+import { h } from '../ui/dom.js?v=38'
+import { t } from '../ui/i18n.js?v=38'
+import { popupShell } from '../ui/popup.js?v=38'
+import { THEMES, STICKERS, SHARE_REWARD, loadOpts, saveOpts, prepareCharacter, renderCard, shareBlob, warmCard, stickerIcon, canRewardToday } from '../share.js?v=38'
 
 export function shareCardPopup(ctx) {
   return () => {

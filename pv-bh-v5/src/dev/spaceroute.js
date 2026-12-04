@@ -1,7 +1,7 @@
 // 우주맵 항로 편집 도구 (개발 전용, spaceroute.html). 게임과 같은 계산(spaceRouteMath.js)·같은 행성 위치를 쓴다.
-import { SPACE_PLANETS, SPACE_PLANET_IDS } from '../stages/space.js?v=37'
-import { SPACE_ROUTES } from '../spaceRoutes.js?v=37'
-import { routePoints, segCtrl, routeCtrls, bez3, bez3Tan, pathD, curveLen, easeInOut, routesToCode } from '../spaceRouteMath.js?v=37'
+import { SPACE_PLANETS, SPACE_PLANET_IDS } from '../stages/space.js?v=38'
+import { SPACE_ROUTES } from '../spaceRoutes.js?v=38'
+import { routePoints, segCtrl, routeCtrls, bez3, bez3Tan, pathD, curveLen, easeInOut, routesToCode } from '../spaceRouteMath.js?v=38'
 
 const NS = 'http://www.w3.org/2000/svg'
 const $ = (id) => document.getElementById(id)

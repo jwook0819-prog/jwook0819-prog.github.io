@@ -3,12 +3,12 @@
 //   'company'  = 회사 정보 (빈 항목은 숨김, 전부 비면 '준비 중')
 //   'licenses' = 오픈소스 라이선스 목록
 // 등록: settings.js 의 settingsPopup(ctx) 가 처음 만들어질 때 registerContactScreens(ctx) 를 한 번 부른다(app.js 를 건드리지 않으려는 임시 연결).
-import { h } from '../ui/dom.js?v=37'
-import { t } from '../ui/i18n.js?v=37'
-import { popupShell } from '../ui/popup.js?v=37'
-import { getPurchaseLog, getAppUserId, getPaidLots } from '../iap.js?v=37'
-import { buildMailto, SUPPORT_EMAIL, COMPANY_INFO } from '../supportConfig.js?v=37'
-import { LICENSES } from '../licenses.js?v=37'
+import { h } from '../ui/dom.js?v=38'
+import { t } from '../ui/i18n.js?v=38'
+import { popupShell } from '../ui/popup.js?v=38'
+import { getPurchaseLog, getAppUserId, getPaidLots } from '../iap.js?v=38'
+import { buildMailto, SUPPORT_EMAIL, COMPANY_INFO } from '../supportConfig.js?v=38'
+import { LICENSES } from '../licenses.js?v=38'
 
 // 주소 복사: 클립보드 API → (없거나 실패하면) 임시 textarea 로 복사. 어떤 경우에도 예외를 밖으로 던지지 않고 성공 여부만 돌려준다.
 export async function copyText(text) {

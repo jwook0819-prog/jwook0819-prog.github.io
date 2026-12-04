@@ -1,6 +1,6 @@
 // 캐릭터 페이지의 순수 로직 (DOM·three 없음 → node 에서 그대로 시험). 아이템 탭 목록과 입기/벗기 토글.
-import { GRADES, SLOTS, CATALOG, itemOf } from './avatarData.js?v=37'
-import { equipItem, unequip, ensure } from './avatar.js?v=37'
+import { GRADES, SLOTS, CATALOG, itemOf } from './avatarData.js?v=38'
+import { equipItem, unequip, ensure } from './avatar.js?v=38'
 
 // 내가 가진 아이템 중 그 부위(slot) 것: 등급 낮은 순 → 가격 낮은 순. 카탈로그에 없는(다음 버전) id 는 건너뛴다
 export function itemsFor(s, slot) {

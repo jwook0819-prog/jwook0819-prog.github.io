@@ -2,8 +2,8 @@
 // 바닥 콜라이더는 움직이지 않는다(sleep·결정성·집게 접촉 안정). 대신 박자마다 상자 안 인형에 약한 수평 임펄스(질량 x strength)를 준다.
 // 박자는 '물리 스텝 수'로 센다(프레임 시간 아님) → 같은 조작 = 같은 결과. 무작위 없음. 순수 물리 + 계산만 있는 파일이라 node 테스트도 그대로 쓴다.
 // 스테이지 데이터: rhythm: { period(초, 1.4~2.4), strength(속도 변화 m/s), dir('exit' = 출구 중심 쪽 | 각도(도): 0=+x, 90=+z) }
-import { STEP } from './config.js?v=37'
-import { EXIT_POS } from './machine.js?v=37'
+import { STEP } from './config.js?v=38'
+import { EXIT_POS } from './machine.js?v=38'
 
 export const BEAT_WARN = 0.3 // 박자 직전 예고 신호 길이 (초)
 export const BEAT_PULSE = 0.15 // 박자 순간 들썩임·번쩍임 길이 (초)
