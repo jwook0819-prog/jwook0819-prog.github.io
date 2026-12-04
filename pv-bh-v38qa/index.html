@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- 임시 QA 경로 (2026-12-04 v38 스테이지·퀘스트 화면 촬영용). 촬영이 끝나면 폴더째 삭제한다.
+     같은 오리진의 저장(omg_save)에 붐힐마을 진행만 심고 실제 프리뷰(pv-bh-v5)로 넘긴다. -->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>v38 QA seed</title>
+  </head>
+  <body>
+    <script>
+      ;(() => {
+        try {
+          const raw = localStorage.getItem('omg_save')
+          const s = raw ? JSON.parse(raw) : null
+          if (s) {
+            s.progress = s.progress || {}
+            s.progress.boomhill = s.progress.boomhill || {}
+            const stars = Array.isArray(s.progress.boomhill.stars) ? s.progress.boomhill.stars : []
+            const want = [3, 3, 3, 3, 3, 3, 3, 3, 3, 0]
+            for (let i = 0; i < want.length; i++) stars[i] = want[i]
+            s.progress.boomhill.stars = stars
+            s.countries = s.countries || {}
+            s.countries.boomhill = { cleared: true, rewarded: true, stamp: true, clearedAt: Date.now() }
+            s.coins = Math.max(Number(s.coins) || 0, 900)
+            s.tutorialDone = true
+            localStorage.setItem('omg_save', JSON.stringify(s))
+          }
+        } catch (e) {}
+        location.replace('../pv-bh-v5/index.html?v=38')
+      })()
+    </script>
+  </body>
+</html>
