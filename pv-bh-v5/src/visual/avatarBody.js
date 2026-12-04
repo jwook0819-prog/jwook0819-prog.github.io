@@ -8,8 +8,8 @@
 //   setPartVisible(avatar, name, visible) / applyCovers(avatar, covers[]) / setExpression / setBlink / poseWave / poseBreath / disposeAvatar / countTriangles
 //   데이터: SKIN_TONES, HAIR_STYLES, HAIR_COLORS, BODY
 import * as THREE from 'three'
-import { makeParts, pt } from './partsKit.js?v=36'
-import { BOOMHILL_CHARS, BODY_COLORS, HAIR_COLORS as HOOD_COLORS } from '../avatar/avatarData.js?v=36'
+import { makeParts, pt } from './partsKit.js?v=37'
+import { BOOMHILL_CHARS, BODY_COLORS, HAIR_COLORS as HOOD_COLORS } from '../avatar/avatarData.js?v=37'
 
 // ---------- 데이터 ----------
 // 피부톤 6색 (기획서 2-4). 화면에는 색 동그라미만 보이고 번호 외 이름은 붙이지 않는다.

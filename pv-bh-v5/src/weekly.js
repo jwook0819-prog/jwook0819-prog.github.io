@@ -1,9 +1,9 @@
 // 주간 퀘스트: 월요일 00시(기기 현지, 게임 시각 gameDay 기준)에 새로 시작. 일일 퀘스트(quests.js)와 같은 시계 방어 규칙.
 // 진행은 게임 이벤트(onEvent)로 올라가고, 보상은 [받기]로 직접 수령(코인만). 로컬 모드 전용(서버 모드는 서버가 정산하므로 꺼 둠).
 // 이 파일은 storage·clock·config 만 불러온다 (attendance.js·ads.js·quests.js 가 이 파일을 불러도 순환이 안 생기게).
-import * as store from './storage.js?v=36'
-import { gameDay, gameNow, holdReason } from './clock.js?v=36'
-import { SERVER_ON } from './server/config.js?v=36'
+import * as store from './storage.js?v=37'
+import { gameDay, gameNow, holdReason } from './clock.js?v=37'
+import { SERVER_ON } from './server/config.js?v=37'
 
 // 정의 { id, kind, target, reward }. 보상 합 180 < 일일 7일치(하루 3개 30 + 보너스 10 = 40 → 280). 근거: docs 보고서·COIN_POLICY
 export const WEEKLY_DEFS = [

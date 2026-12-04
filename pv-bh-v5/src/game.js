@@ -1,9 +1,8 @@
-import { createBoomhillGlbSystem } from './visual/boomhillGlb.js?v=36'
+import { createBoomhillGlbSystem } from './visual/boomhillGlb.js?v=37'
 // 한 판 더! 인형뽑기 — 플레이 화면(한 판 루프). 앱 골격(app.js)이 불러 쓰는 모듈: 맨 아래 api 로 시작·재시작·켜기·끄기를 한다.
 // 플레이 화면이 아닐 때는 물리·렌더 루프가 멈춘다 (activate/deactivate). 코인·별 저장과 화면 이동은 app.js 가 hooks 로 맡는다.
 // 조정 상수는 src/config.js, 기계는 machine.js, 집게는 claw.js, 뽑기 동작 순서는 sequence.js
 // 보이는 모양은 src/visual/ (상품 인스턴싱 productVisual.js, 조준 링 aimRing.js)
-
 import * as THREE from 'three'
 import RAPIER from '@dimforge/rapier3d-compat'
 import {
@@ -29,39 +28,40 @@ import {
   CLAW_YAW_BTN_SPEED,
   CLAW_YAW_SHAKE_STEP,
   GRAVITY_Y,
-} from './config.js?v=36'
-import { buildMachine, removeProps, EXIT_INNER, inExit, isOutside, EXIT_POS } from './machine.js?v=36'
-import { loadStage } from './stageLoad.js?v=36'
-import { createClaw, CLAW_HOME, clampToMoveLimit } from './claw.js?v=36'
-import { createGrabSequence } from './sequence.js?v=36'
-import { PRODUCT_IDS, PRODUCT_TYPES, GRADE, removeProduct, returnProductHome, productName, stepWorld } from './products.js?v=36'
-import { createJoyGuard, joyTouchHeld } from './joyGuard.js?v=36'
-import { resetLayout } from './resetLayout.js?v=36'
-import { STAGE, MAX_COUNTS, questProgress, isQuestDone, questText, questCounts, questChipRows, questGoalRows, anyIconIds } from './stage.js?v=36'
-import { calcStars } from './rules.js?v=36'
-import { insertCoin, payPlay, INSERT_OPTIONS } from './economy.js?v=36'
-import { isUnlimited, TEST_COINS_SHOWN } from './testMode.js?v=36'
-import { sfx, setDuck, setMusicTheme, audioState } from './audio.js?v=36'
-import { isBeatStep, applyBeat, beatView } from './rhythm.js?v=36'
-import { hasFx, isFxStep, isFxWarnStep, applyFx, fxView, fxPadView, fxWindView, windStepDelta } from './fx.js?v=36'
-import { applyFloat, isBurialFx, isBurialEventStep, applyBurialEvent, stepBurialTimers, pokeBuried, isDebrisFx, isDebrisSpawnStep, canSpawnDebris, spawnDebrisChunk, stepDebris, isStormFx, applyStorm, stormIntensity, isGravityCycleActive, gravityCycleFactor, applyExitSuction, EXIT_SUCTION_DEFAULTS } from './spaceFx.js?v=36'
-import { createWindFx } from './visual/windFx.js?v=36'
-import { createSpaceFxVisual } from './visual/spaceFxVisual.js?v=36'
-import { createRenderView } from './visual/renderView.js?v=36'
-import { createFrameRunner } from './errorGuard.js?v=36'
-import { buildCabinet, LAYOUT } from './visual/cabinet.js?v=36'
-import { createClawVisual } from './visual/clawVisual.js?v=36'
-import { createProductVisual, renderThumbnails, createProductViewer } from './visual/productVisual.js?v=36'
-import { createPropsVisual } from './visual/propsVisual.js?v=36'
-import { createAimRing } from './visual/aimRing.js?v=36'
-import * as store from './storage.js?v=36'
-import { applyTierToClaw, activeTier, canChooseFingers, fingersOf } from './clawUpgrade.js?v=36'
-import { boot } from './ui/boot.js?v=36'
-import { t, getLang, pick } from './ui/i18n.js?v=36'
-import { vibrate as buzz } from './ui/dom.js?v=36'
-import { createGovernor } from './perf.js?v=36'
-import { IS_TESTING } from './adConfig.js?v=36'
-import { createPerfOverlay } from './perfOverlay.js?v=36'
+} from './config.js?v=37'
+import { buildMachine, removeProps, EXIT_INNER, inExit, isOutside, EXIT_POS } from './machine.js?v=37'
+import { loadStage } from './stageLoad.js?v=37'
+import { createClaw, CLAW_HOME, clampToMoveLimit } from './claw.js?v=37'
+import { createGrabSequence } from './sequence.js?v=37'
+import { PRODUCT_IDS, PRODUCT_TYPES, GRADE, removeProduct, returnProductHome, productName, stepWorld } from './products.js?v=37'
+import { createJoyGuard, joyTouchHeld } from './joyGuard.js?v=37'
+import { resetLayout } from './resetLayout.js?v=37'
+import { STAGE, MAX_COUNTS, questProgress, isQuestDone, questText, questCounts, questChipRows, questGoalRows, anyIconIds } from './stage.js?v=37'
+import { calcStars } from './rules.js?v=37'
+import { insertCoin, payPlay, INSERT_OPTIONS } from './economy.js?v=37'
+import { isUnlimited, TEST_COINS_SHOWN } from './testMode.js?v=37'
+import { sfx, setDuck, setMusicTheme, audioState } from './audio.js?v=37'
+import { isBeatStep, applyBeat, beatView } from './rhythm.js?v=37'
+import { hasFx, isFxStep, isFxWarnStep, applyFx, fxView, fxPadView, fxWindView, windStepDelta } from './fx.js?v=37'
+import { applyFloat, isBurialFx, isBurialEventStep, applyBurialEvent, stepBurialTimers, pokeBuried, isDebrisFx, isDebrisSpawnStep, canSpawnDebris, spawnDebrisChunk, stepDebris, isStormFx, applyStorm, stormIntensity, isGravityCycleActive, gravityCycleFactor, applyExitSuction, EXIT_SUCTION_DEFAULTS } from './spaceFx.js?v=37'
+import { createWindFx } from './visual/windFx.js?v=37'
+import { createSpaceFxVisual } from './visual/spaceFxVisual.js?v=37'
+import { createRenderView } from './visual/renderView.js?v=37'
+import { createFrameRunner } from './errorGuard.js?v=37'
+import { buildCabinet, LAYOUT } from './visual/cabinet.js?v=37'
+import { createClawVisual } from './visual/clawVisual.js?v=37'
+import { createWaterPop, popSplash } from './visual/waterPop.js?v=37'
+import { createProductVisual, renderThumbnails, createProductViewer } from './visual/productVisual.js?v=37'
+import { createPropsVisual } from './visual/propsVisual.js?v=37'
+import { createAimRing } from './visual/aimRing.js?v=37'
+import * as store from './storage.js?v=37'
+import { applyTierToClaw, activeTier, canChooseFingers, fingersOf } from './clawUpgrade.js?v=37'
+import { boot } from './ui/boot.js?v=37'
+import { t, getLang, pick } from './ui/i18n.js?v=37'
+import { vibrate as buzz } from './ui/dom.js?v=37'
+import { createGovernor } from './perf.js?v=37'
+import { IS_TESTING } from './adConfig.js?v=37'
+import { createPerfOverlay } from './perfOverlay.js?v=37'
 
 // 키보드 대체 입력 (화살표 키 / WASD). [오른쪽, 아래(화면 앞쪽)]
 const KEY_DIR = {
@@ -364,6 +364,7 @@ const signLabel = (st) => `${st.displayId} · ${st.country.ko} ${st.country.en.t
 const cabinet = buildCabinet(scene, { stageLabel: signLabel(cur) })
 const windFx = createWindFx() // 뉴질랜드 산들바람 화면 연출 (바람 줄기·나뭇잎, 렌더 전용)
 const spaceFxVisual = createSpaceFxVisual(scene) // 화성 매몰·토성 낙하 조각 화면 표시 (렌더 전용, src/spaceFx.js 물리와 분리)
+const waterPop = createWaterPop(scene) // 붐힐마을 물풍선 POP! (출구에서 물방울이 퍼지는 연출, 렌더 전용)
 // 집게는 출구 바로 위에서 시작한다
 const claw = createClaw(world, null, CLAW_HOME.x, CLAW_HOME.z)
 let clawVisual = createClawVisual(scene, claw)
@@ -763,12 +764,18 @@ el.acquireClose.addEventListener('pointerdown', (e) => {
 })
 
 // 출구 통과 즉시 획득 확정: 개수 + 카드 + 출구 빛·간판 LED 번쩍 + 소리 + 진동
+// 붐힐마을은 거기에 더해 출구에서 물풍선이 톡 터지는 POP! 연출을 낸다 (다른 나라는 기존 연출 그대로)
+function popAtExit(scale = 1) {
+  if (cur?.countryId !== 'boomhill') return
+  waterPop.burst({ x: EXIT_POS.x, y: 0.22, z: EXIT_POS.z }, scale)
+}
 function onAcquire(p) {
   if (phase === 'result' || resultShown) return
   if (practice.on) {
     // 연습: 개수·도감·퀘스트·저장에 반영하지 않는다 (연출만)
     cabinet.flash()
     sfx.acquire()
+    popAtExit(0.8)
     showToast(t('tutPracticeNoRecord'), 1.6)
     return
   }
@@ -779,6 +786,8 @@ function onAcquire(p) {
   showAcquire(p.typeId, isNew)
   cabinet.flash()
   sfx.acquire()
+  if (cur?.countryId === 'boomhill') sfx.waterPop()
+  popAtExit(isNew ? 1.25 : 1.1)
   vibrate([40, 50, 70])
   checkClear() // 대기 중(집게 복귀 뒤)에 굴러 들어온 인형도 바로 판정 (집게 동작 중이면 endTry 에서)
 }
@@ -861,6 +870,11 @@ function renderResult(info, localStars, q) {
   el.result.hidden = false
   setPhase('result')
   sfx.clear()
+  // 붐힐마을: 결과 팝업 위로 물풍선이 크게 터지는 연출 (팝업이 3D 화면을 덮으므로 화면에 뿌린다)
+  if (cur?.countryId === 'boomhill') {
+    sfx.waterPop()
+    popSplash(el.result, 18)
+  }
   vibrate([30, 40, 30, 40, 60])
 }
 
@@ -909,6 +923,7 @@ function applyClawChoice() {
     clawVisual = createClawVisual(scene, claw)
   }
   clawVisual.setTier(clawLv) // 집게 외형(색) — 단계마다 다름
+  clawVisual.setTheme(cur && cur.countryId) // 나라 테마(붐힐마을 = 물풍선 집게)
 }
 
 // 플레이 화면 [3발/4발] 토글: 전설 보유자만, 집게가 대기 위치에서 서 있을 때(phase 'ready')만. 위치·판 수·투입 코인은 그대로 (발만 다시 만들고 같은 자리에서 reset)
@@ -1687,6 +1702,7 @@ function frameBody(now) {
     }
   }
   productVisual.update(products, dt, view.getQuality(), claw)
+  waterPop.update(dt)
   if (boomhillGlbs) boomhillGlbs.sync(products, dt)
   aimTarget = aimRing.update(claw.hubBody.translation(), products, phase === 'ready' && !paused, dt, now / 1000)
   clawVisual.update()
@@ -1747,6 +1763,7 @@ export const api = {
     cabinet.setLabel(signLabel(cur))
     cabinet.setQuality(view.getQuality())
     cabinet.setTheme(cur.countryId)
+    clawVisual.setTheme(cur.countryId) // 붐힐마을이면 집게 허브가 물풍선이 된다
     cabinet.setFxPads(cur.fx ? fxPadView(cur.fx) : null) // 바닥 패드 그림 (fx 없는 스테이지는 없앰)
     cabinet.setFxWind(null) // 풍향 자루 숨김 (wind 스테이지는 프레임마다 다시 켜진다)
     view.setCountry(cur.countryId) // 나라별 기계 주변 배경(하늘·원경·바닥)
@@ -1842,4 +1859,4 @@ export const api = {
 
 // 흔들림 조절 패널: 개발 서버·테스트 빌드 전용이며 주소에 ?tune=1 이 있을 때만 켠다(평소엔 버튼이 안 보임). 출시 빌드에서는 이 조건이 거짓으로 굳어 패널 코드가 번들에서 빠진다.
 // (플레이 화면에서만 보이게 하는 것은 style.css 의 body[data-screen] 규칙)
-if ((false || 'production' === 'phonetest' || false) && new URLSearchParams(location.search).get('tune') === '1') import('./tunePanel.js?v=36').then((m) => m.mountTunePanel())
+if ((false || 'production' === 'phonetest' || false) && new URLSearchParams(location.search).get('tune') === '1') import('./tunePanel.js?v=37').then((m) => m.mountTunePanel())

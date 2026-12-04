@@ -15,10 +15,10 @@ import {
   HUB_RADIUS,
   HUB_HALF_H,
   PLUNGER_BOTTOM,
-} from '../config.js?v=36'
-import { materials } from './palette.js?v=36'
-import { TUNE } from '../tuning.js?v=36'
-import { tierInfo, CLAW_TIER_MAX } from '../clawUpgrade.js?v=36'
+} from '../config.js?v=37'
+import { materials } from './palette.js?v=37'
+import { TUNE } from '../tuning.js?v=37'
+import { tierInfo, CLAW_TIER_MAX } from '../clawUpgrade.js?v=37'
 
 const CLAW_TIER_TOP = CLAW_TIER_MAX
 
@@ -289,6 +289,7 @@ export function createClawVisual(scene, claw) {
   const CHROME_EM = [0, 0.16, 0.2, 0.24, 0.3] // 진한 색이 조명 아래에서도 뚜렷하게 보이도록 크롬 자체 발광을 약간 깐다
   let curTier = 0
   let curGlow = GLOW[0]
+  let themeId = 'korea' // 나라 테마(붐힐마을이면 물풍선 집게)
 
   // rig = 허브 몸체 좌표계. 위치·기울기는 매 프레임 물리 허브(hubBody)를 따른다 (원점 = 허브 중심, 아래 = 케이블 방향)
   const rig = new THREE.Group()
@@ -323,6 +324,59 @@ export function createClawVisual(scene, claw) {
     [new THREE.CylinderGeometry(0.13, 0.13, 0.04, 18), at(0, -h - 0.01, 0)], // 아래 받침
   ]
   const hubTrim = [[new THREE.TorusGeometry(r - 0.005, 0.022, 8, 32), at(0, -h + 0.035, 0, X90)]]
+
+  // ---------- 나라 테마 장식: 붐힐마을 '물풍선 집게' (2026-12 v37) ----------
+  // 허브를 감싸는 반투명 물풍선 껍질 + 꼭지 + 매달린 물방울. 물리·충돌체는 건드리지 않고 보이는 부속만 더한다.
+  // 다른 나라에서는 꺼 두고, 붐힐 스테이지에 들어갈 때 setTheme('boomhill') 로 켠다.
+  const balloon = new THREE.Group()
+  balloon.name = 'waterBalloon'
+  balloon.visible = false
+  rig.add(balloon)
+  const balloonMat = new THREE.MeshPhysicalMaterial({
+    color: 0x2f8bff,
+    roughness: 0.07,
+    metalness: 0.0,
+    transparent: true,
+    opacity: 0.78,
+    clearcoat: 1,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 2.2,
+    emissive: 0x0f3f96,
+    emissiveIntensity: 0.5,
+  })
+  const balloonShell = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), balloonMat)
+  balloonShell.scale.set(0.36, 0.325, 0.36)
+  balloonShell.renderOrder = 2
+  balloon.add(balloonShell)
+  // 위쪽 꼭지(묶은 자리) + 금색 실
+  const knotMat = new THREE.MeshStandardMaterial({ color: 0x0b2f74, roughness: 0.35, metalness: 0.25 })
+  // 꼭지는 앞쪽 위로 비스듬히 — 위에서 내려오는 스프링·목에 가리지 않고 카메라에 보이게
+  const knot = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.06, 0.11, 12), knotMat)
+  knot.position.set(0, 0.285, 0.2)
+  knot.rotation.x = -0.5
+  balloon.add(knot)
+  const knotRing = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.013, 6, 14), new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.3, metalness: 0.7 }))
+  knotRing.position.set(0, 0.345, 0.225)
+  knotRing.rotation.x = Math.PI / 2 - 0.5
+  balloon.add(knotRing)
+  // 표면 하이라이트(빛 반사) — 물풍선이 젖은 느낌을 준다
+  const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false })
+  const shine = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), shineMat)
+  shine.scale.set(0.075, 0.045, 0.05)
+  shine.position.set(-0.12, 0.13, 0.24)
+  balloon.add(shine)
+  // 아래에 매달린 물방울 두 개
+  const beadMat = new THREE.MeshPhysicalMaterial({ color: 0x9fe4ff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.85, envMapIntensity: 1.6, clearcoat: 1 })
+  const beads = []
+  for (const [bx, bz, bs] of [
+    [0.17, 0.16, 0.045],
+    [-0.2, 0.06, 0.032],
+  ]) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(bs, 10, 8), beadMat)
+    b.position.set(bx, -0.27, bz)
+    balloon.add(b)
+    beads.push(b)
+  }
   const BLOCK_R = 0.075 // 슬라이드 블록의 링크 연결점이 플런저 축에서 떨어진 거리
   const Q_LOCAL = (radial) => radial.clone().multiplyScalar(0.06).setY(-0.4) // 링크가 발에 붙는 점 (발 몸체 기준)
   for (const f of claw.fingers) {
@@ -534,6 +588,13 @@ export function createClawVisual(scene, claw) {
     const sx = amp * Math.sin(now * 95)
     const sz = amp * Math.cos(now * 77)
     pulseStep(now)
+    // 물풍선 껍질: 살아 있는 물처럼 살짝 출렁이고 하이라이트가 따라 흐른다
+    if (balloon.visible) {
+      const w = now * 6.2
+      balloon.scale.set(1 + 0.035 * Math.sin(w), 1 - 0.04 * Math.sin(w), 1 + 0.035 * Math.cos(w * 0.8))
+      balloonMat.opacity = 0.74 + 0.06 * Math.sin(w * 0.9)
+      for (let i = 0; i < beads.length; i++) beads[i].position.y = -0.27 - 0.012 * Math.sin(w * 1.3 + i * 2.1)
+    }
     rig.position.set(t.x + sx, t.y, t.z + sz)
     rig.quaternion.copy(hubQ)
     // 발: 허브 좌표계에서의 상대 자세 (물리 발의 위치·회전 그대로)
@@ -643,8 +704,22 @@ export function createClawVisual(scene, claw) {
       s.sp.material.opacity = 0
     })
     pulseStep(performance.now() / 1000)
+    themePaint()
+  }
+  // 테마에 맞춘 색·부속 (setTier 와 setTheme 가 함께 쓴다)
+  function themePaint() {
+    const info = tierInfo(curTier)
+    const bh = themeId === 'boomhill'
+    balloon.visible = bh
+    sleeveMat.color.set(bh ? 0xbfe9ff : info.sleeve)
+    sleeveMat.opacity = bh ? 0.7 : 0.8
+  }
+  // 나라 테마: 붐힐마을 = 물풍선 집게(허브 물풍선 껍질·물방울), 그 밖 = 기본 크롬 집게
+  function setTheme(cid) {
+    themeId = cid || 'korea'
+    themePaint()
   }
   setTier(0)
 
-  return { root, update, shake, setTier }
+  return { root, update, shake, setTier, setTheme }
 }

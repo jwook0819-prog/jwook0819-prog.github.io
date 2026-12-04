@@ -2,15 +2,15 @@
 //  아래: 이름·등급·가격 + [구매하기] / [장착하기]. 팝업을 닫으면 그리기 정지·렌더러 반납. 3D 를 못 쓰면 찍어 둔 정지 그림.
 
 import * as THREE from 'three'
-import { h, icon } from '../ui/dom.js?v=36'
-import { t, pick } from '../ui/i18n.js?v=36'
-import { popupShell } from '../ui/popup.js?v=36'
-import * as store from '../storage.js?v=36'
-import { AVATAR_ALL } from '../config.js?v=36'
-import { SERVER_ON } from '../server/config.js?v=36'
-import { GRADE_NAME, itemOf } from '../avatar/avatarData.js?v=36'
-import { lookKey } from '../avatar/avatarLook.js?v=36'
-import { cardState, previewWith, viewAvatar, purchaseInfo, purchase, wear, BUY_FAIL_KEY, BIG_PRICE } from '../avatar/tryon.js?v=36'
+import { h, icon } from '../ui/dom.js?v=37'
+import { t, pick } from '../ui/i18n.js?v=37'
+import { popupShell } from '../ui/popup.js?v=37'
+import * as store from '../storage.js?v=37'
+import { AVATAR_ALL } from '../config.js?v=37'
+import { SERVER_ON } from '../server/config.js?v=37'
+import { GRADE_NAME, itemOf } from '../avatar/avatarData.js?v=37'
+import { lookKey } from '../avatar/avatarLook.js?v=37'
+import { cardState, previewWith, viewAvatar, purchaseInfo, purchase, wear, BUY_FAIL_KEY, BIG_PRICE } from '../avatar/tryon.js?v=37'
 
 const SLOT_EMOJI = { hat: '🧢', top: '👕', bottom: '👖', shoes: '👟', acc: '🎒' }
 const n = (v) => v.toLocaleString('en-US')
@@ -58,8 +58,8 @@ export function shopItemPopup(ctx) {
     // ---------- 3D 미리보기 ----------
     const mode3d = () => !!viewer && !lost
     // 2026-12-03: 몸이 공식 3D GLB 라 build 가 비동기다
-    const ensureMods = () => (mods ||= Promise.all([import('../visual/avatarVisual.js?v=36'), import('../visual/avatarBody.js?v=36')]).then(([v, b]) => ({ build: v.buildFromStateAsync, setExpression: b.setExpression })))
-    const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=36').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
+    const ensureMods = () => (mods ||= Promise.all([import('../visual/avatarVisual.js?v=37'), import('../visual/avatarBody.js?v=37')]).then(([v, b]) => ({ build: v.buildFromStateAsync, setExpression: b.setExpression })))
+    const getSnap = () => (snapP ||= import('../visual/avatarSnap.js?v=37').then(({ sharedSnap }) => sharedSnap(() => ctx.avatarView())))
     function draw() {
       if (!built || !viewer || lost) return
       try { viewer.drawGroup(built.av, yaw, view) } catch (e) { console.warn('shopItem draw', e) }

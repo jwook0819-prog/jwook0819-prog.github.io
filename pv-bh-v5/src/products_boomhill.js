@@ -2,13 +2,16 @@
 // 다오·배찌·디지니·마리드·케피·우니·로두마니
 export const BOOMHILL_IDS = ['dao', 'bazzi', 'dizni', 'marid', 'kephi', 'uni', 'lodumani']
 
-const BH_BASE_TUNE = { dens: 1.0, friction: 0.65, restitution: 0.15, angularDamping: 0.6 }
+// 2026-12 v37: angularDamping 0.6 → 2.6. 붐힐 인형은 구 두 개(몸통·대두) 충돌체라 바닥에 누우면 한 점으로 기대는데,
+// 점 접촉에는 제자리 회전 마찰이 없어 감쇠만이 회전을 줄인다. 0.6 은 다른 나라(3.5~4)보다 훨씬 낮아
+// 집게에 한 번 휘저으면 누운 인형이 10초 넘게 뱅뱅 돌았다. 굴러가는 맛은 남기고 제자리 회전만 빨리 죽는 값으로 올린다.
+const BH_BASE_TUNE = { dens: 1.0, friction: 0.65, restitution: 0.15, angularDamping: 2.6 }
 export const TUNING_BOOMHILL = {
   dao: { ...BH_BASE_TUNE },
   bazzi: { ...BH_BASE_TUNE, restitution: 0.28 },
   dizni: { ...BH_BASE_TUNE, dens: 0.95 },
   marid: { ...BH_BASE_TUNE },
-  kephi: { ...BH_BASE_TUNE, dens: 1.25, angularDamping: 0.8 },
+  kephi: { ...BH_BASE_TUNE, dens: 1.25, angularDamping: 2.9 },
   uni: { ...BH_BASE_TUNE, dens: 0.85, friction: 0.7 },
   lodumani: { ...BH_BASE_TUNE, dens: 1.4, friction: 0.8 },
 }

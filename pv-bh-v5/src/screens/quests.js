@@ -1,13 +1,13 @@
 // 퀘스트 화면: [일일] [업적] 탭. 일일 = 카드 3장 + 3개 완료 보너스, 업적 = 분류별 현재 단계 한 줄.
-import { h, icon } from '../ui/dom.js?v=36'
-import { t } from '../ui/i18n.js?v=36'
-import { onTick } from '../ui/ticker.js?v=36'
-import { pageHead } from '../ui/page.js?v=36'
-import * as Q from '../quests.js?v=36'
-import { holdReason } from '../clock.js?v=36'
-import * as W from '../weekly.js?v=36'
-import * as store from '../storage.js?v=36'
-import { SERVER_ON } from '../server/config.js?v=36'
+import { h, icon } from '../ui/dom.js?v=37'
+import { t } from '../ui/i18n.js?v=37'
+import { onTick } from '../ui/ticker.js?v=37'
+import { pageHead } from '../ui/page.js?v=37'
+import * as Q from '../quests.js?v=37'
+import { holdReason } from '../clock.js?v=37'
+import * as W from '../weekly.js?v=37'
+import * as store from '../storage.js?v=37'
+import { SERVER_ON } from '../server/config.js?v=37'
 
 const ICON_BY_KIND = { drop: 'claw', dolls: 'gift', grade1: 'star', grade2: 'star', grade3: 'crown', kinds: 'book', grab2: 'claw', clear: 'quest', clearNoCont: 'quest' }
 const ICON_BY_WEEKLY = { attend: 'clock', dolls: 'gift', clear: 'quest', drop: 'claw', ads: 'coin', kinds: 'book' }

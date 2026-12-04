@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { PRODUCT_TYPES } from '../products.js?v=36'
+import { PRODUCT_TYPES } from '../products.js?v=37'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<{ scene, animations, normScale, yOffset, rot }> | null
@@ -96,6 +96,11 @@ export function createBoomhillModel(id) {
     clone.position.set(0, asset.yOffset, 0)
     const wrapper = new THREE.Group()
     wrapper.name = `boomhill-model-${id}`
+    // 도감·상점 뷰어가 모델을 프레임 안에 꽉 차게 담을 수 있도록 실제 크기를 들고 다닌다 (정규화 후 높이·너비)
+    const sized = new THREE.Box3().setFromObject(clone)
+    const sz = new THREE.Vector3()
+    sized.getSize(sz)
+    wrapper.userData.size = { h: Math.max(0.001, sz.y), w: Math.max(0.001, sz.x), d: Math.max(0.001, sz.z) }
     wrapper.add(clone)
     return wrapper
   })

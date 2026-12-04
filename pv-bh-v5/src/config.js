@@ -207,6 +207,13 @@ export const PRODUCT_VISUAL_K = 0.965 // 인형 그림만 이 비율로 줄여 �
 export const PRODUCT_LIN_DAMP = 1.2// 이동 감쇠 (클수록 폭신하게 멈춤 / 떨어지는 속도 상한 = 9.81 / 이 값)
 export const PRODUCT_MAX_SPEED = 4.5 // 인형 속도 상한 (단위/초). 벽·집게에 맞고 날아가지 않게 매 단계 잘라냄
 export const PRODUCT_MAX_SPIN = 9 // 회전 속도 상한 (rad/초)
+// 접지 정지 회전 감쇠 (2026-12 v37): 바닥에 누운 인형이 제자리에서 뱅뱅 도는 현상을 막는다.
+// 구형 충돌체는 접점이 '점'이라 제자리 회전(접촉 법선 둘레)에 마찰 제동이 걸리지 않고, Rapier 에는 구름·비틀림 저항이 없다.
+// 그래서 거의 멈춘(선속도 < SPEED) 인형의 각속도만 단계마다 추가로 감쇠한다. 굴러가는 인형(선속도 큼)은 건드리지 않는다.
+export const PRODUCT_REST_SPIN_SPEED = 0.2 // 이 선속도(m/s) 아래로 거의 멈춘 인형만 대상
+// 매 물리 단계에 걸리는 정지 회전 감쇠. 게임은 1/60초 고정 스텝이라 지수 비율 1-exp(-DAMP·dt) ≈ DAMP·dt 로 근사한다
+// (6 이면 9 rad/s 회전이 약 0.45초 만에 0.5 rad/s 로 죽는다).
+export const PRODUCT_REST_SPIN_DAMP = 6
 export const PRODUCT_TUNING = {
   mongle: { dens: 1, friction: 1.6, restitution: 0, angularDamping: 3.5 }, // 몽글곰: 둥글고 두툼 → 기본 잡기
   rabbit: { dens: 1.1, friction: 1.5, restitution: 0, angularDamping: 3.5 }, // 달토끼: 위로 솟은 귀 → 귀에 걸림

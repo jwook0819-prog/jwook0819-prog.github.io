@@ -1,21 +1,21 @@
-import { PRODUCTS_BOOMHILL, TUNING_BOOMHILL, BOOMHILL_IDS } from './products_boomhill.js?v=36'
+import { PRODUCTS_BOOMHILL, TUNING_BOOMHILL, BOOMHILL_IDS } from './products_boomhill.js?v=37'
 // 상품 데이터(이름·등급·충돌체)와 물리 생성/제거. 보이는 모양은 src/visual/productVisual.js (인스턴싱)
 // 월드투어 1 한국 상품 6종: 몽글곰(★1) · 송편 말랑이(★1) · 달토끼(★2) · 복주머니 키링(★2, 걸기 고리) · 까봉이(★3) · 까치호랑이 대장(★4, 보스는 1.9배 대왕판). 모두 오리지널 캐릭터(가칭)
 import RAPIER from '@dimforge/rapier3d-compat'
-import { LANG, EXIT_SIZE, PRODUCT_TUNING, PRODUCT_DENSITY, PRODUCT_COLLIDER_K, PRODUCT_LIN_DAMP, PRODUCT_MAX_SPEED, PRODUCT_MAX_SPIN } from './config.js?v=36'
-import { GROUP } from './machine.js?v=36'
-import { PRODUCTS_JAPAN, TUNING_JAPAN } from './products_japan.js?v=36'
-import { PRODUCT_TYPES_FRANCE, PRODUCT_TUNING_FRANCE } from './products_france.js?v=36'
-import { PRODUCT_TYPES_USA, PRODUCT_TUNING_USA } from './products_usa.js?v=36'
-import { PRODUCT_TYPES_BRAZIL, PRODUCT_TUNING_BRAZIL } from './products_brazil.js?v=36'
-import { PRODUCT_TYPES_AUSTRALIA, PRODUCT_TUNING_AUSTRALIA } from './products_australia.js?v=36'
-import { PRODUCT_TYPES_NEWZEALAND, PRODUCT_TUNING_NEWZEALAND } from './products_newzealand.js?v=36'
-import { PRODUCT_TYPES_CANADA, PRODUCT_TUNING_CANADA } from './products_canada.js?v=36'
-import { PRODUCT_TYPES_SPACE_MOON, PRODUCT_TUNING_SPACE_MOON } from './products_space_moon.js?v=36'
-import { PRODUCT_TYPES_SPACE_MARS, PRODUCT_TUNING_SPACE_MARS } from './products_space_mars.js?v=36'
-import { PRODUCT_TYPES_SPACE_SATURN, PRODUCT_TUNING_SPACE_SATURN } from './products_space_saturn.js?v=36'
-import { PRODUCT_TYPES_SPACE_JUPITER, PRODUCT_TUNING_SPACE_JUPITER } from './products_space_jupiter.js?v=36'
-import { EXTRA_COLLIDERS } from './colliderPatches.js?v=36'
+import { LANG, EXIT_SIZE, STEP, PRODUCT_TUNING, PRODUCT_DENSITY, PRODUCT_COLLIDER_K, PRODUCT_LIN_DAMP, PRODUCT_MAX_SPEED, PRODUCT_MAX_SPIN, PRODUCT_REST_SPIN_SPEED, PRODUCT_REST_SPIN_DAMP } from './config.js?v=37'
+import { GROUP } from './machine.js?v=37'
+import { PRODUCTS_JAPAN, TUNING_JAPAN } from './products_japan.js?v=37'
+import { PRODUCT_TYPES_FRANCE, PRODUCT_TUNING_FRANCE } from './products_france.js?v=37'
+import { PRODUCT_TYPES_USA, PRODUCT_TUNING_USA } from './products_usa.js?v=37'
+import { PRODUCT_TYPES_BRAZIL, PRODUCT_TUNING_BRAZIL } from './products_brazil.js?v=37'
+import { PRODUCT_TYPES_AUSTRALIA, PRODUCT_TUNING_AUSTRALIA } from './products_australia.js?v=37'
+import { PRODUCT_TYPES_NEWZEALAND, PRODUCT_TUNING_NEWZEALAND } from './products_newzealand.js?v=37'
+import { PRODUCT_TYPES_CANADA, PRODUCT_TUNING_CANADA } from './products_canada.js?v=37'
+import { PRODUCT_TYPES_SPACE_MOON, PRODUCT_TUNING_SPACE_MOON } from './products_space_moon.js?v=37'
+import { PRODUCT_TYPES_SPACE_MARS, PRODUCT_TUNING_SPACE_MARS } from './products_space_mars.js?v=37'
+import { PRODUCT_TYPES_SPACE_SATURN, PRODUCT_TUNING_SPACE_SATURN } from './products_space_saturn.js?v=37'
+import { PRODUCT_TYPES_SPACE_JUPITER, PRODUCT_TUNING_SPACE_JUPITER } from './products_space_jupiter.js?v=37'
+import { EXTRA_COLLIDERS } from './colliderPatches.js?v=37'
 
 // 원호 위에 작은 공 n 개를 붙인 고리 충돌체 (수평 고리: 집게 발이 구멍으로 들어가 걸 수 있다)
 const ringBalls = (R, r, y, share, n = 6) =>
@@ -213,6 +213,16 @@ export function stepWorld(world) {
     const ws = Math.hypot(w.x, w.y, w.z)
     if (ws > PRODUCT_MAX_SPIN) {
       const k = PRODUCT_MAX_SPIN / ws
+      w.x *= k
+      w.y *= k
+      w.z *= k
+      b.setAngvel({ x: w.x, y: w.y, z: w.z }, false)
+    }
+    // 2026-12 v37: 거의 멈춘 인형의 제자리 회전을 확실히 죽인다(바닥에 누워 뱅뱅 도는 버그).
+    // 구형 접점에는 제자리 회전 마찰이 없고 Rapier 에 구름 저항이 없어서, 각속도는 물체 자신의 감쇠(종류별 0.6~4)로만 줄어든다.
+    // 선속도가 거의 0(굴러가지 않고 제자리에서 돎)일 때만 걸므로 굴러가는 인형·리듬 스테이지의 공은 그대로 굴러간다.
+    if (ws > 0.01 && sp < PRODUCT_REST_SPIN_SPEED) {
+      const k = Math.exp(-PRODUCT_REST_SPIN_DAMP * STEP)
       b.setAngvel({ x: w.x * k, y: w.y * k, z: w.z * k }, false)
     }
   }

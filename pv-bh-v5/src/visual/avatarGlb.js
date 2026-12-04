@@ -8,8 +8,8 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
-import { BOOMHILL_LOOK_IDS, SLOTS, HAIR_COLORS, BODY_COLORS } from '../avatar/avatarData.js?v=36'
-import { measureGlb, anchorTransforms } from './avatarGlbAnchors.js?v=36'
+import { BOOMHILL_LOOK_IDS, SLOTS, HAIR_COLORS, BODY_COLORS } from '../avatar/avatarData.js?v=37'
+import { measureGlb, anchorTransforms } from './avatarGlbAnchors.js?v=37'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map() // id -> Promise<asset|null>

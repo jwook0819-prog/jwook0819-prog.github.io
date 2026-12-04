@@ -1,5 +1,5 @@
-import { isBoomhillGlb, createBoomhillModel } from './boomhillGlb.js?v=36'
-import { BUILDERS_BOOMHILL } from './buildersBoomhill.js?v=36'
+import { isBoomhillGlb, createBoomhillModel } from './boomhillGlb.js?v=37'
+import { BUILDERS_BOOMHILL } from './buildersBoomhill.js?v=37'
 // 상품(봉제 인형) 보이는 모양 — 코드로 만든 토이 모델 + 인스턴싱.
 // 종류마다 부품(구·타원체·고리)을 정점 색으로 칠해 하나의 지오메트리로 합치고, InstancedMesh 로 그린다.
 //  · 본체: 소재별 재질(MeshPhysicalMaterial + 절차 질감 셰이더, 종류(id)당 1개 — MATERIAL_BY_ID) → 종류당 그리기 1회(+그림자 1회)
@@ -10,21 +10,21 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
-import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=36'
-import { PRODUCT_VISUAL_K } from '../config.js?v=36'
-import { BUILDERS_KOREA } from './buildersKorea.js?v=36'
-import { BUILDERS_JAPAN } from './buildersJapan.js?v=36'
-import { BUILDERS_FRANCE } from './products_france_visual.js?v=36'
-import { BUILDERS_USA } from './products_usa_visual.js?v=36'
-import { BUILDERS_BRAZIL } from './products_brazil_visual.js?v=36'
-import { BUILDERS_AUSTRALIA } from './products_australia_visual.js?v=36'
-import { BUILDERS_NEWZEALAND } from './products_newzealand_visual.js?v=36'
-import { BUILDERS_CANADA } from './products_canada_visual.js?v=36'
-import { BUILDERS_SPACE_MOON } from './buildersSpaceMoon.js?v=36'
-import { BUILDERS_SPACE_MARS } from './buildersSpaceMars.js?v=36'
-import { BUILDERS_SPACE_SATURN } from './buildersSpaceSaturn.js?v=36'
-import { BUILDERS_SPACE_JUPITER } from './buildersSpaceJupiter.js?v=36'
-import { createKeyringSystem, makeStaticKeyring } from './keyringSim.js?v=36'
+import { PRODUCT_TYPES, PRODUCT_IDS } from '../products.js?v=37'
+import { PRODUCT_VISUAL_K } from '../config.js?v=37'
+import { BUILDERS_KOREA } from './buildersKorea.js?v=37'
+import { BUILDERS_JAPAN } from './buildersJapan.js?v=37'
+import { BUILDERS_FRANCE } from './products_france_visual.js?v=37'
+import { BUILDERS_USA } from './products_usa_visual.js?v=37'
+import { BUILDERS_BRAZIL } from './products_brazil_visual.js?v=37'
+import { BUILDERS_AUSTRALIA } from './products_australia_visual.js?v=37'
+import { BUILDERS_NEWZEALAND } from './products_newzealand_visual.js?v=37'
+import { BUILDERS_CANADA } from './products_canada_visual.js?v=37'
+import { BUILDERS_SPACE_MOON } from './buildersSpaceMoon.js?v=37'
+import { BUILDERS_SPACE_MARS } from './buildersSpaceMars.js?v=37'
+import { BUILDERS_SPACE_SATURN } from './buildersSpaceSaturn.js?v=37'
+import { BUILDERS_SPACE_JUPITER } from './buildersSpaceJupiter.js?v=37'
+import { createKeyringSystem, makeStaticKeyring } from './keyringSim.js?v=37'
 
 // ---------- 부품 조립 도구 ----------
 const Z = new THREE.Vector3(0, 0, 1)
@@ -82,7 +82,7 @@ export function makeParts() {
 }
 
 
-import { buildWithPatches } from './partPatches.js?v=36'
+import { buildWithPatches } from './partPatches.js?v=37'
 const BUILDERS = { ...BUILDERS_BOOMHILL, ...BUILDERS_KOREA, ...BUILDERS_JAPAN, ...BUILDERS_FRANCE, ...BUILDERS_USA, ...BUILDERS_BRAZIL, ...BUILDERS_AUSTRALIA, ...BUILDERS_NEWZEALAND, ...BUILDERS_CANADA, ...BUILDERS_SPACE_MOON, ...BUILDERS_SPACE_MARS, ...BUILDERS_SPACE_SATURN, ...BUILDERS_SPACE_JUPITER }
 
 // ---------- 재질 (소재별 · 절차 생성 질감) ----------
@@ -1089,7 +1089,14 @@ export function createProductViewer() {
       const def = PRODUCT_TYPES[id] || {}
       const g = charGroups[id]
       if (g) {
-        drawGroup(g, yaw, { fov: 24, y: (def.top || 1.15) * 0.5, d: 3.0 })
+        lastDrawn = id
+        // 모델 실제 크기(높이·너비)에 맞춰 화면을 잡는다 — 높이만 보면 케피(균)처럼 넓은 캐릭터의 귀가 잘리고,
+        // 발밑이 잘리던 문제도 이걸로 같이 해결된다. 아래쪽은 안내 문구 자리를 비워 둔다.
+        const sz = g.userData.size || { h: def.top || 1.15, w: def.top || 1.15 }
+        const fov = 24
+        const span = Math.max(sz.h * 1.3, (sz.w || sz.h) * 1.12)
+        const d = span / (2 * Math.tan((fov * Math.PI) / 360))
+        drawGroup(g, yaw, { fov, y: sz.h * 0.42, d })
         return
       }
       if (!charPending[id]) {

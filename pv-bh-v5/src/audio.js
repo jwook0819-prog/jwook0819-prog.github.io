@@ -3,8 +3,8 @@
 //  - 효과음: 버튼 탭 · 코인 투입 · 집게 이동(작은 모터음, 움직이는 동안만) · 하강 · 닫힘 · 상승 · 획득 · 클리어
 //  - iOS Safari 는 첫 터치 뒤에야 소리를 낼 수 있어서, 첫 사용자 입력 때 AudioContext 를 만들고 resume 한다
 //  - 설정(settings.music / settings.sfx)은 저장에 있고, 바꾼 뒤 refresh() 를 부른다
-import * as store from './storage.js?v=36'
-import { planAudioSession, getAudioMode, saveAudioMode } from './audioPlan.js?v=36'
+import * as store from './storage.js?v=37'
+import { planAudioSession, getAudioMode, saveAudioMode } from './audioPlan.js?v=37'
 
 let ctx = null
 let master = null
@@ -396,6 +396,14 @@ export const sfx = {
     ;[[67, 0], [72, 0.12], [76, 0.24], [79, 0.36], [84, 0.52]].forEach(([m, t]) => tone(sfxBus, { type: 'square', f0: NOTE(m), t, dur: t > 0.5 ? 0.7 : 0.14, vol: 0.12 }))
     ;[60, 64, 67].forEach((m) => tone(sfxBus, { type: 'triangle', f0: NOTE(m), t: 0.52, dur: 0.7, vol: 0.09 }))
   },
+  // 붐힐마을 '톡!' — 물풍선이 터지며 물이 튀는 소리 (획득 때 acquire 위에 겹쳐 낸다)
+  waterPop() {
+    if (!sfxOk()) return
+    tone(sfxBus, { type: 'sine', f0: 760, f1: 210, dur: 0.11, vol: 0.16 }) // 톡 터지는 몸통
+    tone(sfxBus, { type: 'triangle', f0: 1560, f1: 980, dur: 0.06, vol: 0.06 })
+    noise(sfxBus, { dur: 0.26, vol: 0.11, freq: 2400, type: 'bandpass', q: 0.8 }) // 물이 튀는 소리
+    noise(sfxBus, { t: 0.03, dur: 0.1, vol: 0.05, freq: 5200, type: 'highpass' })
+  },
 }
 
 // ---------------------------------------------------------------------------
@@ -430,6 +438,29 @@ const MUSIC_PRESETS = {
     kick: (dt) => tone(M(), { type: 'sine', f0: 150, f1: 45, t: dt, dur: 0.14, vol: 0.28 }),
     snare: (dt) => noise(M(), { t: dt, dur: 0.1, vol: 0.12, freq: 1800, type: 'bandpass', q: 0.6 }),
     hat: (s, dt) => { if (s % 2 === 0) noise(M(), { t: dt, dur: 0.03, vol: s % 4 === 2 ? 0.07 : 0.045, freq: 7500, type: 'highpass' }) },
+  },
+  // 붐힐마을: 크레이지아케이드풍 통통 튀는 마림바 + 물방울 아르페지오 + 귀여운 스네어
+  boomhill: {
+    lead: (m, dt) => {
+      // 마림바(나무 막대): 기본음이 빠르게 사라지고 2·4배음이 살짝 남는다
+      tone(M(), { type: 'sine', f0: NOTE(m), t: dt, dur: S * 1.25, vol: 0.085, attack: 0.003 })
+      tone(M(), { type: 'sine', f0: NOTE(m + 12), t: dt, dur: S * 0.75, vol: 0.028, attack: 0.002 })
+      tone(M(), { type: 'sine', f0: NOTE(m + 24), t: dt, dur: S * 0.4, vol: 0.012, attack: 0.002 })
+    },
+    bass: (m, dt) => {
+      tone(M(), { type: 'sine', f0: NOTE(m), t: dt, dur: S * 1.5, vol: 0.2, attack: 0.006 })
+      tone(M(), { type: 'triangle', f0: NOTE(m + 12), t: dt, dur: S * 0.5, vol: 0.035 })
+    },
+    // 물방울이 또옥 떨어지는 소리 (위로 휘는 짧은 사인)
+    arp: (m, dt) => tone(M(), { type: 'sine', f0: NOTE(m + 12), f1: NOTE(m + 24), t: dt, dur: S * 0.5, vol: 0.034, attack: 0.002 }),
+    kick: (dt) => tone(M(), { type: 'sine', f0: 160, f1: 62, t: dt, dur: 0.12, vol: 0.24 }),
+    snare: (dt) => {
+      noise(M(), { t: dt, dur: 0.07, vol: 0.085, freq: 2600, type: 'bandpass', q: 1.1 })
+      tone(M(), { type: 'triangle', f0: 420, f1: 300, t: dt, dur: 0.05, vol: 0.05 })
+    },
+    hat: (s, dt) => {
+      if (s % 2 === 0) noise(M(), { t: dt, dur: 0.025, vol: s % 4 === 2 ? 0.05 : 0.032, freq: 8200, type: 'highpass' })
+    },
   },
   // 일본: 대나무 피리 리드 · 고토/샤미센 뜯는 소리 · 타이코 저음 북
   japan: {

@@ -2,10 +2,10 @@
 
 
 
-import { createNav } from '../ui/nav.js?v=36'
-import { h } from '../ui/dom.js?v=36'
-import { villageScreen } from '../screens/village.js?v=36'
-import { studioScreen } from '../screens/studio.js?v=36'
+import { createNav } from '../ui/nav.js?v=37'
+import { h } from '../ui/dom.js?v=37'
+import { villageScreen } from '../screens/village.js?v=37'
+import { studioScreen } from '../screens/studio.js?v=37'
 
 const nav = createNav(document.getElementById('screens'))
 const ctx = { nav, toast: (m) => console.log('[toast]', m), thumbs: () => ({}), bigThumbs: () => ({}) }
