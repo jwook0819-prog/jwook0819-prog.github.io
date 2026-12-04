@@ -319,7 +319,7 @@ const KO = {
   dexTierGot: '{tier} 달성! +{n}코인',
   dexKinds: '모은 인형 {a}/{b}',
   dexNew: 'NEW',
-  dexSetTitle: '{c} 6종 모두 모으기',
+  dexSetTitle: '{c} 인형 모두 모으기', // 2026-12-04 v39: 나라마다 인형 수가 다르다 (붐힐마을 12종) — 숫자를 문구에 박지 않는다
   dexSetClaim: '받기 +{n}',
   dexSetDone: '완성 보상을 받았어요',
   dexWhere: '나오는 곳',
@@ -1000,7 +1000,7 @@ const EN = {
   dexTierClaim: 'Claim +{n} coins',
   dexTierGot: '{tier} reached! +{n} coins',
   dexKinds: 'Collected {a}/{b}',
-  dexSetTitle: 'Collect all 6 of {c}',
+  dexSetTitle: 'Collect every {c} plush', // 2026-12-04 v39: 인형 수는 나라마다 다르다
   dexSetClaim: 'Claim +{n}',
   dexSetDone: 'Set reward claimed',
   dexWhere: 'Found in',

@@ -293,7 +293,7 @@ export default {
   dexTierGot: 'Chegou a {tier}! +{n} moedas',
   dexKinds: 'Coletadas {a}/{b}',
   dexNew: 'NOVO',
-  dexSetTitle: 'Junte as 6 de {c}',
+  dexSetTitle: 'Junte todos os de {c}',
   dexSetClaim: 'Resgatar +{n}',
   dexSetDone: 'Prêmio do conjunto resgatado',
   dexWhere: 'Onde aparece',

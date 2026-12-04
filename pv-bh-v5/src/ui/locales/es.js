@@ -293,7 +293,7 @@ export default {
   dexTierGot: '¡{tier} alcanzado! +{n} monedas',
   dexKinds: 'Reunidos {a}/{b}',
   dexNew: 'NUEVO',
-  dexSetTitle: 'Reúne los 6 de {c}',
+  dexSetTitle: 'Reúne todos los de {c}',
   dexSetClaim: 'Reclamar +{n}',
   dexSetDone: 'Premio del set reclamado',
   dexWhere: 'Dónde sale',

@@ -293,7 +293,7 @@ export default {
   dexTierGot: '達成 {tier}！+{n} 金幣',
   dexKinds: '收集的玩偶 {a}/{b}',
   dexNew: 'NEW',
-  dexSetTitle: '收集 {c} 的 6 種全部',
+  dexSetTitle: '收集 {c} 的全部玩偶',
   dexSetClaim: '領取 +{n}',
   dexSetDone: '已領取完成獎勵',
   dexWhere: '出現地點',

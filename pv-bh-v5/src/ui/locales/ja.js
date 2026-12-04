@@ -293,7 +293,7 @@ export default {
   dexTierGot: '{tier}達成！ +{n}コイン',
   dexKinds: '集めたぬいぐるみ {a}/{b}',
   dexNew: 'NEW',
-  dexSetTitle: '{c}の6種をすべて集める',
+  dexSetTitle: '{c}のぬいぐるみを全部集める',
   dexSetClaim: '受け取る +{n}',
   dexSetDone: 'コンプリート報酬を受け取りました',
   dexWhere: '出るところ',

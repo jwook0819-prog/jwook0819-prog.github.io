@@ -294,7 +294,7 @@ export default {
   dexTierGot: 'وصلت إلى {tier}! +{n} عملة',
   dexKinds: 'مجموع الدمى {a}/{b}',
   dexNew: 'جديد',
-  dexSetTitle: 'اجمع الأنواع الستة من {c}',
+  dexSetTitle: 'اجمع كل دمى {c}',
   dexSetClaim: 'استلام +{n}',
   dexSetDone: 'تم استلام مكافأة المجموعة',
   dexWhere: 'أين تظهر',
