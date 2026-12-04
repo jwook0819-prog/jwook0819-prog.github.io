@@ -167,14 +167,17 @@ const props6 = STEPS6.map((s) => shelf(0, s.z, 5.8, s.depth, s.h))
 
 // ---- 7 크레이지파크 물풍선: 원형 받침(분수대) + 둘레 고리, 목표 다오 1 + 배찌 1 + 케피 1 ----
 // 가운데 원통 위에 인형이 올라가 있고, 둘레 고리를 따라 바깥 인형이 감싼다
-const POND7 = { x: -0.35, z: -0.35, r: 1.25, h: 0.55 }
+const POND7 = { x: -0.35, z: -0.35, r: 1.2, h: 0.55 }
 const layout7 = withScale(
   faceFront([
+    // 위층: 분수대 위에 목표 세 종류가 한 마리씩 (잡기 어려운 자리)
     ...assign(
-      [{ x: POND7.x, z: POND7.z, y: POND7.h + Y0 }, ...ringLayer({ cx: POND7.x, cz: POND7.z, r: 0.8, n: 6, y: POND7.h + Y0, skip: SK })],
-      { dao: 2, bazzi: 2, kephi: 1, marid: 1, dizni: 1 },
+      [{ x: POND7.x, z: POND7.z, y: POND7.h + Y0 }, ...ringLayer({ cx: POND7.x, cz: POND7.z, r: 0.82, n: 5, y: POND7.h + Y0, skip: SK })],
+      { dao: 1, bazzi: 1, kephi: 1, marid: 1, dizni: 1, uni: 1 },
     ),
-    ...assign(ringLayer({ cx: POND7.x, cz: POND7.z, r: 1.85, n: 10, y: Y0, skip: SK }), { dao: 1, bazzi: 1, kephi: 1, marid: 2, uni: 2, dizni: 1 }),
+    // 둘레 두 겹: 분수대를 감싸는 고리와 바깥 고리
+    ...assign(ringLayer({ cx: POND7.x, cz: POND7.z, r: 1.7, n: 8, y: Y0, skip: SK }), { dao: 1, bazzi: 1, kephi: 1, marid: 2, uni: 2 }),
+    ...assign(ringLayer({ cx: POND7.x, cz: POND7.z, r: 2.05, n: 8, start: Math.PI / 8, y: Y0, skip: SK }), { dao: 1, dizni: 2, marid: 1, uni: 1 }),
   ]),
   { uni: 1.2 },
 )
