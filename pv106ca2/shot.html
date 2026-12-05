@@ -25,7 +25,7 @@
   var s = Number(p.get('scale') || 1)
   var ox = Number(p.get('ox') || 0)
   var oy = Number(p.get('oy') || 0)
-  var step = 120
+  var step = 200
   var lang = p.get('lang') || 'ko'
   // 진행도 시드: 캐나다 1~19번 별 3개(20번 열림) + 앞 나라 클리어 + 도감 6종
   var stars = []
@@ -60,8 +60,8 @@
   document.getElementById('bar').addEventListener('click', function(e){
     var k = e.target.getAttribute('data-k')
     if (!k) return
-    if (k === 'zin') s = Math.min(3, +(s + 0.2).toFixed(2))
-    else if (k === 'zout') s = Math.max(0.6, +(s - 0.2).toFixed(2))
+    if (k === 'zin') s = 2
+    else if (k === 'zout') s = 1
     else if (k === 'up') oy -= step
     else if (k === 'down') oy += step
     else if (k === 'left') ox -= step
