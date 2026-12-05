@@ -18,6 +18,9 @@
   <button data-k="left">◀</button>
   <button data-k="right">▶</button>
   <button data-k="reset">reset</button>
+  <button data-k="sin">⇣700</button>
+  <button data-k="sout">⇡700</button>
+  <button data-k="stop">⤒top</button>
 </div>
 <div id="hud"></div>
 <script>
@@ -67,6 +70,12 @@
     else if (k === 'left') ox -= step
     else if (k === 'right') ox += step
     else if (k === 'reset') { s = 2; ox = 0; oy = 0 }
+    else if (k === 'sin' || k === 'sout' || k === 'stop') {
+      var w = document.getElementById('g').contentWindow
+      if (k === 'stop') w.scrollTo(0, 0)
+      else w.scrollBy(0, k === 'sin' ? 700 : -700)
+      return
+    }
     oy = Math.max(0, Math.min(1040 - 993 / s, oy))
     ox = Math.max(0, Math.min(480 - 1920 / s, ox))
     apply()
