@@ -4,13 +4,28 @@
   html,body{margin:0;padding:0;background:#0b0b12;overflow:hidden}
   #wrap{position:absolute;left:0;top:0;width:480px;height:1040px;transform-origin:0 0}
   iframe{width:480px;height:1040px;border:0;display:block;background:#0b0b12}
+  #bar{position:fixed;right:14px;top:14px;z-index:9;display:flex;flex-direction:column;gap:6px;font:700 13px/1 system-ui,sans-serif}
+  #bar button{width:64px;height:38px;border-radius:10px;border:2px solid #fff;background:#1b1b2b;color:#fff;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
+  #bar button:hover{background:#2d2d47}
+  #hud{position:fixed;right:14px;bottom:14px;z-index:9;color:#9aa;font:600 12px/1.4 system-ui,sans-serif;text-align:right}
 </style></head>
 <body><div id="wrap"><iframe id="g"></iframe></div>
+<div id="bar">
+  <button data-k="zin">zoom+</button>
+  <button data-k="zout">zoom-</button>
+  <button data-k="up">▲</button>
+  <button data-k="down">▼</button>
+  <button data-k="left">◀</button>
+  <button data-k="right">▶</button>
+  <button data-k="reset">reset</button>
+</div>
+<div id="hud"></div>
 <script>
   var p = new URLSearchParams(location.search)
   var s = Number(p.get('scale') || 1)
   var ox = Number(p.get('ox') || 0)
   var oy = Number(p.get('oy') || 0)
+  var step = 120
   var lang = p.get('lang') || 'ko'
   // 진행도 시드: 캐나다 1~19번 별 3개(20번 열림) + 앞 나라 클리어 + 도감 6종
   var stars = []
@@ -37,8 +52,26 @@
     settings: { lang: lang }
   }
   try { localStorage.setItem('omg_save', JSON.stringify(save)) } catch (e) {}
-  var w = document.getElementById('wrap')
-  w.style.transform = 'translate(' + (-ox * s) + 'px,' + (-oy * s) + 'px) scale(' + s + ')'
+  function apply(){
+    var w = document.getElementById('wrap')
+    w.style.transform = 'translate(' + (-ox * s) + 'px,' + (-oy * s) + 'px) scale(' + s + ')'
+    document.getElementById('hud').textContent = 'scale ' + s + ' · ox ' + ox + ' · oy ' + oy
+  }
+  document.getElementById('bar').addEventListener('click', function(e){
+    var k = e.target.getAttribute('data-k')
+    if (!k) return
+    if (k === 'zin') s = Math.min(3, +(s + 0.2).toFixed(2))
+    else if (k === 'zout') s = Math.max(0.6, +(s - 0.2).toFixed(2))
+    else if (k === 'up') oy -= step
+    else if (k === 'down') oy += step
+    else if (k === 'left') ox -= step
+    else if (k === 'right') ox += step
+    else if (k === 'reset') { s = 2; ox = 0; oy = 0 }
+    oy = Math.max(0, Math.min(1040 - 993 / s, oy))
+    ox = Math.max(0, Math.min(480 - 1920 / s, ox))
+    apply()
+  })
+  apply()
   document.getElementById('g').src = 'index.html'
 </script>
 </body></html>
